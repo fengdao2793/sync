@@ -3,6 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>书签 bookmark</title>
+<link rel="icon" href="data:,">
 <style>
 :root{
   --bg:#ffffff; --surface:#f6f8fa; --card:#ffffff; --border:#d0d7de; --soft:#eaeef2;
@@ -84,6 +85,8 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .bm-title{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;flex:none}
 .bm-title:hover{text-decoration:underline}
 .bm-url{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;flex:none}
+.bm-git{color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;flex:none}
+.bm-git:hover{text-decoration:underline}
 .bm-note{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;flex:none}
 .bm-acts{display:flex;gap:6px;flex:none;align-items:center}
 .bm-check{width:24px;height:24px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1;border-radius:6px;color:var(--muted);background:var(--surface);flex:none}
@@ -97,7 +100,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .addcard .fld{display:flex;flex-direction:column;min-width:0}
 .addcard label{font-size:12px;color:var(--muted);margin:0 0 3px}
 .addcard input{width:100%;padding:7px 9px}
-.addcard .fld.btns{display:flex;flex-direction:row;justify-content:flex-end;align-items:flex-end;gap:8px}
+.addcard .fld.btns{display:flex;flex-direction:row;justify-content:flex-end;align-items:flex-end;gap:8px;grid-column:1/-1}
 .addcard .fld.btns button{padding:7px 16px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 14px;box-shadow:var(--shadow);font-size:13px;z-index:50;max-width:80%}
 .toast.err{color:var(--red);border-color:var(--red)}
@@ -302,19 +305,22 @@ function addOrUpdateBookmark(){
   if(!f){ toast("请先在左侧选择一个分类",true); return; }
   var title=document.getElementById("fTitle").value.trim();
   var url=document.getElementById("fUrl").value.trim();
+  var gitUrl=document.getElementById("fGitUrl").value.trim();
   var note=document.getElementById("fNote").value.trim();
   if(!title||!url){ toast("标题和链接必填",true); return; }
   if(!/^https?:\/\//i.test(url)) url="https://"+url;
+  if(gitUrl && !/^https?:\/\//i.test(gitUrl)) gitUrl="https://"+gitUrl;
   if(!f.node.bookmarks) f.node.bookmarks=[];
   if(editBmId){
     var bm=f.node.bookmarks.filter(function(x){return x.id===editBmId;})[0];
-    if(bm){ bm.title=title; bm.url=url; bm.note=note; }
+    if(bm){ bm.title=title; bm.url=url; bm.gitUrl=gitUrl; bm.note=note; }
     editBmId=null;
   } else {
-    f.node.bookmarks.push({id:genId(),title:title,url:url,note:note,created:Date.now()});
+    f.node.bookmarks.push({id:genId(),title:title,url:url,gitUrl:gitUrl,note:note,created:Date.now()});
   }
   document.getElementById("fTitle").value="";
   document.getElementById("fUrl").value="";
+  document.getElementById("fGitUrl").value="";
   document.getElementById("fNote").value="";
   setFormTitle("＋ 添加书签到「"+f.node.name+"」");
   var sb=document.getElementById("bmSubmit"); if(sb) sb.textContent="添加书签";
@@ -326,6 +332,7 @@ function editBookmark(bmId){
   editBmId=bmId;
   document.getElementById("fTitle").value=bm.title;
   document.getElementById("fUrl").value=bm.url;
+  document.getElementById("fGitUrl").value=bm.gitUrl||"";
   document.getElementById("fNote").value=bm.note||"";
   setFormTitle("保存修改");
   var sb=document.getElementById("bmSubmit"); if(sb) sb.textContent="保存修改";
@@ -409,6 +416,7 @@ function resetForm(){
   editBmId=null;
   document.getElementById("fTitle").value="";
   document.getElementById("fUrl").value="";
+  document.getElementById("fGitUrl").value="";
   document.getElementById("fNote").value="";
   var f=find(selectedId);
   setFormTitle(f? ("＋ 添加书签到「"+f.node.name+"」") : "＋ 添加书签");
@@ -506,6 +514,7 @@ function renderMain(){
       html+='<div class="bm-row" draggable="true" data-bmid="'+b.id+'"><span class="bm-handle" title="拖动排序">⠿</span><div class="bm-left">'
         +'<a class="bm-title" draggable="false" href="'+escapeAttr(b.url)+'" target="_blank" rel="noopener" title="'+escapeAttr(b.title)+'">'+escapeHtml(b.title)+'</a>'
         +'<span class="bm-url" title="'+escapeAttr(b.url)+'">'+escapeHtml(b.url)+'</span>'
+        +(b.gitUrl?'<a class="bm-git" draggable="false" href="'+escapeAttr(b.gitUrl)+'" target="_blank" rel="noopener" title="'+escapeAttr(b.gitUrl)+'">Git</a>':'')
         +(b.note?'<span class="bm-note" title="'+escapeAttr(b.note)+'">'+escapeHtml(b.note)+'</span>':'')
         +'</div><div class="bm-acts">'
         +'<button class="bm-check" data-bmid="'+b.id+'" onclick="checkBookmark(\''+b.id+'\')" title="检测网页是否还能打开">🔍</button>'
@@ -521,6 +530,7 @@ function renderMain(){
     +'<div class="addgrid">'
     +'<div class="fld"><label>标题</label><input id="fTitle" placeholder="例如：WorkBuddy 官网"></div>'
     +'<div class="fld"><label>链接</label><input id="fUrl" placeholder="https://... 或粘贴裸域名自动补 https://"></div>'
+    +'<div class="fld"><label>Git链接</label><input id="fGitUrl" placeholder="https://github.com/... （可选，裸域名自动补 https）"></div>'
     +'<div class="fld"><label>备注（可选）</label><input id="fNote" placeholder="一句话说明"></div>'
     +'<div class="fld btns"><button class="primary" id="bmSubmit" onclick="addOrUpdateBookmark()">添加书签</button>'
     +'<button onclick="resetForm()">清空</button></div>'
