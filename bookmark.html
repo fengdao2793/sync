@@ -8,12 +8,14 @@
 :root{
   --bg:#ffffff; --surface:#f6f8fa; --card:#ffffff; --border:#d0d7de; --soft:#eaeef2;
   --text:#1f2328; --muted:#656d76; --accent:#0969da; --accent-soft:#ddf4ff;
-  --green:#1a7f37; --red:#cf222e; --shadow:0 1px 3px rgba(31,35,40,.08);
+  --green:#1a7f37; --red:#cf222e; --amber:#9a6700; --amber-soft:#fff8c5;
+  --shadow:0 1px 3px rgba(31,35,40,.08);
 }
 [data-theme="dark"]{
   --bg:#0d1117; --surface:#161b22; --card:#0d1117; --border:#30363d; --soft:#21262d;
   --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --accent-soft:#121d2f;
-  --green:#3fb950; --red:#f85149; --shadow:0 1px 3px rgba(1,4,9,.6);
+  --green:#3fb950; --red:#f85149; --amber:#e3b341; --amber-soft:#3b2f00;
+  --shadow:0 1px 3px rgba(1,4,9,.6);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
@@ -87,12 +89,18 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .bm-url{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;flex:none}
 .bm-git{color:var(--accent);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;flex:none}
 .bm-git:hover{text-decoration:underline}
+.bm-git-state{font-size:11px;font-weight:700;flex:none;color:var(--muted);min-width:10px}
+.bm-git-state.ok{color:var(--green)}
+.bm-git-state.bad{color:var(--red)}
 .bm-note{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;flex:none}
 .bm-acts{display:flex;gap:6px;flex:none;align-items:center}
 .bm-check{width:24px;height:24px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1;border-radius:6px;color:var(--muted);background:var(--surface);flex:none}
 .bm-check:hover{border-color:var(--accent);color:var(--accent)}
 .bm-check.ok{background:var(--green);border-color:var(--green);color:#fff}
 .bm-check.bad{background:var(--red);border-color:var(--red);color:#fff}
+.bm-star{width:24px;height:24px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;border-radius:6px;color:var(--muted);background:var(--surface);flex:none}
+.bm-star:hover{border-color:var(--amber);color:var(--amber)}
+.bm-star.on{color:var(--amber);border-color:var(--amber);background:var(--amber-soft)}
 .empty{text-align:center;color:var(--muted);padding:30px 0;border:1px dashed var(--border);border-radius:8px}
 .addcard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;box-shadow:var(--shadow)}
 .addcard h3{margin:0 0 10px;font-size:14px}
@@ -343,6 +351,14 @@ function removeBookmark(bmId){
   if(editBmId===bmId) editBmId=null;
   save(); render();
 }
+/* 星标：仅做标记，不参与排序，顺序仍由拖拽控制 */
+function toggleStar(bmId){
+  var f=find(selectedId); if(!f||!f.node.bookmarks) return;
+  var bm=f.node.bookmarks.filter(function(x){return x.id===bmId;})[0];
+  if(!bm) return;
+  bm.starred=!bm.starred;
+  save(); render();
+}
 function setFormTitle(t){ var h=document.getElementById("formTitle"); if(h) h.textContent=t; }
 /* 检测网页是否还能打开：用 no-cors 请求，能发出且服务器有响应即视为可达（绿✓）；
    网络层失败（DNS失败/连接拒绝/超时/CORS被拦等）即视为不可达（红✗）。
@@ -367,19 +383,34 @@ function checkUrlAlive(url, timeout){
     }
   });
 }
+/* 同时检测网页与 Git 链接：网页结果显示在 🔍 按钮，Git 结果显示在 Git 标签右侧 */
 function checkBookmark(bmId, done){
   var btn=document.querySelector('.bm-check[data-bmid="'+bmId+'"]');
+  var gitState=document.querySelector('.bm-git-state[data-bmid="'+bmId+'"]');
   var f=find(selectedId);
   if(!f||!f.node.bookmarks){ if(done) done(); return; }
   var bm=f.node.bookmarks.filter(function(x){return x.id===bmId;})[0];
   if(!bm){ if(done) done(); return; }
-  if(btn){ btn.disabled=true; btn.textContent="…"; btn.className="bm-check"; }
-  checkUrlAlive(bm.url, 8000).then(function(ok){
-    if(btn){ btn.disabled=false; btn.textContent=ok?"✓":"✗"; btn.className="bm-check "+(ok?"ok":"bad"); }
+  if(btn){ btn.disabled=true; btn.textContent="…"; btn.className="bm-check"; btn.title="检测中（网页 / Git）"; }
+  if(gitState){ gitState.textContent="…"; gitState.className="bm-git-state"; }
+  var tasks=[checkUrlAlive(bm.url, 8000)];
+  if(bm.gitUrl) tasks.push(checkUrlAlive(bm.gitUrl, 8000));
+  Promise.all(tasks).then(function(rs){
+    if(btn){
+      btn.disabled=false;
+      btn.textContent=rs[0]?"✓":"✗";
+      btn.className="bm-check "+(rs[0]?"ok":"bad");
+      btn.title="网页："+(rs[0]?"可达":"不可达")+(bm.gitUrl?" · Git："+(rs[1]?"可达":"不可达"):"");
+    }
+    if(gitState && bm.gitUrl){
+      gitState.textContent=rs[1]?"✓":"✗";
+      gitState.className="bm-git-state "+(rs[1]?"ok":"bad");
+      gitState.title="Git 链接"+(rs[1]?"可达":"不可达");
+    }
     if(done) done();
   });
 }
-/* 检测当前分类下全部书签（并发 4，逐个点亮 ✓/✗） */
+/* 检测当前分类下全部书签（并发 4，逐个点亮 ✓/✗，含 Git 链接） */
 function checkAll(){
   if(!selectedId) return;
   var f=find(selectedId); if(!f||!f.node.bookmarks||!f.node.bookmarks.length) return;
@@ -514,12 +545,13 @@ function renderMain(){
       html+='<div class="bm-row" draggable="true" data-bmid="'+b.id+'"><span class="bm-handle" title="拖动排序">⠿</span><div class="bm-left">'
         +'<a class="bm-title" draggable="false" href="'+escapeAttr(b.url)+'" target="_blank" rel="noopener" title="'+escapeAttr(b.title)+'">'+escapeHtml(b.title)+'</a>'
         +'<span class="bm-url" title="'+escapeAttr(b.url)+'">'+escapeHtml(b.url)+'</span>'
-        +(b.gitUrl?'<a class="bm-git" draggable="false" href="'+escapeAttr(b.gitUrl)+'" target="_blank" rel="noopener" title="'+escapeAttr(b.gitUrl)+'">Git</a>':'')
+        +(b.gitUrl?'<a class="bm-git" draggable="false" href="'+escapeAttr(b.gitUrl)+'" target="_blank" rel="noopener" title="'+escapeAttr(b.gitUrl)+'">Git</a><span class="bm-git-state" data-bmid="'+b.id+'" title="Git 链接检测状态"></span>':'')
         +(b.note?'<span class="bm-note" title="'+escapeAttr(b.note)+'">'+escapeHtml(b.note)+'</span>':'')
         +'</div><div class="bm-acts">'
-        +'<button class="bm-check" data-bmid="'+b.id+'" onclick="checkBookmark(\''+b.id+'\')" title="检测网页是否还能打开">🔍</button>'
+        +'<button class="bm-check" data-bmid="'+b.id+'" onclick="checkBookmark(\''+b.id+'\')" title="检测网页 / Git 链接">🔍</button>'
         +'<button onclick="editBookmark(\''+b.id+'\')">编辑</button>'
         +'<button class="danger" onclick="removeBookmark(\''+b.id+'\')">删除</button>'
+        +'<button class="bm-star'+(b.starred?' on':'')+'" data-bmid="'+b.id+'" onclick="toggleStar(\''+b.id+'\')" title="'+(b.starred?'取消星标':'加星标')+'（不影响排序）">'+(b.starred?'★':'☆')+'</button>'
         +'</div></div>';
     });
   } else {
