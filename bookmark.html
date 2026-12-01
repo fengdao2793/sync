@@ -628,8 +628,10 @@ function b64decode(str){
 function msg(m,kind){ var e=document.getElementById("syncMsg"); if(!e) return; e.textContent=m; e.className="sync-msg"+(kind?" "+kind:""); }
 function apiGetRaw(cfg,path){
   var p=(path||cfg.path).split("/").map(encodeURIComponent).join("/");
-  var url="https://api.github.com/repos/"+encodeURIComponent(cfg.owner)+"/"+encodeURIComponent(cfg.repo)+"/contents/"+p+"?ref="+encodeURIComponent(cfg.branch);
-  return fetch(url,{headers:ghHeaders(cfg.token)}).then(function(r){
+  /* 加时间戳 + no-store：GitHub contents API 默认允许浏览器缓存 60 秒，
+     缓存会让推送拿到过期 sha，触发 409 "does not match" */
+  var url="https://api.github.com/repos/"+encodeURIComponent(cfg.owner)+"/"+encodeURIComponent(cfg.repo)+"/contents/"+p+"?ref="+encodeURIComponent(cfg.branch)+"&_t="+Date.now();
+  return fetch(url,{headers:ghHeaders(cfg.token),cache:"no-store"}).then(function(r){
     if(r.status===404) return {notFound:true};
     if(!r.ok) return r.json().then(function(j){ throw new Error(j.message||("HTTP "+r.status)); });
     return r.json().then(function(j){ return Array.isArray(j) ? {isDir:true} : {json:j}; });
@@ -641,24 +643,21 @@ function apiPut(cfg,content,sha,path){
   var body={ message:"bookmark sync "+new Date().toISOString(), content:content, branch:cfg.branch };
   if(sha) body.sha=sha;
   return fetch(url,{method:"PUT",headers:ghHeaders(cfg.token,true),body:JSON.stringify(body)}).then(function(r){
-    if(!r.ok) return r.json().then(function(j){ throw new Error(j.message||("HTTP "+r.status)); });
+    if(!r.ok) return r.json().then(function(j){
+      var e=new Error(j.message||("HTTP "+r.status)); e.status=r.status; throw e;
+    });
     return r.json();
   });
 }
-function pushOne(cfg,f,retried){
+/* sha 冲突最多重试 3 次；每次重新取远端最新 sha（apiGetRaw 已禁用缓存） */
+function pushOne(cfg,f,attempt){
+  attempt=attempt||0;
   return apiGetRaw(cfg, f.path).then(function(res){
     if(res.isDir) throw new Error("远端 "+f.path+" 是个目录（仓库里存在同名文件夹），不能当文件写入：请在仓库里删掉该目录，或换一个文件路径");
     var sha=(res && res.json) ? res.json.sha : null;
     return apiPut(cfg, f.content, sha, f.path).catch(function(err){
       var m=(err&&err.message)||"";
-      if(!retried && /sha/i.test(m)){
-        return apiGetRaw(cfg, f.path).then(function(res2){
-          if(res2.isDir) throw err;
-          var sha2=(res2 && res2.json) ? res2.json.sha : null;
-          if(!sha2) throw err;
-          return apiPut(cfg, f.content, sha2, f.path);
-        });
-      }
+      if(attempt<2 && (err && err.status===409 || /sha|does not match/i.test(m))) return pushOne(cfg,f,attempt+1);
       throw err;
     });
   });
@@ -675,8 +674,12 @@ function pushSync(){
       else msg("已更新到Github："+ok.join(" + ")+"（一级分类 "+state.tree.length+" 个 / 书签 "+countBookmarks()+" 个）","ok");
       btn.disabled=false; return;
     }
-    pushOne(cfg,files[i],false).then(function(){ ok.push(files[i].path); },
-      function(e){ bad.push(files[i].path+": "+((e&&e.message)||e)); }
+    pushOne(cfg,files[i],0).then(function(){ ok.push(files[i].path); },
+      function(e){
+        var m=(e&&e.message)||String(e);
+        if(/sha|does not match/i.test(m)) m="SHA 冲突（已重试 3 次）；先刷新页面重试，仍失败请先「导出」备份，再「从Github更新」读回远端 → "+m;
+        bad.push(files[i].path+": "+m);
+      }
     ).then(function(){ step(i+1); });
   }
   step(0);
