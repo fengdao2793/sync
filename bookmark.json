@@ -237,12 +237,6 @@
           "bookmarks": []
         },
         {
-          "id": "bmmw8s9ek9gvset",
-          "name": "文件搜索",
-          "children": [],
-          "bookmarks": []
-        },
-        {
           "id": "bmmw8s9eqh41d1p",
           "name": "在线笔记",
           "children": [],
@@ -300,8 +294,49 @@
               "id": "bmmwybrwxyqs7lb",
               "title": "ZTools",
               "url": "https://z-tools.top/",
-              "note": "https://github.com/ZToolsCenter/ZTools",
-              "created": 1795744273030
+              "note": "",
+              "created": 1795744273030,
+              "gitUrl": "https://github.com/ZToolsCenter/ZTools"
+            },
+            {
+              "id": "bmmx4kq32z42qi3",
+              "title": "Ditto",
+              "url": "https://sabrogden.github.io/Ditto/",
+              "gitUrl": "",
+              "note": "剪贴板",
+              "created": 1796122101275
+            },
+            {
+              "id": "bmmx4l0aoh6ve02",
+              "title": "Listary",
+              "url": "https://www.listary.com/",
+              "gitUrl": "",
+              "note": "文件搜索",
+              "created": 1796122577681
+            },
+            {
+              "id": "bmmx4l14wjoslou",
+              "title": "Wox",
+              "url": "http://www.wox.one/",
+              "gitUrl": "",
+              "note": "文件搜索",
+              "created": 1796122616851
+            },
+            {
+              "id": "bmmx4l2e46jcvy3",
+              "title": "Everything",
+              "url": "https://www.voidtools.com/zh-cn/",
+              "gitUrl": "",
+              "note": "文件搜索",
+              "created": 1796122675446
+            },
+            {
+              "id": "bmmx4l4mntbqwye",
+              "title": "Flow Launcher",
+              "url": "https://www.flowlauncher.com/",
+              "gitUrl": "",
+              "note": "文件搜索",
+              "created": 1796122779833
             }
           ]
         },
@@ -310,6 +345,31 @@
           "name": "浏览器",
           "children": [],
           "bookmarks": [
+            {
+              "id": "bmmx4jjin2p1cdj",
+              "title": "Chrome",
+              "url": "https://www.google.com/chrome/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796120115230,
+              "starred": true
+            },
+            {
+              "id": "bmmx4j5yfypvata",
+              "title": "Brave",
+              "url": "https://brave.com/",
+              "gitUrl": "https://github.com/brave/brave-core",
+              "note": "",
+              "created": 1796119482526
+            },
+            {
+              "id": "bmmx4j6pdvwj0a6",
+              "title": "Cent Browser",
+              "url": "https://www.centbrowser.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796119517443
+            },
             {
               "id": "bmmwy9t0k70pvrm",
               "title": "Turbo",
@@ -321,8 +381,142 @@
               "id": "bmmwadxrdfykiat",
               "title": "Helium",
               "url": "https://helium.computer/",
-              "note": "Chrome系",
-              "created": 1794296716755
+              "note": "",
+              "created": 1794296716755,
+              "gitUrl": "https://github.com/imputnet/helium"
+            },
+            {
+              "id": "bmmx4jswc1jlgu6",
+              "title": "Tabbit",
+              "url": "https://www.tabbit.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796120552881,
+              "starred": true
+            },
+            {
+              "id": "bmmx4k2jwcpse3i",
+              "title": "Comodo Dragon",
+              "url": "https://browser.comodo.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796121003324
+            },
+            {
+              "id": "bmmx4jky1db10d0",
+              "title": "Firefox",
+              "url": "https://www.firefox.com/en-US/",
+              "gitUrl": "",
+              "note": "126-1l1l",
+              "created": 1796120181841,
+              "starred": true
+            },
+            {
+              "id": "bmmx4jpvkc0hv1o",
+              "title": "Zen Browser",
+              "url": "https://zen-browser.app/",
+              "gitUrl": "",
+              "note": "Firefox系",
+              "created": 1796120411916,
+              "starred": false
+            },
+            {
+              "id": "bmmx4kbsgz57ggk",
+              "title": "Waterfox",
+              "url": "https://www.waterfox.com/",
+              "gitUrl": "",
+              "note": "Firefox系",
+              "created": 1796121434339
+            },
+            {
+              "id": "bmmx4kb6in3uewg",
+              "title": "LibreWolf",
+              "url": "https://librewolf.net/",
+              "gitUrl": "",
+              "note": "Firefox系",
+              "created": 1796121405887
+            },
+            {
+              "id": "bmmx4kcn6xojclr",
+              "title": "Pale Moon",
+              "url": "https://www.palemoon.org/",
+              "gitUrl": "",
+              "note": "Firefox系",
+              "created": 1796121474153
+            },
+            {
+              "id": "bmmx4k96kqez6ug",
+              "title": "Opera",
+              "url": "https://www.opera.com/zh-cn",
+              "gitUrl": "",
+              "note": "谷歌邮箱： @gmail",
+              "created": 1796121312650,
+              "starred": true
+            },
+            {
+              "id": "bmmx4kvv8mdcrxd",
+              "title": "Vivaldi",
+              "url": "https://vivaldi.com/zh-hans/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796122371046
+            },
+            {
+              "id": "bmmx4k5b440529f",
+              "title": "猎豹浏览器",
+              "url": "https://www.liebao.cn/",
+              "gitUrl": "",
+              "note": "手机号/邮箱-我",
+              "created": 1796121131908
+            },
+            {
+              "id": "bmmx4k6cjk07jks",
+              "title": "傲游浏览器",
+              "url": "https://www.maxthon.com/zh",
+              "gitUrl": "",
+              "note": "邮箱-通用",
+              "created": 1796121180416
+            },
+            {
+              "id": "bmmx4k6v5wum2ck",
+              "title": "QQ浏览器",
+              "url": "https://browser.qq.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796121204548
+            },
+            {
+              "id": "bmmx4k8cvl0rm8m",
+              "title": "搜狗浏览器",
+              "url": "https://sogou.browser.qq.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796121274161
+            },
+            {
+              "id": "bmmx4kid5tze5fg",
+              "title": "猫眼浏览器",
+              "url": "https://www.catsxp.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796121741090
+            },
+            {
+              "id": "bmmx4kjgc2zb22b",
+              "title": "Min Browwer",
+              "url": "https://minbrowser.org/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796121791858
+            },
+            {
+              "id": "bmmx4kjt0k0fzhm",
+              "title": "Dia",
+              "url": "https://www.diabrowser.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796121808292,
+              "starred": true
             }
           ]
         },
@@ -360,7 +554,40 @@
           "id": "bmmw8sb3uftw2xb",
           "name": "截图",
           "children": [],
-          "bookmarks": []
+          "bookmarks": [
+            {
+              "id": "bmmx4in921wouea",
+              "title": "Snipaste",
+              "url": "https://zh.snipaste.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796118609817
+            },
+            {
+              "id": "bmmx4iov8pci57l",
+              "title": "PixPin",
+              "url": "https://pixpin.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796118685225
+            },
+            {
+              "id": "bmmx4ipfunv9pqr",
+              "title": "SnowShot",
+              "url": "https://snowshot.top/zh/index.html",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796118711935
+            },
+            {
+              "id": "bmmx4ir526p717i",
+              "title": "小旺截图",
+              "url": "https://www.xiaowang.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796118791262
+            }
+          ]
         },
         {
           "id": "bmmw8sb40itkbus",
@@ -408,7 +635,24 @@
           "id": "bmmwep5vg6p4jtc",
           "name": "软件卸载",
           "children": [],
-          "bookmarks": []
+          "bookmarks": [
+            {
+              "id": "bmmx4ifqoho2ead",
+              "title": "Geek Uninstaller",
+              "url": "https://geekuninstaller.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796118259409
+            },
+            {
+              "id": "bmmx4ihqk1xa8qz",
+              "title": "IObit Uninstaller",
+              "url": "https://www.iobit.com/en/advanceduninstaller.php",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796118352561
+            }
+          ]
         },
         {
           "id": "bmmwep5vlz9e1im",
