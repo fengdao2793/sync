@@ -10,6 +10,23 @@
           "children": [],
           "bookmarks": [
             {
+              "id": "bmmx611dvow1ac9",
+              "title": "OpenClaw",
+              "url": "https://openclaw.ai/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209968516
+            },
+            {
+              "id": "bmmx60k5h9hbc5u",
+              "title": "Codex",
+              "url": "https://openai.com/zh-Hans-CN/codex/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209164477,
+              "starred": true
+            },
+            {
               "id": "bmmw4raw6tt7ffc",
               "title": "AutoClaw",
               "url": "https://autoclaw.zhipuai.cn/",
@@ -21,7 +38,154 @@
               "title": "Zcode",
               "url": "https://zcode.z.ai/cn",
               "note": "",
-              "created": 1793956463271
+              "created": 1793956463271,
+              "starred": true
+            },
+            {
+              "id": "bmmx60tvsag39sn",
+              "title": "CodeGeeX",
+              "url": "https://codegeex.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209618474
+            },
+            {
+              "id": "bmmx60lvvyxut0q",
+              "title": "OpenCode",
+              "url": "https://opencode.ai/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209245358
+            },
+            {
+              "id": "bmmx60m8cgunyig",
+              "title": "Grok Build",
+              "url": "https://grok.com/product/build",
+              "gitUrl": "",
+              "note": "原Cursor",
+              "created": 1796209261504
+            },
+            {
+              "id": "bmmx60qkjzrdso5",
+              "title": "CodeBuddy",
+              "url": "https://www.codebuddy.cn/home/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209463951
+            },
+            {
+              "id": "bmmx60qym1p8g9a",
+              "title": "WorkBuddy",
+              "url": "https://www.workbuddy.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209482169
+            },
+            {
+              "id": "bmmx60ro8v1xfew",
+              "title": "Qoder",
+              "url": "https://qoder.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209515391
+            },
+            {
+              "id": "bmmx60rvnng5pxl",
+              "title": "Trae",
+              "url": "https://www.trae.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209524995
+            },
+            {
+              "id": "bmmx60v8ledsu3f",
+              "title": "商汤小浣熊",
+              "url": "https://www.xiaohuanxiong.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209681730
+            },
+            {
+              "id": "bmmx60xde9ewjm3",
+              "title": "Copilot",
+              "url": "https://docs.github.com/en/copilot",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209781265
+            },
+            {
+              "id": "bmmx60y91t8cavn",
+              "title": "Amazon Q",
+              "url": "https://aws.amazon.com/cn/q/developer/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209822289
+            },
+            {
+              "id": "bmmx60z2qjrpwdr",
+              "title": "文心快码Comate",
+              "url": "https://comate.baidu.com/zh",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209860763
+            },
+            {
+              "id": "bmmx60zftpl29pq",
+              "title": "Kiro",
+              "url": "https://kiro.dev/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209877725
+            },
+            {
+              "id": "bmmx610pojeo5wo",
+              "title": "Deepseek Harness",
+              "url": "https://www.deepseek.com/harness/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796209937155,
+              "starred": true
+            },
+            {
+              "id": "bmmx6124td7mvwo",
+              "title": "Moonshot",
+              "url": "https://www.moonshot.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796210003425,
+              "starred": true
+            },
+            {
+              "id": "bmmx612j96xp225",
+              "title": "Kimi",
+              "url": "https://www.kimi.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796210022138
+            },
+            {
+              "id": "bmmx612xqp18z4z",
+              "title": "MiMo",
+              "url": "https://mimo.xiaomimimo.com/desktop/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796210040913
+            },
+            {
+              "id": "bmmx613qih48uem",
+              "title": "豆包工作",
+              "url": "https://www.doubao.com/work",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796210078201
+            },
+            {
+              "id": "bmmx613zn3cgk5s",
+              "title": "Coze",
+              "url": "https://www.coze.cn/overview",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796210090031
             }
           ]
         },
