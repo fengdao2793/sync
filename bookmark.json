@@ -228,7 +228,56 @@
           "id": "bmmw8s9dv7yh67v",
           "name": "邮箱",
           "children": [],
-          "bookmarks": []
+          "bookmarks": [
+            {
+              "id": "bmmx609fsscfs3e",
+              "title": "Gmail",
+              "url": "https://mail.google.com/mail/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796208664636
+            },
+            {
+              "id": "bmmx609seima5bz",
+              "title": "126邮箱",
+              "url": "https://126.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796208680970
+            },
+            {
+              "id": "bmmx60a4g3i38rx",
+              "title": "163邮箱",
+              "url": "https://email.163.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796208696580
+            },
+            {
+              "id": "bmmx60alrpk1un9",
+              "title": "sina邮箱",
+              "url": "https://mail.sina.com.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796208719029
+            },
+            {
+              "id": "bmmx60bf0szvncx",
+              "title": "sohu邮箱",
+              "url": "https://se.mail.sohu.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796208756940
+            },
+            {
+              "id": "bmmx60e5qltgztd",
+              "title": "139邮箱",
+              "url": "https://mail.10086.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796208884877
+            }
+          ]
         },
         {
           "id": "bmmw8s9ee0el8su",
@@ -553,7 +602,16 @@
           "id": "bmmw8sb3c6csaic",
           "name": "压缩",
           "children": [],
-          "bookmarks": []
+          "bookmarks": [
+            {
+              "id": "bmmx604jpm96ubp",
+              "title": "7Zip",
+              "url": "https://www.7-zip.org/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796208436426
+            }
+          ]
         },
         {
           "id": "bmmw8sb3iqww9lv",
