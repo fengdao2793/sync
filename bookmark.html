@@ -101,6 +101,25 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .bm-star{width:24px;height:24px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;border-radius:6px;color:var(--muted);background:var(--surface);flex:none}
 .bm-star:hover{border-color:var(--amber);color:var(--amber)}
 .bm-star.on{color:var(--amber);border-color:var(--amber);background:var(--amber-soft)}
+/* 全局搜索弹框 */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px 40px}
+.modal[hidden]{display:none}
+.modal-mask{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.modal-box{position:relative;width:min(680px,100%);max-height:76vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.modal-head{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--border)}
+.modal-head input{flex:1;min-width:0;padding:9px 11px;font-size:15px}
+.modal-head input::-webkit-search-cancel-button{display:none}
+.modal-tip{color:var(--muted);font-size:12px;padding:7px 14px;border-bottom:1px solid var(--border)}
+.modal-list{overflow:auto;padding:8px}
+.sr-item{padding:9px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px}
+.sr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sr-title{color:var(--accent);font-weight:600;text-decoration:none;word-break:break-word}
+.sr-title:hover{text-decoration:underline}
+.sr-cat{font-size:12px;color:var(--muted);cursor:pointer;border:1px solid var(--border);border-radius:12px;padding:1px 9px}
+.sr-cat:hover{color:var(--accent);border-color:var(--accent)}
+.sr-url{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:3px}
+.sr-note{font-size:12px;color:var(--muted);margin-top:2px}
+.sr-empty{text-align:center;color:var(--muted);padding:30px 0}
 .empty{text-align:center;color:var(--muted);padding:30px 0;border:1px dashed var(--border);border-radius:8px}
 .addcard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;box-shadow:var(--shadow)}
 .addcard h3{margin:0 0 10px;font-size:14px}
@@ -132,6 +151,7 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-
     </div>
     <div class="tools">
       <button id="themeBtn" title="切换亮色/暗色">暗色</button>
+      <button id="searchBtn" title="搜索全部书签（Ctrl+K）">搜索</button>
       <button id="exportBtn" title="把书签数据导出成 JSON 文件（备份/迁移）">导出</button>
       <button id="importBtn" title="从 JSON 文件导入书签数据（覆盖前自动备份）">导入</button>
       <button id="syncBtn" title="GitHub 同步设置">同步</button>
@@ -180,6 +200,18 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-
 
 <input type="file" id="importInput" accept=".json,application/json" hidden onchange="importFile(this)">
 <div id="toast"></div>
+
+<div class="modal" id="searchModal" hidden>
+  <div class="modal-mask" onclick="closeSearch()"></div>
+  <div class="modal-box">
+    <div class="modal-head">
+      <input type="search" id="searchInput" placeholder="搜索标题 / 链接 / Git / 备注…" autocomplete="off">
+      <button onclick="closeSearch()" title="关闭（Esc）">✕</button>
+    </div>
+    <div class="modal-tip" id="searchTip"></div>
+    <div class="modal-list" id="searchResults"></div>
+  </div>
+</div>
 
 <script>
 /* ====== 本地存储 ====== */
@@ -570,6 +602,74 @@ function renderMain(){
   box.innerHTML=html;
 }
 function render(){ renderTree(); renderMain(); }
+
+/* ====== 全局搜索（只读结果，不参与拖拽排序） ====== */
+function collectAllBookmarks(list,out){
+  out=out||[];
+  (list||state.tree).forEach(function(n){
+    if(n.bookmarks) n.bookmarks.forEach(function(bm){ out.push({bm:bm,catId:n.id}); });
+    if(n.children) collectAllBookmarks(n.children,out);
+  });
+  return out;
+}
+function openSearch(){
+  document.getElementById("searchModal").hidden=false;
+  var i=document.getElementById("searchInput");
+  i.value=""; renderSearch(); i.focus();
+}
+function closeSearch(){ document.getElementById("searchModal").hidden=true; }
+function gotoCategory(catId){
+  if(!find(catId)) return;
+  closeSearch();
+  selectedId=catId; expanded={};
+  (function expandTo(id,list,path){
+    path=path||[];
+    for(var i=0;i<list.length;i++){
+      var n=list[i], p=path.concat(n.id);
+      if(n.id===id || (n.children && expandTo(id,n.children,p))){ p.forEach(function(x){ expanded[x]=true; }); return true; }
+    }
+    return false;
+  })(catId,state.tree,[]);
+  render();
+}
+function renderSearch(){
+  var q=document.getElementById("searchInput").value.trim().toLowerCase();
+  var box=document.getElementById("searchResults"), tip=document.getElementById("searchTip");
+  var all=collectAllBookmarks(state.tree,[]);
+  if(!q){
+    tip.textContent="输入关键词搜索全部书签 · Ctrl+K 打开 · Esc 关闭";
+    box.innerHTML='<div class="sr-empty">共 '+all.length+' 个书签，输入关键词开始搜索</div>';
+    return;
+  }
+  var hits=all.filter(function(x){
+    var b=x.bm;
+    return [b.title,b.url,b.gitUrl,b.note].some(function(v){ return String(v||"").toLowerCase().indexOf(q)>=0; });
+  });
+  tip.textContent="找到 "+hits.length+" 条 · 共 "+all.length+" 个书签（点分类名跳转，点标题打开链接）";
+  if(!hits.length){ box.innerHTML='<div class="sr-empty">没有匹配的书签</div>'; return; }
+  box.innerHTML=hits.map(function(x){
+    var b=x.bm, path=pathOf(x.catId)||[];
+    return '<div class="sr-item">'
+      +'<div class="sr-top">'
+      +'<a class="sr-title" draggable="false" target="_blank" rel="noopener" href="'+escapeAttr(b.url)+'">'+escapeHtml(b.title||"(无标题)")+'</a>'
+      +'<span class="sr-cat" title="点击跳转到该分类" data-cat="'+escapeAttr(x.catId)+'">'+escapeHtml(path.join(" / "))+'</span>'
+      +(b.gitUrl?'<a class="bm-git" draggable="false" target="_blank" rel="noopener" href="'+escapeAttr(b.gitUrl)+'" title="'+escapeAttr(b.gitUrl)+'">Git</a>':'')
+      +(b.starred?'<span title="已星标">★</span>':'')
+      +'</div>'
+      +'<div class="sr-url">'+escapeHtml(b.url)+'</div>'
+      +(b.note?'<div class="sr-note">'+escapeHtml(b.note)+'</div>':'')
+      +'</div>';
+  }).join("");
+}
+document.getElementById("searchBtn").onclick=openSearch;
+document.getElementById("searchInput").addEventListener("input",renderSearch);
+document.getElementById("searchResults").addEventListener("click",function(e){
+  var c=e.target.closest(".sr-cat"); if(c) gotoCategory(c.getAttribute("data-cat"));
+});
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey) && String(e.key).toLowerCase()==="k"){ e.preventDefault(); openSearch(); }
+  else if(e.key==="Escape" && !document.getElementById("searchModal").hidden){ closeSearch(); }
+});
 
 /* ====== 主题 ====== */
 function applyTheme(t){
