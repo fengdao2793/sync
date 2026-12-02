@@ -335,8 +335,25 @@
               "title": "Flow Launcher",
               "url": "https://www.flowlauncher.com/",
               "gitUrl": "",
-              "note": "文件搜索11",
+              "note": "文件搜索",
               "created": 1796122779833
+            },
+            {
+              "id": "bmmx5phsaa2k08b",
+              "title": "Argus",
+              "url": "https://argustask.com/",
+              "gitUrl": "https://github.com/Ray-lea/Argus",
+              "note": "任务管理器",
+              "created": 1796190578290
+            },
+            {
+              "id": "bmmx5qem6itiz32",
+              "title": "QuickLook",
+              "url": "https://quicklookapp.vercel.app/",
+              "gitUrl": "https://github.com/QL-Win/QuickLook",
+              "note": "空格预览文件",
+              "created": 1796192110026,
+              "starred": true
             }
           ]
         },
@@ -613,6 +630,14 @@
               "created": 1796118711935
             },
             {
+              "id": "bmmx5p25lmdqzqw",
+              "title": "ShareX",
+              "url": "https://getsharex.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796189849050
+            },
+            {
               "id": "bmmx4ir526p717i",
               "title": "小旺截图",
               "url": "https://www.xiaowang.com/",
@@ -650,7 +675,33 @@
           "id": "bmmw8sb4nyvo9w0",
           "name": "输入法",
           "children": [],
-          "bookmarks": []
+          "bookmarks": [
+            {
+              "id": "bmmx5lv7hp21tr4",
+              "title": "清风输入法",
+              "url": "https://windinput.com/",
+              "gitUrl": "",
+              "note": "五笔输入法",
+              "created": 1796184486061,
+              "starred": true
+            },
+            {
+              "id": "bmmx5lvuqz4juo6",
+              "title": "水杉输入法",
+              "url": "https://msime.app/",
+              "gitUrl": "",
+              "note": "五笔输入法",
+              "created": 1796184516203
+            },
+            {
+              "id": "bmmx5lwc8s2pnsw",
+              "title": "青简输入法",
+              "url": "https://qingjian.app/",
+              "gitUrl": "",
+              "note": "拼音输入法",
+              "created": 1796184538876
+            }
+          ]
         },
         {
           "id": "bmmwep5v4z9rpd1",
@@ -697,7 +748,49 @@
           "id": "bmmwep5w1993uk4",
           "name": "视频播放器",
           "children": [],
-          "bookmarks": []
+          "bookmarks": [
+            {
+              "id": "bmmx5pjn2111z0k",
+              "title": "PotPlayer",
+              "url": "https://potplayer.tv/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796190664825
+            },
+            {
+              "id": "bmmx5pnrbqspl9c",
+              "title": "VLC",
+              "url": "https://www.videolan.org/vlc/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796190856982
+            },
+            {
+              "id": "bmmx5q1hvue3jgd",
+              "title": "MPC-BE",
+              "url": "https://sourceforge.net/projects/mpcbe/",
+              "gitUrl": "https://github.com/Aleksoid1978/MPC-BE",
+              "note": "",
+              "created": 1796191497930
+            },
+            {
+              "id": "bmmx5q21xs6h7f7",
+              "title": "mpv",
+              "url": "https://mpv.io/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796191523920
+            },
+            {
+              "id": "bmmx5qdq0lmfguh",
+              "title": "QuickLook",
+              "url": "https://quicklookapp.vercel.app/",
+              "gitUrl": "https://github.com/QL-Win/QuickLook",
+              "note": "空格预览文件",
+              "created": 1796192068341,
+              "starred": true
+            }
+          ]
         },
         {
           "id": "bmmwep5w70gyze3",
