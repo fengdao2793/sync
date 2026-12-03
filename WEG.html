@@ -67,11 +67,12 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .sync[hidden]{display:none}
 .sync-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
 .sync-tip{color:var(--muted);font-size:12px}
-.sync-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:8px}
-.sync-row label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
-.sync-row label.grow{flex:1;min-width:220px}
+.sync-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.sync-row label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.sync-row label.grow{flex:1;min-width:260px}
+.sync-row input[type=text],.sync-row input[type=password]{flex:1;min-width:120px}
 .sync-row .slash{color:var(--muted)}
-.sync-msg{font-size:12px;color:var(--muted);align-self:center}
+.sync-msg{font-size:12px;color:var(--muted);margin-left:auto}
 .sync-msg.ok{color:var(--green)} .sync-msg.err{color:var(--red)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 14px;box-shadow:var(--shadow);font-size:13px;z-index:50;max-width:80%}
 .toast.err{color:var(--red);border-color:var(--red)}
@@ -104,11 +105,9 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-
     </div>
     <div class="sync-row">
       <label>仓库 owner/repo
-        <span style="display:flex;gap:4px;align-items:center">
-          <input type="text" id="sOwner" placeholder="yourname" autocomplete="off">
-          <span class="slash">/</span>
-          <input type="text" id="sRepo" placeholder="sync" autocomplete="off">
-        </span>
+        <input type="text" id="sOwner" placeholder="yourname" autocomplete="off">
+        <span class="slash">/</span>
+        <input type="text" id="sRepo" placeholder="sync" autocomplete="off">
       </label>
       <label>分支<input type="text" id="sBranch" placeholder="main" autocomplete="off"></label>
       <label>文件路径<input type="text" id="sPath" placeholder="WEG.json" autocomplete="off"></label>
