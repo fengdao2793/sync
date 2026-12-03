@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水电气账单 WEG</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f6f8fa; --card:#ffffff; --border:#d0d7de; --soft:#eaeef2;
+  --text:#1f2328; --muted:#656d76; --accent:#0969da; --accent-soft:#ddf4ff;
+  --water:#0969da; --elec:#bf8700; --gas:#cf222e;
+  --green:#1a7f37; --red:#cf222e; --shadow:0 1px 3px rgba(31,35,40,.08);
+}
+[data-theme="dark"]{
+  --bg:#0d1117; --surface:#161b22; --card:#0d1117; --border:#30363d; --soft:#21262d;
+  --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --accent-soft:#121d2f;
+  --water:#58a6ff; --elec:#e3b341; --gas:#f85149;
+  --green:#3fb950; --red:#f85149; --shadow:0 1px 3px rgba(1,4,9,.6);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;transition:background .2s,color .2s}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;font-weight:600}
+.sub{color:var(--muted);font-size:12px;margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center}
+button{padding:6px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;font:inherit}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.danger{color:var(--red)}
+button.danger:hover{border-color:var(--red)}
+button:disabled{opacity:.6;cursor:not-allowed}
+input{padding:7px 9px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font:inherit}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;box-shadow:var(--shadow);margin-bottom:14px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.bar h2{font-size:16px;margin:0;flex:1}
+.bar .cnt{color:var(--muted);font-size:12px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.legend .lw{background:var(--water)} .legend .le{background:var(--elec)} .legend .lg{background:var(--gas)}
+.year-sep{display:flex;align-items:center;gap:10px;margin:16px 0 8px;color:var(--muted);font-size:12px}
+.year-sep:first-of-type{margin-top:4px}
+.year-sep::before,.year-sep::after{content:"";flex:1;height:1px;background:var(--border)}
+.head,.month-row{display:grid;grid-template-columns:88px repeat(3,72px) minmax(120px,1fr) 104px;gap:10px;align-items:center}
+.head{font-size:12px;color:var(--muted);padding:4px 8px 8px;border-bottom:1px solid var(--border)}
+.month-row{padding:7px 8px;border-bottom:1px solid var(--border);min-height:56px}
+.month-row:last-child{border-bottom:none}
+.month-row:hover{background:var(--surface)}
+.month-row .month{font-weight:600;font-variant-numeric:tabular-nums}
+.val{font-variant-numeric:tabular-nums;white-space:nowrap}
+.val.w{color:var(--water)} .val.e{color:var(--elec)} .val.g{color:var(--gas)}
+.bars{height:48px;display:flex;align-items:flex-end;gap:6px;padding-left:6px}
+.cbar{width:20px;min-height:0;border-radius:3px 3px 0 0;transition:height .2s}
+.cbar.b0{background:var(--water)} .cbar.b1{background:var(--elec)} .cbar.b2{background:var(--gas)}
+.ops{display:flex;gap:6px;justify-content:flex-end}
+.ops button{font-size:12px;padding:3px 8px}
+.empty{text-align:center;color:var(--muted);padding:36px 0}
+.form-card h3{margin:0 0 10px;font-size:14px}
+.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.form-grid label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);min-width:0}
+.form-grid label input{width:100%}
+.form-grid .btns{display:flex;gap:8px;justify-content:flex-end;grid-column:1/-1}
+.sync{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px}
+.sync[hidden]{display:none}
+.sync-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.sync-tip{color:var(--muted);font-size:12px}
+.sync-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:8px}
+.sync-row label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.sync-row label.grow{flex:1;min-width:220px}
+.sync-row .slash{color:var(--muted)}
+.sync-msg{font-size:12px;color:var(--muted);align-self:center}
+.sync-msg.ok{color:var(--green)} .sync-msg.err{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 14px;box-shadow:var(--shadow);font-size:13px;z-index:50;max-width:80%}
+.toast.err{color:var(--red);border-color:var(--red)}
+footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-height:1.9}
+@media(max-width:760px){
+  .head,.month-row{grid-template-columns:70px repeat(3,54px) minmax(80px,1fr)}
+  .month-row .ops{grid-column:1/-1;justify-content:flex-start}
+  .form-grid{grid-template-columns:1fr 1fr}
+}
+</style></head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>💧⚡🔥 水电气账单</h1>
+      <div class="sub">按月记录水 / 电 / 燃气 · 按年份-月份升序 · 每年细线分隔 · 本地存储 · GitHub 同步</div>
+    </div>
+    <div class="tools">
+      <button id="themeBtn" title="切换亮色/暗色">暗色</button>
+      <button id="exportBtn" title="导出 JSON 备份">导出</button>
+      <button id="importBtn" title="从 JSON 导入（覆盖前自动备份）">导入</button>
+      <button id="syncBtn" title="GitHub 同步设置">同步</button>
+    </div>
+  </header>
+
+  <div class="sync" id="syncPanel" hidden>
+    <div class="sync-head">
+      <strong>GitHub 同步</strong>
+      <span class="sync-tip">「更新到Github」写入 WEG.json（页面本身不上传）；「从Github更新」读回远端数据覆盖本地（旧数据自动备份）</span>
+    </div>
+    <div class="sync-row">
+      <label>仓库 owner/repo
+        <span style="display:flex;gap:4px;align-items:center">
+          <input type="text" id="sOwner" placeholder="yourname" autocomplete="off">
+          <span class="slash">/</span>
+          <input type="text" id="sRepo" placeholder="sync" autocomplete="off">
+        </span>
+      </label>
+      <label>分支<input type="text" id="sBranch" placeholder="main" autocomplete="off"></label>
+      <label>文件路径<input type="text" id="sPath" placeholder="WEG.json" autocomplete="off"></label>
+    </div>
+    <div class="sync-row">
+      <label class="grow">Token（fine-grained，仅授权该仓库 contents 读写）
+        <input type="password" id="sToken" placeholder="github_pat_xxx" autocomplete="off">
+      </label>
+    </div>
+    <div class="sync-row">
+      <button id="saveSyncBtn">保存配置</button>
+      <button class="primary" id="pushBtn">更新到Github</button>
+      <button id="pullBtn">从Github更新</button>
+      <span id="syncMsg" class="sync-msg"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="bar">
+      <h2>📊 月度账单</h2>
+      <div class="legend">
+        <span><i class="lw"></i>水</span><span><i class="le"></i>电</span><span><i class="lg"></i>燃气</span>
+      </div>
+      <span class="cnt" id="cnt"></span>
+    </div>
+    <div class="head">
+      <span>月份</span><span>水</span><span>电</span><span>燃气</span><span>柱状图</span><span></span>
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div class="card form-card">
+    <h3 id="formTitle">＋ 录入月度账单</h3>
+    <div class="form-grid">
+      <label>月份<input type="month" id="fMonth"></label>
+      <label>水<input type="number" id="fWater" step="0.01" min="0" placeholder="数值"></label>
+      <label>电<input type="number" id="fElectricity" step="0.01" min="0" placeholder="数值"></label>
+      <label>燃气<input type="number" id="fGas" step="0.01" min="0" placeholder="数值"></label>
+      <div class="btns">
+        <button class="primary" id="submitBtn">录入</button>
+        <button id="cancelBtn" hidden>取消编辑</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="importInput" accept=".json,application/json" hidden onchange="importFile(this)">
+  <div id="toast"></div>
+
+  <footer>
+    数据存于本机 localStorage（键名 WEG_v1）；跨设备用「更新到Github」上传 WEG.json，另一台设备打开后用「从Github更新」读回数据
+  </footer>
+</div>
+
+<script>
+/* ====== 本地存储 ====== */
+var KEY="WEG_v1", KEY_SYNC="WEG_sync", THEME="WEG_theme";
+var state={records:[]};
+var editId=null;
+var FIELDS=["water","electricity","gas"];
+var NAMES=["水","电","燃气"];
+
+function genId(){ return "weg"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function toast(m,err){
+  var t=document.getElementById("toast"); if(!t) return;
+  t.textContent=m; t.className="toast show"+(err?" err":"");
+  setTimeout(function(){ t.className="toast"; },2500);
+}
+function normalizeState(d){
+  if(!d || !Array.isArray(d.records)) d={records:[]};
+  d.records.forEach(function(x){
+    if(!x.id) x.id=genId();
+    if(!/^\d{4}-\d{2}$/.test(String(x.month||""))) x.month="";
+    FIELDS.forEach(function(k){ if(x[k]==null) x[k]=""; });
+  });
+  return d;
+}
+function load(){
+  try{ var r=localStorage.getItem(KEY); if(r) state=normalizeState(JSON.parse(r)); }catch(e){}
+  save();
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ toast("保存失败，可能存储已满或被禁用",true); } }
+function fmt(v){
+  if(v===""||v==null||v===undefined) return "—";
+  var n=Number(v);
+  return isNaN(n) ? String(v) : n.toLocaleString("zh-CN",{maximumFractionDigits:2});
+}
+function sortedRecords(){
+  return state.records.slice().sort(function(a,b){
+    var c=String(a.month).localeCompare(String(b.month));
+    if(c===0) c=String(a.id).localeCompare(String(b.id));
+    return c;
+  });
+}
+
+/* ====== 渲染：按年分组，左侧三列数值 + 右侧柱状图 ====== */
+function render(){
+  var arr=sortedRecords();
+  var max=0;
+  arr.forEach(function(x){ FIELDS.forEach(function(k){ var n=Number(x[k])||0; if(n>max) max=n; }); });
+  var html="", lastYear="";
+  arr.forEach(function(x){
+    var year=String(x.month).slice(0,4);
+    if(year!==lastYear){ html+='<div class="year-sep"><span>'+esc(year)+' 年</span></div>'; lastYear=year; }
+    var bars=FIELDS.map(function(k,i){
+      var v=Number(x[k])||0;
+      var h=max>0 ? Math.max(v>0?3:0, v/max*100) : 0;
+      return '<div class="cbar b'+i+'" style="height:'+h+'%" title="'+NAMES[i]+'：'+fmt(x[k])+'"></div>';
+    }).join("");
+    html+='<div class="month-row" data-id="'+esc(x.id)+'">'
+      +'<div class="month">'+esc(x.month)+'</div>'
+      +'<div class="val w">'+fmt(x.water)+'</div>'
+      +'<div class="val e">'+fmt(x.electricity)+'</div>'
+      +'<div class="val g">'+fmt(x.gas)+'</div>'
+      +'<div class="bars">'+bars+'</div>'
+      +'<div class="ops">'
+        +'<button data-act="edit" title="编辑该月">编辑</button>'
+        +'<button class="danger" data-act="del" title="删除该月">删除</button>'
+      +'</div>'
+    +'</div>';
+  });
+  document.getElementById("list").innerHTML=html || '<div class="empty">暂无记录，在下方录入第一个月吧</div>';
+  var years=arr.length ? arr[0].month.slice(0,4)+" ~ "+arr[arr.length-1].month.slice(0,4) : "—";
+  document.getElementById("cnt").textContent="共 "+arr.length+" 条 · 区间 "+years;
+}
+
+/* ====== 录入 / 编辑 / 删除 ====== */
+function thisMonth(){
+  var d=new Date(), p=function(x){return (x<10?"0":"")+x;};
+  return d.getFullYear()+"-"+p(d.getMonth()+1);
+}
+function resetForm(){
+  editId=null;
+  document.getElementById("fMonth").value=thisMonth();
+  FIELDS.forEach(function(k){ document.getElementById("f"+k.charAt(0).toUpperCase()+k.slice(1)).value=""; });
+  document.getElementById("formTitle").textContent="＋ 录入月度账单";
+  document.getElementById("submitBtn").textContent="录入";
+  document.getElementById("cancelBtn").hidden=true;
+}
+function submitRecord(){
+  var month=document.getElementById("fMonth").value;
+  if(!month){ toast("请选择月份",true); return; }
+  var data={month:month};
+  var hasValue=false;
+  FIELDS.forEach(function(k){
+    var el=document.getElementById("f"+k.charAt(0).toUpperCase()+k.slice(1));
+    var v=el.value.trim();
+    data[k]=v==="" ? "" : Number(v);
+    if(v!=="" && !isNaN(Number(v))) hasValue=true;
+  });
+  if(!hasValue){ toast("至少填写一项数值",true); return; }
+  var target;
+  if(editId){
+    target=state.records.filter(function(x){return x.id===editId;})[0];
+    /* 编辑时若改到已有月份，删掉原记录，避免同月重复 */
+    state.records=state.records.filter(function(x){ return !(x.month===month && x.id!==editId); });
+  }else{
+    target=state.records.filter(function(x){return x.month===month;})[0];
+  }
+  if(target){
+    FIELDS.forEach(function(k){ target[k]=data[k]; });
+    target.month=month;
+  }else{
+    state.records.push({id:genId(),month:month,water:data.water,electricity:data.electricity,gas:data.gas,createdAt:new Date().toISOString()});
+  }
+  save(); resetForm(); render();
+  toast(target ? "已更新 "+month : "已录入 "+month);
+}
+document.getElementById("submitBtn").onclick=submitRecord;
+document.getElementById("cancelBtn").onclick=resetForm;
+document.getElementById("list").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-act]"); if(!btn) return;
+  var row=btn.closest(".month-row"); if(!row) return;
+  var id=row.getAttribute("data-id");
+  var x=state.records.filter(function(r){return r.id===id;})[0];
+  if(!x) return;
+  if(btn.getAttribute("data-act")==="del"){
+    if(!confirm("确定删除 "+x.month+" 的记录？")) return;
+    state.records=state.records.filter(function(r){return r.id!==id;});
+    if(editId===id) resetForm();
+    save(); render(); toast("已删除 "+x.month);
+  }else{
+    editId=id;
+    document.getElementById("fMonth").value=x.month;
+    FIELDS.forEach(function(k){ document.getElementById("f"+k.charAt(0).toUpperCase()+k.slice(1)).value=(x[k]===""?"":String(x[k])); });
+    document.getElementById("formTitle").textContent="✏️ 修改 "+x.month+" 的记录";
+    document.getElementById("submitBtn").textContent="保存修改";
+    document.getElementById("cancelBtn").hidden=false;
+    document.querySelector(".form-card").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+});
+
+/* ====== 主题 ====== */
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  document.getElementById("themeBtn").textContent=(t==="dark")?"亮色":"暗色";
+  try{ localStorage.setItem(THEME,t); }catch(e){}
+}
+document.getElementById("themeBtn").onclick=function(){
+  applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+};
+
+/* ====== GitHub 同步（与 todo/price/bookmark 同一套，含 sha 冲突重试） ====== */
+function b64encode(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64decode(str){
+  var bin=atob(String(str).replace(/\s+/g,"")), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  if(typeof TextDecoder!=="undefined") return new TextDecoder("utf-8").decode(bytes);
+  return decodeURIComponent(escape(bin));
+}
+function ghHeaders(token,put){
+  var h={ "Accept":"application/vnd.github+json", "Authorization":"Bearer "+token, "X-GitHub-Api-Version":"2022-11-28" };
+  if(put) h["Content-Type"]="application/json";
+  return h;
+}
+function msg(m,kind){ var e=document.getElementById("syncMsg"); if(!e) return; e.textContent=m; e.className="sync-msg"+(kind?" "+kind:""); }
+function saveCfg(cfg){ try{ localStorage.setItem(KEY_SYNC,JSON.stringify(cfg)); }catch(e){} }
+function fillCfg(){
+  var c=null; try{ c=JSON.parse(localStorage.getItem(KEY_SYNC)); }catch(e){}
+  if(!c) c={};
+  if(!c.owner) c.owner="fengdao2793";
+  if(!c.repo) c.repo="sync";
+  if(!c.branch) c.branch="main";
+  if(!c.path) c.path="WEG.json";
+  document.getElementById("sOwner").value=c.owner;
+  document.getElementById("sRepo").value=c.repo;
+  document.getElementById("sBranch").value=c.branch;
+  document.getElementById("sPath").value=c.path;
+  if(c.token) document.getElementById("sToken").value=c.token;
+}
+function readCfg(){
+  var cfg={
+    owner:document.getElementById("sOwner").value.trim(),
+    repo:document.getElementById("sRepo").value.trim(),
+    branch:document.getElementById("sBranch").value.trim()||"main",
+    path:document.getElementById("sPath").value.trim()||"WEG.json",
+    token:document.getElementById("sToken").value.trim()
+  };
+  if(!cfg.owner||!cfg.repo){ msg("请先填写 owner / repo","err"); return null; }
+  if(!cfg.token){ msg("请填写 Token（读写仓库需要授权）","err"); return null; }
+  saveCfg(cfg); return cfg;
+}
+function apiGetRaw(cfg,path){
+  var p=(path||cfg.path).split("/").map(encodeURIComponent).join("/");
+  var url="https://api.github.com/repos/"+encodeURIComponent(cfg.owner)+"/"+encodeURIComponent(cfg.repo)+"/contents/"+p+"?ref="+encodeURIComponent(cfg.branch)+"&_t="+Date.now();
+  return fetch(url,{headers:ghHeaders(cfg.token),cache:"no-store"}).then(function(r){
+    if(r.status===404) return {notFound:true};
+    if(!r.ok) return r.json().then(function(j){ throw new Error(j.message||("HTTP "+r.status)); });
+    return r.json().then(function(j){ return Array.isArray(j)?{isDir:true}:{json:j}; });
+  });
+}
+function apiPut(cfg,content,sha,path){
+  var p=(path||cfg.path).split("/").map(encodeURIComponent).join("/");
+  var url="https://api.github.com/repos/"+encodeURIComponent(cfg.owner)+"/"+encodeURIComponent(cfg.repo)+"/contents/"+p;
+  var body={message:"WEG sync "+new Date().toISOString(),content:content,branch:cfg.branch};
+  if(sha) body.sha=sha;
+  return fetch(url,{method:"PUT",headers:ghHeaders(cfg.token,true),body:JSON.stringify(body)}).then(function(r){
+    if(!r.ok) return r.json().then(function(j){ var e=new Error(j.message||("HTTP "+r.status)); e.status=r.status; throw e; });
+    return r.json();
+  });
+}
+function pushOne(cfg,content,path,attempt){
+  attempt=attempt||0;
+  return apiGetRaw(cfg,path).then(function(res){
+    if(res.isDir) throw new Error("远端 "+path+" 是个目录，不能当文件写入");
+    var sha=res&&res.json?res.json.sha:null;
+    return apiPut(cfg,content,sha,path).catch(function(err){
+      var m=(err&&err.message)||"";
+      if(attempt<2 && (err && err.status===409 || /sha|does not match/i.test(m))) return pushOne(cfg,content,path,attempt+1);
+      throw err;
+    });
+  });
+}
+function pushSync(){
+  var cfg=readCfg(); if(!cfg) return;
+  var btn=document.getElementById("pushBtn"); btn.disabled=true; msg("同步中…","");
+  var content=b64encode(JSON.stringify(state,null,2));
+  pushOne(cfg,content,cfg.path,0).then(function(){
+    msg("已更新到Github："+cfg.path+"（"+state.records.length+" 条记录）","ok");
+  }).catch(function(e){
+    var m=(e&&e.message)||String(e);
+    if(/sha|does not match/i.test(m)) m="SHA 冲突（已重试 3 次）；先刷新页面重试，仍失败请先「导出」备份 → "+m;
+    msg("同步失败："+m,"err");
+  }).then(function(){ btn.disabled=false; });
+}
+function armPull(btn,fn){
+  if(btn.getAttribute("data-armed")==="1"){
+    btn.removeAttribute("data-armed"); btn.classList.remove("armed");
+    btn.textContent="从Github更新"; fn(); return;
+  }
+  btn.setAttribute("data-old",btn.textContent);
+  btn.setAttribute("data-armed","1"); btn.textContent="确认覆盖本地？"; btn.classList.add("armed");
+  if(btn._t) clearTimeout(btn._t);
+  btn._t=setTimeout(function(){
+    btn.removeAttribute("data-armed"); btn.classList.remove("armed");
+    btn.textContent=btn.getAttribute("data-old")||"从Github更新";
+  },5000);
+}
+function applyRemote(remote){
+  if(Array.isArray(remote)) remote={records:remote};
+  if(!remote || !Array.isArray(remote.records)) throw new Error("远端数据结构无法识别（应为 {records}）");
+  try{ localStorage.setItem(KEY+"_bak",JSON.stringify(state)); }catch(e){}
+  state=normalizeState({records:remote.records});
+  editId=null; resetForm(); save(); render();
+  return state.records.length;
+}
+function pullSync(){
+  var cfg=readCfg(); if(!cfg) return;
+  var btn=document.getElementById("pullBtn"); btn.disabled=true; msg("读取中…","");
+  apiGetRaw(cfg).then(function(res){
+    if(res.notFound) throw new Error("远端还没有 "+cfg.path+"，请先「更新到Github」");
+    var raw=res.json&&res.json.content;
+    if(!raw) throw new Error("接口没返回文件内容（检查 Token 权限）");
+    var remote; try{ remote=JSON.parse(b64decode(raw)); }catch(e){ throw new Error("远端 "+cfg.path+" 不是合法 JSON"); }
+    var n=applyRemote(remote);
+    msg("已从Github更新（"+n+" 条记录；旧数据已备份）","ok");
+  }).catch(function(err){ msg("更新失败："+((err&&err.message)||err),"err"); })
+    .then(function(){ btn.disabled=false; });
+}
+document.getElementById("syncBtn").onclick=function(){
+  var p=document.getElementById("syncPanel");
+  if(p.hidden){ fillCfg(); p.hidden=false; } else p.hidden=true;
+};
+document.getElementById("saveSyncBtn").onclick=function(){ if(readCfg()) msg("配置已保存（下次自动填充）","ok"); };
+document.getElementById("pushBtn").onclick=pushSync;
+document.getElementById("pullBtn").onclick=function(){ armPull(this,pullSync); };
+
+/* ====== 导出 / 导入 ====== */
+function exportFile(){
+  if(!state.records.length){ toast("当前没有记录可导出"); return; }
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json;charset=utf-8"});
+  var url=URL.createObjectURL(blob), d=new Date(), p=function(x){return (x<10?"0":"")+x;};
+  var name="WEG-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+".json";
+  var a=document.createElement("a"); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+  toast("已导出 "+name);
+}
+function importFile(input){
+  var file=input.files&&input.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var remote;
+    try{ remote=JSON.parse(reader.result); }catch(e){ toast("导入失败：文件不是合法 JSON",true); input.value=""; return; }
+    if(!confirm("导入将覆盖当前本地数据（覆盖前自动备份），确定继续？")){ input.value=""; return; }
+    try{ toast("已导入 "+applyRemote(remote)+" 条记录（旧数据已备份）"); }
+    catch(e){ toast("导入失败："+((e&&e.message)||e),true); }
+    input.value="";
+  };
+  reader.onerror=function(){ toast("读取文件失败",true); input.value=""; };
+  reader.readAsText(file);
+}
+document.getElementById("exportBtn").onclick=exportFile;
+document.getElementById("importBtn").onclick=function(){ document.getElementById("importInput").click(); };
+
+/* ====== 启动 ====== */
+applyTheme(localStorage.getItem(THEME)==="dark"?"dark":"light");
+load(); resetForm(); render();
+</script>
+</body>
+</html>
