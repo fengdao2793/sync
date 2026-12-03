@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参数比对</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f6f8fa; --card:#ffffff; --border:#d0d7de; --soft:#eaeef2;
+  --text:#1f2328; --muted:#656d76; --accent:#0969da; --accent-soft:#ddf4ff;
+  --green:#1a7f37; --red:#cf222e; --shadow:0 1px 3px rgba(31,35,40,.08);
+}
+[data-theme="dark"]{
+  --bg:#0d1117; --surface:#161b22; --card:#0d1117; --border:#30363d; --soft:#21262d;
+  --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --accent-soft:#121d2f;
+  --green:#3fb950; --red:#f85149; --shadow:0 1px 3px rgba(1,4,9,.6);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;transition:background .2s,color .2s}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;font-weight:600}
+.sub{color:var(--muted);font-size:12px;margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center}
+button{padding:6px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;font:inherit}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.danger{color:var(--red)}
+button.danger:hover{border-color:var(--red)}
+input{padding:5px 7px;border:1px solid var(--border);border-radius:5px;background:var(--bg);color:var(--text);font:inherit}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;box-shadow:var(--shadow);margin-bottom:14px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.bar h2{font-size:16px;margin:0;flex:1}
+/* 组（沿用水电燃年份跨度设计） */
+.year-sep{display:flex;align-items:center;gap:10px;margin:18px 0 8px;color:var(--muted);font-size:12px}
+.year-sep:first-of-type{margin-top:4px}
+.year-sep::before,.year-sep::after{content:"";flex:1;height:1px;background:var(--border)}
+.grp-name{font-weight:600;color:var(--text);cursor:pointer;border-bottom:1px dashed var(--border);padding-bottom:1px}
+.grp-name:hover{border-color:var(--accent)}
+.grp-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.grp-tools button{font-size:12px;padding:4px 9px}
+/* 表格：参数竖排(行)、型号横排(列)、横向滚动 */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:6px}
+table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px;min-width:100%}
+thead th,tbody td{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:0;height:38px;vertical-align:middle}
+thead th:last-child,tbody td:last-child{border-right:0}
+tbody tr:last-child td{border-bottom:0}
+thead th{background:var(--surface);font-weight:600;text-align:center;position:relative}
+/* 第一列参数名：固定不随横向滚动 */
+thead th.col-name,tbody td.col-name{position:sticky;left:0;z-index:2;width:150px;min-width:150px;text-align:left;background:var(--surface)}
+tbody td.col-name{background:var(--card);font-weight:600}
+tbody tr:hover td.col-name{background:var(--surface)}
+.cell{padding:7px 10px;min-height:38px;display:flex;align-items:center;justify-content:center;cursor:text;word-break:break-word;white-space:pre-wrap;text-align:center;width:100%;height:100%}
+.cell.name-cell{justify-content:space-between;gap:6px}
+.cell:focus{outline:none}
+.cell-input{width:100%;height:100%;border:0;background:transparent;color:var(--text);font:inherit;padding:7px 10px;text-align:inherit}
+.cell-input:focus{box-shadow:none;border:0}
+.cell-edit{width:100%;height:100%;border:0;background:var(--accent-soft);color:var(--text);font:inherit;padding:7px 10px;text-align:center;outline:none}
+.hd-edit{width:calc(100% - 12px);margin:0 6px;padding:4px 5px;text-align:center;font-weight:600}
+.x-btn{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0 2px;font-size:13px;line-height:1;opacity:.45}
+.x-btn:hover{color:var(--red);opacity:1}
+.add-col-th{color:var(--accent);cursor:pointer;font-weight:600}
+.add-col-th:hover{background:var(--accent-soft)}
+.add-row td{text-align:center;color:var(--accent);cursor:pointer;height:36px;font-weight:600}
+.add-row td:hover{background:var(--accent-soft)}
+.empty{text-align:center;color:var(--muted);padding:34px 0}
+.add-grp{width:100%;border:1px dashed var(--border);background:transparent;color:var(--accent);padding:12px;margin-top:6px}
+.add-grp:hover{background:var(--accent-soft)}
+/* 同步面板 */
+.sync{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px}
+.sync[hidden]{display:none}
+.sync-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.sync-tip{color:var(--muted);font-size:12px}
+.sync-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.sync-row label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.sync-row label.grow{flex:1;min-width:260px}
+.sync-row input[type=text],.sync-row input[type=password]{flex:1;min-width:120px}
+.sync-msg{font-size:12px;color:var(--muted);margin-left:auto}
+.sync-msg.ok{color:var(--green)} .sync-msg.err{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 14px;box-shadow:var(--shadow);font-size:13px;z-index:50;max-width:80%}
+.toast.err{color:var(--red);border-color:var(--red)}
+footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-height:1.9}
+</style></head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>参数比对</h1>
+      <div class="sub"></div>
+    </div>
+    <div class="tools">
+      <button id="themeBtn" title="切换亮色/暗色">暗色</button>
+      <button id="exportBtn" title="导出 JSON 备份">导出</button>
+      <button id="importBtn" title="从 JSON 导入（覆盖前自动备份）">导入</button>
+      <button id="syncBtn" title="GitHub 同步设置">同步</button>
+    </div>
+  </header>
+
+  <div class="sync" id="syncPanel" hidden>
+    <div class="sync-head">
+      <strong>GitHub 同步</strong>
+      <span class="sync-tip">「更新到Github」写入 paraCompare.json（页面本身不上传）；「从Github更新」读回远端数据覆盖本地（旧数据自动备份）</span>
+    </div>
+    <div class="sync-row">
+      <label>仓库 owner/repo
+        <input type="text" id="sOwner" placeholder="yourname" autocomplete="off">
+        <span>/</span>
+        <input type="text" id="sRepo" placeholder="sync" autocomplete="off">
+      </label>
+      <label>分支<input type="text" id="sBranch" placeholder="main" autocomplete="off"></label>
+      <label>文件路径<input type="text" id="sPath" placeholder="paraCompare.json" autocomplete="off"></label>
+    </div>
+    <div class="sync-row">
+      <label class="grow">Token（fine-grained，仅授权该仓库 contents 读写）
+        <input type="password" id="sToken" placeholder="github_pat_xxx" autocomplete="off">
+      </label>
+    </div>
+    <div class="sync-row">
+      <button id="saveSyncBtn">保存配置</button>
+      <button class="primary" id="pushBtn">更新到Github</button>
+      <button id="pullBtn">从Github更新</button>
+      <span id="syncMsg" class="sync-msg"></span>
+    </div>
+  </div>
+
+  <div id="groups"></div>
+  <button class="add-grp" id="addGroupBtn">＋ 新建比对组</button>
+
+  <input type="file" id="importInput" accept=".json,application/json" hidden onchange="importFile(this)">
+  <div id="toast"></div>
+
+  <footer>
+    数据存于本机 localStorage（键名 paraCompare_v1）；跨设备用「更新到Github」上传 paraCompare.json，另一台设备打开后用「从Github更新」读回数据
+  </footer>
+</div>
+
+<script>
+/* ====== 本地存储 ====== */
+var KEY="paraCompare_v1", KEY_SYNC="paraCompare_sync", THEME="paraCompare_theme";
+var state={groups:[]};
+function genId(p){ return p+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function toast(m,err){
+  var t=document.getElementById("toast"); if(!t) return;
+  t.textContent=m; t.className="toast show"+(err?" err":"");
+  setTimeout(function(){ t.className="toast"; },2500);
+}
+function normalize(d){
+  if(!d || !Array.isArray(d.groups)) d={groups:[]};
+  d.groups.forEach(function(g){
+    if(!g.id) g.id=genId("g");
+    if(g.name==null) g.name="未命名组";
+    if(!Array.isArray(g.models)) g.models=[];
+    if(!Array.isArray(g.params)) g.params=[];
+    g.models.forEach(function(m){ if(!m.id) m.id=genId("m"); if(m.name==null) m.name="未命名型号"; });
+    g.params.forEach(function(p){
+      if(!p.id) p.id=genId("p");
+      if(p.name==null) p.name="未命名参数";
+      if(!p.vals || typeof p.vals!=="object" || Array.isArray(p.vals)) p.vals={};
+    });
+  });
+  return d;
+}
+function load(){
+  try{ var r=localStorage.getItem(KEY); if(r) state=normalize(JSON.parse(r)); }catch(e){}
+  save();
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ toast("保存失败，可能存储已满或被禁用",true); } }
+function findGroup(id){ return state.groups.filter(function(g){return g.id===id;})[0]; }
+
+/* ====== 渲染：组块 + 参数竖排 + 型号横排 ====== */
+function render(){
+  var host=document.getElementById("groups"), html="";
+  state.groups.forEach(function(g){
+    var cols=g.models.length;
+    html+='<div class="year-sep"><span class="grp-name" data-g="'+esc(g.id)+'" title="点击改名">'+esc(g.name)+'</span>'
+      +' · 共 '+cols+' 个型号 · '+g.params.length+' 个参数</div>';
+    html+='<div class="card" data-g="'+esc(g.id)+'">';
+    if(cols===0){
+      html+='<div class="empty">这一组还没有型号，点下面的「＋ 添加型号」开始</div>';
+    }else{
+      html+='<div class="tbl-wrap"><table style="width:'+(150+cols*150)+'px"><thead><tr>';
+      html+='<th class="col-name">参数</th>';
+      g.models.forEach(function(m){
+        html+='<th data-m="'+esc(m.id)+'"><div class="cell" data-t="model" data-g="'+esc(g.id)+'" data-m="'+esc(m.id)+'" title="点击改名">'
+          +esc(m.name)+' <span class="x-btn" data-t="delmodel" data-g="'+esc(g.id)+'" data-m="'+esc(m.id)+'" title="删除该型号">×</span></div></th>';
+      });
+      html+='<th class="add-col-th" data-t="addmodel" data-g="'+esc(g.id)+'" title="添加型号">＋</th>';
+      html+='</tr></thead><tbody>';
+      if(g.params.length===0){
+        html+='<tr><td colspan="'+(cols+2)+'" style="text-align:center;color:var(--muted);height:40px">还没有参数，点下面的「＋ 添加参数」开始</td></tr>';
+      }
+      g.params.forEach(function(p){
+        html+='<tr>';
+        html+='<td class="col-name"><div class="cell name-cell" data-t="param" data-g="'+esc(g.id)+'" data-p="'+esc(p.id)+'" title="点击改名">'
+          +'<span>'+esc(p.name)+'</span><span class="x-btn" data-t="delparam" data-g="'+esc(g.id)+'" data-p="'+esc(p.id)+'" title="删除该参数">×</span></div></td>';
+        g.models.forEach(function(m){
+          var v=p.vals[m.id]==null?"":p.vals[m.id];
+          html+='<td><div class="cell'+(v===""?" empty-val":"")+'" data-t="val" data-g="'+esc(g.id)+'" data-p="'+esc(p.id)+'" data-m="'+esc(m.id)+'">'+esc(v)+'</div></td>';
+        });
+        html+='<td></td>';
+        html+='</tr>';
+      });
+      html+='<tr class="add-row"><td colspan="'+(cols+2)+'" data-t="addparam" data-g="'+esc(g.id)+'">＋ 添加参数</td></tr>';
+      html+='</tbody></table></div>';
+    }
+    html+='<div class="grp-tools">'
+      +'<button data-t="addparam" data-g="'+esc(g.id)+'">＋ 添加参数（行）</button>'
+      +'<button data-t="addmodel" data-g="'+esc(g.id)+'">＋ 添加型号（列）</button>'
+      +'<button data-t="rename" data-g="'+esc(g.id)+'">重命名组</button>'
+      +'<button class="danger" data-t="delgroup" data-g="'+esc(g.id)+'">删除组</button>'
+      +'</div>';
+    html+='</div>';
+  });
+  host.innerHTML=html || '<div class="empty" style="background:var(--card);border:1px solid var(--border);border-radius:8px">还没有比对组，点下面的「＋ 新建比对组」开始</div>';
+}
+
+/* ====== 就地编辑 ====== */
+function makeEditable(el, current, onSave, isName){
+  if(el.querySelector("input")) return;
+  var old=el.innerHTML;
+  var input=document.createElement("input");
+  input.className="cell-edit";
+  input.value=current;
+  if(isName) input.style.textAlign="left";
+  el.textContent="";
+  el.appendChild(input);
+  input.focus(); input.select();
+  var done=false;
+  function finish(commit){
+    if(done) return; done=true;
+    var v=input.value.trim();
+    if(commit && v && v!==current) onSave(v);
+    else render();
+  }
+  input.addEventListener("blur",function(){ finish(true); });
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){ e.preventDefault(); finish(true); }
+    else if(e.key==="Escape"){ e.preventDefault(); finish(false); }
+  });
+}
+
+/* ====== 事件委托 ====== */
+document.getElementById("groups").addEventListener("click",function(e){
+  var el=e.target.closest("[data-t]"); if(!el) return;
+  var t=el.getAttribute("data-t"), gid=el.getAttribute("data-g");
+  var g=findGroup(gid); if(!g) return;
+
+  if(t==="grp-name" || t==="rename"){
+    var nameEl=t==="grp-name"?el:document.querySelector('.grp-name[data-g="'+gid+'"]');
+    makeEditable(nameEl,g.name,function(v){ g.name=v; save(); render(); toast("组已重命名"); },true);
+    return;
+  }
+  if(t==="param"){
+    var pid=el.getAttribute("data-p");
+    var p=g.params.filter(function(x){return x.id===pid;})[0]; if(!p) return;
+    makeEditable(el,p.name,function(v){ p.name=v; save(); render(); },true);
+    return;
+  }
+  if(t==="model"){
+    var mid=el.getAttribute("data-m");
+    var m=g.models.filter(function(x){return x.id===mid;})[0]; if(!m) return;
+    makeEditable(el,m.name,function(v){ m.name=v; save(); render(); },true);
+    return;
+  }
+  if(t==="val"){
+    var pid=el.getAttribute("data-p"), mid=el.getAttribute("data-m");
+    var p=g.params.filter(function(x){return x.id===pid;})[0]; if(!p) return;
+    var cur=p.vals[mid]==null?"":p.vals[mid];
+    makeEditable(el,cur,function(v){ p.vals[mid]=v; save(); render(); },false);
+    return;
+  }
+  if(t==="addparam"){
+    var np={id:genId("p"),name:"新参数",vals:{}};
+    g.params.push(np); save(); render();
+    var cell=document.querySelector('.cell[data-t="param"][data-p="'+np.id+'"]');
+    if(cell) makeEditable(cell,np.name,function(v){ np.name=v; save(); render(); },true);
+    return;
+  }
+  if(t==="addmodel"){
+    var nm={id:genId("m"),name:"新型号"};
+    g.models.push(nm); save(); render();
+    var cell=document.querySelector('.cell[data-t="model"][data-m="'+nm.id+'"]');
+    if(cell) makeEditable(cell,nm.name,function(v){ nm.name=v; save(); render(); },true);
+    return;
+  }
+  if(t==="delparam"){
+    var pid=el.getAttribute("data-p");
+    var p=g.params.filter(function(x){return x.id===pid;})[0]; if(!p) return;
+    if(!confirm("确定删除参数「"+p.name+"」？")) return;
+    g.params=g.params.filter(function(x){return x.id!==pid;});
+    save(); render(); toast("已删除参数"); return;
+  }
+  if(t==="delmodel"){
+    var mid=el.getAttribute("data-m");
+    var m=g.models.filter(function(x){return x.id===mid;})[0]; if(!m) return;
+    if(!confirm("确定删除型号「"+m.name+"」？该列所有值也会删除")) return;
+    g.models=g.models.filter(function(x){return x.id!==mid;});
+    g.params.forEach(function(p){ delete p.vals[mid]; });
+    save(); render(); toast("已删除型号"); return;
+  }
+  if(t==="delgroup"){
+    if(!confirm("确定删除组「"+g.name+"」？该组所有型号和参数都会删除")) return;
+    state.groups=state.groups.filter(function(x){return x.id!==gid;});
+    save(); render(); toast("已删除组"); return;
+  }
+});
+
+document.getElementById("addGroupBtn").onclick=function(){
+  var ng={id:genId("g"),name:"新比对组",models:[],params:[]};
+  state.groups.push(ng); save(); render();
+  var el=document.querySelector('.grp-name[data-g="'+ng.id+'"]');
+  if(el){ el.scrollIntoView({behavior:"smooth",block:"center"}); makeEditable(el,ng.name,function(v){ ng.name=v; save(); render(); },true); }
+};
+
+/* ====== 主题 ====== */
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  document.getElementById("themeBtn").textContent=(t==="dark")?"亮色":"暗色";
+  try{ localStorage.setItem(THEME,t); }catch(e){}
+}
+document.getElementById("themeBtn").onclick=function(){
+  applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+};
+
+/* ====== GitHub 同步（与同仓库其他工具同一套，含 sha 冲突重试） ====== */
+function b64encode(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64decode(str){
+  var bin=atob(String(str).replace(/\s+/g,"")), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  if(typeof TextDecoder!=="undefined") return new TextDecoder("utf-8").decode(bytes);
+  return decodeURIComponent(escape(bin));
+}
+function ghHeaders(token,put){
+  var h={ "Accept":"application/vnd.github+json", "Authorization":"Bearer "+token, "X-GitHub-Api-Version":"2022-11-28" };
+  if(put) h["Content-Type"]="application/json";
+  return h;
+}
+function msg(m,kind){ var e=document.getElementById("syncMsg"); if(!e) return; e.textContent=m; e.className="sync-msg"+(kind?" "+kind:""); }
+function saveCfg(cfg){ try{ localStorage.setItem(KEY_SYNC,JSON.stringify(cfg)); }catch(e){} }
+function fillCfg(){
+  var c=null; try{ c=JSON.parse(localStorage.getItem(KEY_SYNC)); }catch(e){}
+  if(!c) c={};
+  if(!c.owner) c.owner="fengdao2793";
+  if(!c.repo) c.repo="sync";
+  if(!c.branch) c.branch="main";
+  if(!c.path) c.path="paraCompare.json";
+  document.getElementById("sOwner").value=c.owner;
+  document.getElementById("sRepo").value=c.repo;
+  document.getElementById("sBranch").value=c.branch;
+  document.getElementById("sPath").value=c.path;
+  if(c.token) document.getElementById("sToken").value=c.token;
+}
+function readCfg(){
+  var cfg={
+    owner:document.getElementById("sOwner").value.trim(),
+    repo:document.getElementById("sRepo").value.trim(),
+    branch:document.getElementById("sBranch").value.trim()||"main",
+    path:document.getElementById("sPath").value.trim()||"paraCompare.json",
+    token:document.getElementById("sToken").value.trim()
+  };
+  if(!cfg.owner||!cfg.repo){ msg("请先填写 owner / repo","err"); return null; }
+  if(!cfg.token){ msg("请填写 Token（读写仓库需要授权）","err"); return null; }
+  saveCfg(cfg); return cfg;
+}
+function apiGetRaw(cfg,path){
+  var p=(path||cfg.path).split("/").map(encodeURIComponent).join("/");
+  var url="https://api.github.com/repos/"+encodeURIComponent(cfg.owner)+"/"+encodeURIComponent(cfg.repo)+"/contents/"+p+"?ref="+encodeURIComponent(cfg.branch)+"&_t="+Date.now();
+  return fetch(url,{headers:ghHeaders(cfg.token),cache:"no-store"}).then(function(r){
+    if(r.status===404) return {notFound:true};
+    if(!r.ok) return r.json().then(function(j){ throw new Error(j.message||("HTTP "+r.status)); });
+    return r.json().then(function(j){ return Array.isArray(j)?{isDir:true}:{json:j}; });
+  });
+}
+function apiPut(cfg,content,sha,path){
+  var p=(path||cfg.path).split("/").map(encodeURIComponent).join("/");
+  var url="https://api.github.com/repos/"+encodeURIComponent(cfg.owner)+"/"+encodeURIComponent(cfg.repo)+"/contents/"+p;
+  var body={message:"paraCompare sync "+new Date().toISOString(),content:content,branch:cfg.branch};
+  if(sha) body.sha=sha;
+  return fetch(url,{method:"PUT",headers:ghHeaders(cfg.token,true),body:JSON.stringify(body)}).then(function(r){
+    if(!r.ok) return r.json().then(function(j){ var e=new Error(j.message||("HTTP "+r.status)); e.status=r.status; throw e; });
+    return r.json();
+  });
+}
+function pushOne(cfg,content,path,attempt){
+  attempt=attempt||0;
+  return apiGetRaw(cfg,path).then(function(res){
+    if(res.isDir) throw new Error("远端 "+path+" 是个目录，不能当文件写入");
+    var sha=res&&res.json?res.json.sha:null;
+    return apiPut(cfg,content,sha,path).catch(function(err){
+      var m=(err&&err.message)||"";
+      if(attempt<2 && (err && err.status===409 || /sha|does not match/i.test(m))) return pushOne(cfg,content,path,attempt+1);
+      throw err;
+    });
+  });
+}
+function pushSync(){
+  var cfg=readCfg(); if(!cfg) return;
+  var btn=document.getElementById("pushBtn"); btn.disabled=true; msg("同步中…","");
+  var content=b64encode(JSON.stringify(state,null,2));
+  pushOne(cfg,content,cfg.path,0).then(function(){
+    msg("已更新到Github："+cfg.path,"ok");
+  }).catch(function(e){
+    var m=(e&&e.message)||String(e);
+    if(/sha|does not match/i.test(m)) m="SHA 冲突（已重试 3 次）；先刷新页面重试，仍失败请先「导出」备份 → "+m;
+    msg("同步失败："+m,"err");
+  }).then(function(){ btn.disabled=false; });
+}
+function armPull(btn,fn){
+  if(btn.getAttribute("data-armed")==="1"){
+    btn.removeAttribute("data-armed"); btn.classList.remove("armed");
+    btn.textContent="从Github更新"; fn(); return;
+  }
+  btn.setAttribute("data-old",btn.textContent);
+  btn.setAttribute("data-armed","1"); btn.textContent="确认覆盖本地？"; btn.classList.add("armed");
+  if(btn._t) clearTimeout(btn._t);
+  btn._t=setTimeout(function(){
+    btn.removeAttribute("data-armed"); btn.classList.remove("armed");
+    btn.textContent=btn.getAttribute("data-old")||"从Github更新";
+  },5000);
+}
+function applyRemote(remote){
+  state=normalize(remote);
+  save(); render();
+  return state.groups.length;
+}
+function pullSync(){
+  var cfg=readCfg(); if(!cfg) return;
+  var btn=document.getElementById("pullBtn"); btn.disabled=true; msg("读取中…","");
+  apiGetRaw(cfg).then(function(res){
+    if(res.notFound) throw new Error("远端还没有 "+cfg.path+"，请先「更新到Github」");
+    var raw=res.json&&res.json.content;
+    if(!raw) throw new Error("接口没返回文件内容（检查 Token 权限）");
+    var remote; try{ remote=JSON.parse(b64decode(raw)); }catch(e){ throw new Error("远端 "+cfg.path+" 不是合法 JSON"); }
+    var n=applyRemote(remote);
+    msg("已从Github更新（"+n+" 个组；旧数据已备份）","ok");
+  }).catch(function(err){ msg("更新失败："+((err&&err.message)||err),"err"); })
+    .then(function(){ btn.disabled=false; });
+}
+document.getElementById("syncBtn").onclick=function(){
+  var p=document.getElementById("syncPanel");
+  if(p.hidden){ fillCfg(); p.hidden=false; } else p.hidden=true;
+};
+document.getElementById("saveSyncBtn").onclick=function(){ if(readCfg()) msg("配置已保存（下次自动填充）","ok"); };
+document.getElementById("pushBtn").onclick=pushSync;
+document.getElementById("pullBtn").onclick=function(){ armPull(this,pullSync); };
+
+/* ====== 导出 / 导入 ====== */
+function exportFile(){
+  var n=0; state.groups.forEach(function(g){ n+=g.params.length; });
+  if(!state.groups.length){ toast("当前没有数据可导出"); return; }
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json;charset=utf-8"});
+  var url=URL.createObjectURL(blob), d=new Date(), p=function(x){return (x<10?"0":"")+x;};
+  var name="paraCompare-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+".json";
+  var a=document.createElement("a"); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); },1000);
+  toast("已导出 "+name);
+}
+function importFile(input){
+  var file=input.files&&input.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var remote;
+    try{ remote=JSON.parse(reader.result); }catch(e){ toast("导入失败：文件不是合法 JSON",true); input.value=""; return; }
+    if(!confirm("导入将覆盖当前本地数据（覆盖前自动备份），确定继续？")){ input.value=""; return; }
+    try{ localStorage.setItem(KEY+"_bak",JSON.stringify(state)); toast("已导入 "+applyRemote(remote)+" 个组（旧数据已备份）"); }
+    catch(e){ toast("导入失败："+((e&&e.message)||e),true); }
+    input.value="";
+  };
+  reader.onerror=function(){ toast("读取文件失败",true); input.value=""; };
+  reader.readAsText(file);
+}
+document.getElementById("exportBtn").onclick=exportFile;
+document.getElementById("importBtn").onclick=function(){ document.getElementById("importInput").click(); };
+
+/* ====== 启动 ====== */
+applyTheme(localStorage.getItem(THEME)==="dark"?"dark":"light");
+load(); render();
+</script>
+</body>
+</html>
