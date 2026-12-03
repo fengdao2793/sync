@@ -42,10 +42,10 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .year-sep:first-child{margin-top:4px}
 .year-sep::before,.year-sep::after{content:"";flex:1;height:1px;background:var(--border)}
 /* 年度整体：左表格 + 右柱状图（垂直居中） */
-.year-block{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.78fr);gap:18px;align-items:center;
+.year-block{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:18px;align-items:center;
   background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px}
-.head,.month-row{display:grid;grid-template-columns:78px 40px 60px 40px 66px 44px 68px minmax(72px,1fr);gap:3px;align-items:center}
-.head{font-size:11px;color:var(--muted);padding:2px 4px 7px;border-bottom:1px solid var(--border)}
+.head,.month-row{display:grid;grid-template-columns:78px 40px 66px 40px 66px 44px 66px 92px;gap:3px;align-items:center}
+.head{font-size:13px;color:var(--muted);padding:2px 4px 7px;border-bottom:1px solid var(--border);line-height:1.25}
 .month-row{padding:5px 4px;border-bottom:1px solid var(--border);min-height:32px}
 .month-row:last-child{border-bottom:none}
 .month-row:hover{background:var(--card)}
@@ -287,7 +287,7 @@ function render(){
     g.items.forEach(function(x){ byMonth[Number(String(x.month).slice(5,7))]=x; });
     html+='<div class="year-sep"><span>'+esc(g.year)+' 年 · 共 '+g.items.length+' 条</span></div>';
     html+='<div class="year-block" data-year="'+esc(g.year)+'"><div class="year-table">';
-    html+='<div class="head"><span>月份</span><span>水</span><span>用量(吨)</span><span>电</span><span>用量(千瓦时)</span><span>燃气</span><span>用量(立方米)</span><span style="text-align:right">操作</span></div>';
+    html+='<div class="head"><span>月份</span><span>水</span><span>用量<br>(吨)</span><span>电</span><span>用量<br>(千瓦时)</span><span>燃气</span><span>用量<br>(立方米)</span><span style="text-align:right">操作</span></div>';
     for(var m=1;m<=12;m++){
       var x=byMonth[m], label=g.year+"-"+p2(m);
       html+='<div class="month-row'+(x?"":" blank")+'" data-id="'+esc(x?x.id:"")+'" data-month="'+esc(label)+'">'
