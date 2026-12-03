@@ -37,20 +37,24 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .bar h2{font-size:16px;margin:0;flex:1}
 .bar .cnt{color:var(--muted);font-size:12px}
+.bar .yc-legend{margin:0;gap:12px}
 .year-sep{display:flex;align-items:center;gap:10px;margin:16px 0 8px;color:var(--muted);font-size:12px}
 .year-sep:first-of-type{margin-top:4px}
 .year-sep::before,.year-sep::after{content:"";flex:1;height:1px;background:var(--border)}
-.head,.month-row{display:grid;grid-template-columns:88px repeat(3,64px 70px) 104px;gap:8px;align-items:center}
+.head,.month-row{display:grid;grid-template-columns:80px repeat(3,56px 70px) minmax(92px,1fr);gap:5px;align-items:center}
 .head{font-size:12px;color:var(--muted);padding:4px 8px 8px;border-bottom:1px solid var(--border)}
 .month-row{padding:7px 8px;border-bottom:1px solid var(--border);min-height:48px}
 .month-row:last-child{border-bottom:none}
 .month-row:hover{background:var(--surface)}
 .month-row .month{font-weight:600;font-variant-numeric:tabular-nums}
 .val{font-variant-numeric:tabular-nums;white-space:nowrap}
+.val.w,.val.e,.val.g{font-weight:700}
 .val.w{color:var(--water)} .val.e{color:var(--elec)} .val.g{color:var(--gas)}
 .val.u{color:var(--muted);font-size:12px}
-/* 年度柱状图 */
+/* 年度柱状图（账单下方） */
+.chart-card{margin-top:14px}
 .year-chart{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px 8px;margin:6px 0 10px}
+.year-chart:last-child{margin-bottom:0}
 .yc-title{font-size:13px;font-weight:600;text-align:center;margin-bottom:8px}
 .yc-plot{display:flex;align-items:flex-end;gap:4px;height:84px}
 .yc-month{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
@@ -88,7 +92,7 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .toast.err{color:var(--red);border-color:var(--red)}
 footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-height:1.9}
 @media(max-width:760px){
-  .head,.month-row{grid-template-columns:66px repeat(3,44px 52px) 86px}
+  .head,.month-row{grid-template-columns:62px repeat(3,42px 48px) minmax(76px,1fr);gap:3px}
   .month-row .ops{gap:4px}
   .month-row .ops button{font-size:11px;padding:3px 5px}
   .year-chart{padding:8px 6px 6px}
@@ -159,12 +163,18 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-
   <div class="card">
     <div class="bar">
       <h2>📊 月度账单</h2>
+      <div class="yc-legend" id="legend"></div>
       <span class="cnt" id="cnt"></span>
     </div>
     <div class="head">
       <span>月份</span><span>水</span><span>用量(吨)</span><span>电</span><span>用量(千瓦时)</span><span>燃气</span><span>用量(立方米)</span><span>操作</span>
     </div>
     <div id="list"></div>
+  </div>
+
+  <div class="card chart-card">
+    <div class="bar"><h2>📈 年度柱状图</h2></div>
+    <div id="charts"></div>
   </div>
 
   <input type="file" id="importInput" accept=".json,application/json" hidden onchange="importFile(this)">
@@ -233,7 +243,12 @@ function loadVisible(){
 }
 function saveVisible(){ try{ localStorage.setItem(VIS_KEY,JSON.stringify(visible)); }catch(e){} }
 
-/* ====== 渲染：每月一行数值+操作；每自然年一个 12 月柱状图 ====== */
+/* ====== 渲染：账单 = 数值行（含年度细线）；柱状图统一放下方 ====== */
+function renderLegend(){
+  document.getElementById("legend").innerHTML=FIELDS.map(function(k,i){
+    return '<button class="lg-item k'+i+(visible[i]?"":" off")+'" data-k="'+i+'" title="点击隐藏/显示'+NAMES[i]+'"><i></i>'+NAMES[i]+'</button>';
+  }).join("");
+}
 function yearChart(year, items){
   var byMonth={};
   items.forEach(function(x){ byMonth[Number(String(x.month).slice(5,7))]=x; });
@@ -255,10 +270,6 @@ function yearChart(year, items){
   }
   h+='</div><div class="yc-x">';
   for(var m=1;m<=12;m++) h+='<span>'+m+'</span>';
-  h+='</div><div class="yc-legend">';
-  FIELDS.forEach(function(k,i){
-    h+='<button class="lg-item k'+i+(visible[i]?"":" off")+'" data-k="'+i+'" title="点击隐藏/显示'+NAMES[i]+'"><i></i>'+NAMES[i]+'</button>';
-  });
   return h+'</div></div>';
 }
 function render(){
@@ -268,9 +279,9 @@ function render(){
     if(year!==lastYear){ groups.push({year:year,items:[]}); lastYear=year; }
     groups[groups.length-1].items.push(x);
   });
+  var charts="";
   groups.forEach(function(g){
     html+='<div class="year-sep"><span>'+esc(g.year)+' 年</span></div>';
-    html+=yearChart(g.year,g.items);
     g.items.forEach(function(x){
       html+='<div class="month-row" data-id="'+esc(x.id)+'">'
         +'<div class="month">'+esc(x.month)+'</div>'
@@ -286,8 +297,11 @@ function render(){
         +'</div>'
       +'</div>';
     });
+    charts+=yearChart(g.year,g.items);
   });
   document.getElementById("list").innerHTML=html || '<div class="empty">暂无记录，在上方的录入表单填入第一个月吧</div>';
+  document.getElementById("charts").innerHTML=charts;
+  renderLegend();
   var years=arr.length ? arr[0].month.slice(0,4)+" ~ "+arr[arr.length-1].month.slice(0,4) : "—";
   document.getElementById("cnt").textContent="共 "+arr.length+" 条 · 区间 "+years;
 }
@@ -338,13 +352,12 @@ function submitRecord(){
 }
 document.getElementById("submitBtn").onclick=submitRecord;
 document.getElementById("cancelBtn").onclick=resetForm;
+document.getElementById("legend").addEventListener("click",function(e){
+  var lg=e.target.closest(".lg-item"); if(!lg) return;
+  var i=Number(lg.getAttribute("data-k"));
+  if(i>=0 && i<3){ visible[i]=!visible[i]; saveVisible(); render(); }
+});
 document.getElementById("list").addEventListener("click",function(e){
-  var lg=e.target.closest(".lg-item");
-  if(lg){
-    var i=Number(lg.getAttribute("data-k"));
-    if(i>=0 && i<3){ visible[i]=!visible[i]; saveVisible(); render(); }
-    return;
-  }
   var btn=e.target.closest("button[data-act]"); if(!btn) return;
   var row=btn.closest(".month-row"); if(!row) return;
   var id=row.getAttribute("data-id");
