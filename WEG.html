@@ -37,40 +37,43 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .bar h2{font-size:16px;margin:0;flex:1}
 .bar .cnt{color:var(--muted);font-size:12px}
-.bar .yc-legend{margin:0;gap:12px}
-.year-sep{display:flex;align-items:center;gap:10px;margin:16px 0 8px;color:var(--muted);font-size:12px}
-.year-sep:first-of-type{margin-top:4px}
+/* 年份分隔（细线） */
+.year-sep{display:flex;align-items:center;gap:10px;margin:18px 0 8px;color:var(--muted);font-size:12px}
+.year-sep:first-child{margin-top:4px}
 .year-sep::before,.year-sep::after{content:"";flex:1;height:1px;background:var(--border)}
-.head,.month-row{display:grid;grid-template-columns:80px repeat(3,56px 70px) minmax(92px,1fr);gap:5px;align-items:center}
-.head{font-size:12px;color:var(--muted);padding:4px 8px 8px;border-bottom:1px solid var(--border)}
-.month-row{padding:7px 8px;border-bottom:1px solid var(--border);min-height:48px}
+/* 年度整体：左表格 + 右柱状图（垂直居中） */
+.year-block{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.78fr);gap:18px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.head,.month-row{display:grid;grid-template-columns:78px 40px 60px 40px 66px 44px 68px minmax(72px,1fr);gap:3px;align-items:center}
+.head{font-size:11px;color:var(--muted);padding:2px 4px 7px;border-bottom:1px solid var(--border)}
+.month-row{padding:5px 4px;border-bottom:1px solid var(--border);min-height:32px}
 .month-row:last-child{border-bottom:none}
-.month-row:hover{background:var(--surface)}
-.month-row .month{font-weight:600;font-variant-numeric:tabular-nums}
-.val{font-variant-numeric:tabular-nums;white-space:nowrap}
+.month-row:hover{background:var(--card)}
+.month-row.blank{color:var(--muted)}
+.month-row .month{font-weight:600;font-variant-numeric:tabular-nums;font-size:12px}
+.val{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}
 .val.w,.val.e,.val.g{font-weight:700}
 .val.w{color:var(--water)} .val.e{color:var(--elec)} .val.g{color:var(--gas)}
-.val.u{color:var(--muted);font-size:12px}
-/* 年度柱状图（账单下方） */
-.chart-card{margin-top:14px}
-.year-chart{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px 8px;margin:6px 0 10px}
-.year-chart:last-child{margin-bottom:0}
-.yc-title{font-size:13px;font-weight:600;text-align:center;margin-bottom:8px}
-.yc-plot{display:flex;align-items:flex-end;gap:4px;height:84px}
-.yc-month{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
-.yc-bar{position:relative;width:8px;min-height:0;border-radius:2px 2px 0 0;transition:height .2s}
+.val.u{color:var(--muted);font-size:11px}
+/* 年度柱状图：每年独立图例，整块垂直居中 */
+.year-chart{min-width:0;align-self:center}
+.yc-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:14px}
+.yc-title{font-size:12px;font-weight:600}
+.yc-legend{display:flex;gap:6px}
+.lg-item{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--text);background:transparent;border:0;padding:2px 3px;cursor:pointer}
+.lg-item i{display:inline-block;width:8px;height:8px;border-radius:2px}
+.lg-item.k0 i{background:var(--water)} .lg-item.k1 i{background:var(--elec)} .lg-item.k2 i{background:var(--gas)}
+.lg-item.off{opacity:.35;text-decoration:line-through}
+.yc-plot{display:flex;align-items:flex-end;gap:2px;height:72px}
+.yc-month{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:1px}
+.yc-bar{position:relative;width:5px;min-height:0;border-radius:2px 2px 0 0;transition:height .2s}
 .yc-bar.b0{background:var(--water)} .yc-bar.b1{background:var(--elec)} .yc-bar.b2{background:var(--gas)}
 .yc-bar.off{visibility:hidden}
 .yc-val{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:9px;line-height:1.1;color:var(--muted);white-space:nowrap}
-.yc-x{display:flex;gap:4px;padding:3px 0 0}
+.yc-x{display:flex;gap:2px;margin-top:4px}
 .yc-x span{flex:1;min-width:0;text-align:center;font-size:10px;color:var(--muted)}
-.yc-legend{display:flex;justify-content:center;gap:16px;margin-top:6px}
-.lg-item{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--text);background:transparent;border:0;padding:2px 4px;cursor:pointer}
-.lg-item i{display:inline-block;width:9px;height:9px;border-radius:2px}
-.lg-item.k0 i{background:var(--water)} .lg-item.k1 i{background:var(--elec)} .lg-item.k2 i{background:var(--gas)}
-.lg-item.off{opacity:.35;text-decoration:line-through}
-.ops{display:flex;gap:6px;justify-content:flex-end}
-.ops button{font-size:12px;padding:3px 8px}
+.ops{display:flex;gap:5px;justify-content:flex-end}
+.ops button{font-size:11px;padding:3px 7px}
 .empty{text-align:center;color:var(--muted);padding:36px 0}
 .form-card h3{margin:0 0 10px;font-size:14px}
 .form-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
@@ -92,11 +95,11 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .toast.err{color:var(--red);border-color:var(--red)}
 footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-height:1.9}
 @media(max-width:760px){
-  .head,.month-row{grid-template-columns:62px repeat(3,42px 48px) minmax(76px,1fr);gap:3px}
+  .year-block{grid-template-columns:1fr;gap:14px}
+  .head,.month-row{grid-template-columns:66px 34px 48px 34px 52px 38px 54px minmax(66px,1fr);gap:2px}
   .month-row .ops{gap:4px}
   .month-row .ops button{font-size:11px;padding:3px 5px}
-  .year-chart{padding:8px 6px 6px}
-  .yc-bar{width:6px}
+  .yc-bar{width:4px}
   .yc-val{font-size:8px}
   .form-grid{grid-template-columns:1fr 1fr}
 }
@@ -162,19 +165,10 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-
 
   <div class="card">
     <div class="bar">
-      <h2>📊 月度账单</h2>
-      <div class="yc-legend" id="legend"></div>
+      <h2>📊 月度账单 · 年度图表</h2>
       <span class="cnt" id="cnt"></span>
     </div>
-    <div class="head">
-      <span>月份</span><span>水</span><span>用量(吨)</span><span>电</span><span>用量(千瓦时)</span><span>燃气</span><span>用量(立方米)</span><span>操作</span>
-    </div>
     <div id="list"></div>
-  </div>
-
-  <div class="card chart-card">
-    <div class="bar"><h2>📈 年度柱状图</h2></div>
-    <div id="charts"></div>
   </div>
 
   <input type="file" id="importInput" accept=".json,application/json" hidden onchange="importFile(this)">
@@ -231,40 +225,49 @@ function sortedRecords(){
   });
 }
 
-/* ====== 年度柱状图显示开关（图例点击切换，默认三项全显示） ====== */
+/* ====== 图例显示开关：按年独立（默认三项全显示） ====== */
 var VIS_KEY="WEG_visible";
 var visible=loadVisible();
 function p2(n){ return (n<10?"0":"")+n; }
+function defVis(){ return [true,true,true]; }
 function loadVisible(){
-  try{ var a=JSON.parse(localStorage.getItem(VIS_KEY));
-    if(Array.isArray(a)&&a.length===3) return a.map(function(x){ return x!==false; });
+  try{ var o=JSON.parse(localStorage.getItem(VIS_KEY));
+    if(o && typeof o==="object" && !Array.isArray(o)) return o;   /* {年:[b,b,b]} */
   }catch(e){}
-  return [true,true,true];
+  return {};
+}
+function visOf(year){
+  var a=visible[year];
+  if(!Array.isArray(a)||a.length!==3) return defVis();
+  return a.map(function(x){ return x!==false; });
 }
 function saveVisible(){ try{ localStorage.setItem(VIS_KEY,JSON.stringify(visible)); }catch(e){} }
 
-/* ====== 渲染：账单 = 数值行（含年度细线）；柱状图统一放下方 ====== */
-function renderLegend(){
-  document.getElementById("legend").innerHTML=FIELDS.map(function(k,i){
-    return '<button class="lg-item k'+i+(visible[i]?"":" off")+'" data-k="'+i+'" title="点击隐藏/显示'+NAMES[i]+'"><i></i>'+NAMES[i]+'</button>';
-  }).join("");
+/* ====== 渲染：一年一个整体（左 12 行数值 + 右柱状图垂直居中） ====== */
+function legendHtml(year){
+  var v=visOf(year), h='<div class="yc-legend">';
+  FIELDS.forEach(function(k,i){
+    h+='<button class="lg-item k'+i+(v[i]?"":" off")+'" data-year="'+esc(year)+'" data-k="'+i+'" title="点击隐藏/显示'+NAMES[i]+'"><i></i>'+NAMES[i]+'</button>';
+  });
+  return h+'</div>';
 }
 function yearChart(year, items){
   var byMonth={};
   items.forEach(function(x){ byMonth[Number(String(x.month).slice(5,7))]=x; });
   var max=0;
   items.forEach(function(x){ FIELDS.forEach(function(k){ var n=Number(x[k])||0; if(n>max) max=n; }); });
-  var h='<div class="year-chart" data-year="'+esc(year)+'"><div class="yc-title">'+esc(year)+' 每月水电燃</div><div class="yc-plot">';
+  var v=visOf(year);
+  var h='<div class="year-chart" data-year="'+esc(year)+'"><div class="yc-head"><span class="yc-title">'+esc(year)+' 每月水电燃</span>'+legendHtml(year)+'</div><div class="yc-plot">';
   for(var m=1;m<=12;m++){
     var x=byMonth[m], label=year+"-"+p2(m);
     h+='<div class="yc-month" title="'+esc(label)+'">';
     FIELDS.forEach(function(k,i){
-      var v=x ? Number(x[k])||0 : 0;
-      var pct=(max>0&&v>0) ? Math.max(3,v/max*100) : 0;
+      var val=x ? Number(x[k])||0 : 0;
+      var pct=(max>0&&val>0) ? Math.max(3,val/max*100) : 0;
       var tip=esc(label)+" "+NAMES[i]+"："+fmt(x?x[k]:"");
       if(x && x[USE_FIELDS[i]]!=="") tip+=" · 用量 "+fmt(x[USE_FIELDS[i]])+" "+UNITS[i];
-      h+='<div class="yc-bar b'+i+(visible[i]?"":" off")+'" style="height:'+pct+'%" title="'+tip+'">'
-        +(v>0?'<span class="yc-val">'+fmt(v)+'</span>':'')+'</div>';
+      h+='<div class="yc-bar b'+i+(v[i]?"":" off")+'" style="height:'+pct+'%" title="'+tip+'">'
+        +(val>0?'<span class="yc-val">'+fmt(val)+'</span>':'')+'</div>';
     });
     h+='</div>';
   }
@@ -279,29 +282,30 @@ function render(){
     if(year!==lastYear){ groups.push({year:year,items:[]}); lastYear=year; }
     groups[groups.length-1].items.push(x);
   });
-  var charts="";
   groups.forEach(function(g){
-    html+='<div class="year-sep"><span>'+esc(g.year)+' 年</span></div>';
-    g.items.forEach(function(x){
-      html+='<div class="month-row" data-id="'+esc(x.id)+'">'
-        +'<div class="month">'+esc(x.month)+'</div>'
-        +'<div class="val w">'+fmt(x.water)+'</div>'
-        +'<div class="val u">'+fmt(x.waterUse)+'</div>'
-        +'<div class="val e">'+fmt(x.electricity)+'</div>'
-        +'<div class="val u">'+fmt(x.electricityUse)+'</div>'
-        +'<div class="val g">'+fmt(x.gas)+'</div>'
-        +'<div class="val u">'+fmt(x.gasUse)+'</div>'
+    var byMonth={};
+    g.items.forEach(function(x){ byMonth[Number(String(x.month).slice(5,7))]=x; });
+    html+='<div class="year-sep"><span>'+esc(g.year)+' 年 · 共 '+g.items.length+' 条</span></div>';
+    html+='<div class="year-block" data-year="'+esc(g.year)+'"><div class="year-table">';
+    html+='<div class="head"><span>月份</span><span>水</span><span>用量(吨)</span><span>电</span><span>用量(千瓦时)</span><span>燃气</span><span>用量(立方米)</span><span style="text-align:right">操作</span></div>';
+    for(var m=1;m<=12;m++){
+      var x=byMonth[m], label=g.year+"-"+p2(m);
+      html+='<div class="month-row'+(x?"":" blank")+'" data-id="'+esc(x?x.id:"")+'" data-month="'+esc(label)+'">'
+        +'<div class="month">'+esc(label)+'</div>'
+        +'<div class="val w">'+fmt(x?x.water:"")+'</div>'
+        +'<div class="val u">'+fmt(x?x.waterUse:"")+'</div>'
+        +'<div class="val e">'+fmt(x?x.electricity:"")+'</div>'
+        +'<div class="val u">'+fmt(x?x.electricityUse:"")+'</div>'
+        +'<div class="val g">'+fmt(x?x.gas:"")+'</div>'
+        +'<div class="val u">'+fmt(x?x.gasUse:"")+'</div>'
         +'<div class="ops">'
-          +'<button data-act="edit" title="编辑该月">编辑</button>'
-          +'<button class="danger" data-act="del" title="删除该月">删除</button>'
-        +'</div>'
-      +'</div>';
-    });
-    charts+=yearChart(g.year,g.items);
+          +(x?'<button data-act="edit" title="编辑该月">编辑</button><button class="danger" data-act="del" title="删除该月">删除</button>'
+             :'<button data-act="add" title="录入该月">录入</button>')
+        +'</div></div>';
+    }
+    html+='</div>'+yearChart(g.year,g.items)+'</div>';
   });
   document.getElementById("list").innerHTML=html || '<div class="empty">暂无记录，在上方的录入表单填入第一个月吧</div>';
-  document.getElementById("charts").innerHTML=charts;
-  renderLegend();
   var years=arr.length ? arr[0].month.slice(0,4)+" ~ "+arr[arr.length-1].month.slice(0,4) : "—";
   document.getElementById("cnt").textContent="共 "+arr.length+" 条 · 区间 "+years;
 }
@@ -352,14 +356,23 @@ function submitRecord(){
 }
 document.getElementById("submitBtn").onclick=submitRecord;
 document.getElementById("cancelBtn").onclick=resetForm;
-document.getElementById("legend").addEventListener("click",function(e){
-  var lg=e.target.closest(".lg-item"); if(!lg) return;
-  var i=Number(lg.getAttribute("data-k"));
-  if(i>=0 && i<3){ visible[i]=!visible[i]; saveVisible(); render(); }
-});
 document.getElementById("list").addEventListener("click",function(e){
+  var lg=e.target.closest(".lg-item");
+  if(lg){
+    var year=lg.getAttribute("data-year"), i=Number(lg.getAttribute("data-k"));
+    if(year && i>=0 && i<3){ var v=visOf(year); v[i]=!v[i]; visible[year]=v; saveVisible(); render(); }
+    return;
+  }
   var btn=e.target.closest("button[data-act]"); if(!btn) return;
   var row=btn.closest(".month-row"); if(!row) return;
+  var act=btn.getAttribute("data-act");
+  if(act==="add"){
+    resetForm();
+    document.getElementById("fMonth").value=row.getAttribute("data-month");
+    document.getElementById("fMonth").focus();
+    document.querySelector(".form-card").scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
   var id=row.getAttribute("data-id");
   var x=state.records.filter(function(r){return r.id===id;})[0];
   if(!x) return;
