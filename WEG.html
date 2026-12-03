@@ -37,24 +37,34 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .bar h2{font-size:16px;margin:0;flex:1}
 .bar .cnt{color:var(--muted);font-size:12px}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:middle}
-.legend .lw{background:var(--water)} .legend .le{background:var(--elec)} .legend .lg{background:var(--gas)}
 .year-sep{display:flex;align-items:center;gap:10px;margin:16px 0 8px;color:var(--muted);font-size:12px}
 .year-sep:first-of-type{margin-top:4px}
 .year-sep::before,.year-sep::after{content:"";flex:1;height:1px;background:var(--border)}
-.head,.month-row{display:grid;grid-template-columns:88px repeat(3,64px 70px) minmax(90px,1fr) 104px;gap:8px;align-items:center}
+.head,.month-row{display:grid;grid-template-columns:88px repeat(3,64px 70px) 104px;gap:8px;align-items:center}
 .head{font-size:12px;color:var(--muted);padding:4px 8px 8px;border-bottom:1px solid var(--border)}
-.month-row{padding:7px 8px;border-bottom:1px solid var(--border);min-height:56px}
+.month-row{padding:7px 8px;border-bottom:1px solid var(--border);min-height:48px}
 .month-row:last-child{border-bottom:none}
 .month-row:hover{background:var(--surface)}
 .month-row .month{font-weight:600;font-variant-numeric:tabular-nums}
 .val{font-variant-numeric:tabular-nums;white-space:nowrap}
 .val.w{color:var(--water)} .val.e{color:var(--elec)} .val.g{color:var(--gas)}
 .val.u{color:var(--muted);font-size:12px}
-.bars{height:48px;display:flex;align-items:flex-end;gap:6px;padding-left:6px}
-.cbar{width:20px;min-height:0;border-radius:3px 3px 0 0;transition:height .2s}
-.cbar.b0{background:var(--water)} .cbar.b1{background:var(--elec)} .cbar.b2{background:var(--gas)}
+/* 年度柱状图 */
+.year-chart{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px 8px;margin:6px 0 10px}
+.yc-title{font-size:13px;font-weight:600;text-align:center;margin-bottom:8px}
+.yc-plot{display:flex;align-items:flex-end;gap:4px;height:84px}
+.yc-month{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.yc-bar{position:relative;width:8px;min-height:0;border-radius:2px 2px 0 0;transition:height .2s}
+.yc-bar.b0{background:var(--water)} .yc-bar.b1{background:var(--elec)} .yc-bar.b2{background:var(--gas)}
+.yc-bar.off{visibility:hidden}
+.yc-val{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:9px;line-height:1.1;color:var(--muted);white-space:nowrap}
+.yc-x{display:flex;gap:4px;padding:3px 0 0}
+.yc-x span{flex:1;min-width:0;text-align:center;font-size:10px;color:var(--muted)}
+.yc-legend{display:flex;justify-content:center;gap:16px;margin-top:6px}
+.lg-item{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--text);background:transparent;border:0;padding:2px 4px;cursor:pointer}
+.lg-item i{display:inline-block;width:9px;height:9px;border-radius:2px}
+.lg-item.k0 i{background:var(--water)} .lg-item.k1 i{background:var(--elec)} .lg-item.k2 i{background:var(--gas)}
+.lg-item.off{opacity:.35;text-decoration:line-through}
 .ops{display:flex;gap:6px;justify-content:flex-end}
 .ops button{font-size:12px;padding:3px 8px}
 .empty{text-align:center;color:var(--muted);padding:36px 0}
@@ -78,8 +88,12 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .toast.err{color:var(--red);border-color:var(--red)}
 footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-height:1.9}
 @media(max-width:760px){
-  .head,.month-row{grid-template-columns:66px repeat(3,44px 52px) minmax(70px,1fr)}
-  .month-row .ops{grid-column:1/-1;justify-content:flex-start}
+  .head,.month-row{grid-template-columns:66px repeat(3,44px 52px) 86px}
+  .month-row .ops{gap:4px}
+  .month-row .ops button{font-size:11px;padding:3px 5px}
+  .year-chart{padding:8px 6px 6px}
+  .yc-bar{width:6px}
+  .yc-val{font-size:8px}
   .form-grid{grid-template-columns:1fr 1fr}
 }
 </style></head>
@@ -125,20 +139,6 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-
     </div>
   </div>
 
-  <div class="card">
-    <div class="bar">
-      <h2>📊 月度账单</h2>
-      <div class="legend">
-        <span><i class="lw"></i>水</span><span><i class="le"></i>电</span><span><i class="lg"></i>燃气</span>
-      </div>
-      <span class="cnt" id="cnt"></span>
-    </div>
-    <div class="head">
-      <span>月份</span><span>水</span><span>用量(吨)</span><span>电</span><span>用量(千瓦时)</span><span>燃气</span><span>用量(立方米)</span><span>柱状图</span><span></span>
-    </div>
-    <div id="list"></div>
-  </div>
-
   <div class="card form-card">
     <h3 id="formTitle">＋ 录入月度账单</h3>
     <div class="form-grid">
@@ -154,6 +154,17 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-
         <button id="cancelBtn" hidden>取消编辑</button>
       </div>
     </div>
+  </div>
+
+  <div class="card">
+    <div class="bar">
+      <h2>📊 月度账单</h2>
+      <span class="cnt" id="cnt"></span>
+    </div>
+    <div class="head">
+      <span>月份</span><span>水</span><span>用量(吨)</span><span>电</span><span>用量(千瓦时)</span><span>燃气</span><span>用量(立方米)</span><span>操作</span>
+    </div>
+    <div id="list"></div>
   </div>
 
   <input type="file" id="importInput" accept=".json,application/json" hidden onchange="importFile(this)">
@@ -210,36 +221,73 @@ function sortedRecords(){
   });
 }
 
-/* ====== 渲染：按年分组，左侧三列数值 + 右侧柱状图 ====== */
-function render(){
-  var arr=sortedRecords();
+/* ====== 年度柱状图显示开关（图例点击切换，默认三项全显示） ====== */
+var VIS_KEY="WEG_visible";
+var visible=loadVisible();
+function p2(n){ return (n<10?"0":"")+n; }
+function loadVisible(){
+  try{ var a=JSON.parse(localStorage.getItem(VIS_KEY));
+    if(Array.isArray(a)&&a.length===3) return a.map(function(x){ return x!==false; });
+  }catch(e){}
+  return [true,true,true];
+}
+function saveVisible(){ try{ localStorage.setItem(VIS_KEY,JSON.stringify(visible)); }catch(e){} }
+
+/* ====== 渲染：每月一行数值+操作；每自然年一个 12 月柱状图 ====== */
+function yearChart(year, items){
+  var byMonth={};
+  items.forEach(function(x){ byMonth[Number(String(x.month).slice(5,7))]=x; });
   var max=0;
-  arr.forEach(function(x){ FIELDS.forEach(function(k){ var n=Number(x[k])||0; if(n>max) max=n; }); });
-  var html="", lastYear="";
+  items.forEach(function(x){ FIELDS.forEach(function(k){ var n=Number(x[k])||0; if(n>max) max=n; }); });
+  var h='<div class="year-chart" data-year="'+esc(year)+'"><div class="yc-title">'+esc(year)+' 每月水电燃</div><div class="yc-plot">';
+  for(var m=1;m<=12;m++){
+    var x=byMonth[m], label=year+"-"+p2(m);
+    h+='<div class="yc-month" title="'+esc(label)+'">';
+    FIELDS.forEach(function(k,i){
+      var v=x ? Number(x[k])||0 : 0;
+      var pct=(max>0&&v>0) ? Math.max(3,v/max*100) : 0;
+      var tip=esc(label)+" "+NAMES[i]+"："+fmt(x?x[k]:"");
+      if(x && x[USE_FIELDS[i]]!=="") tip+=" · 用量 "+fmt(x[USE_FIELDS[i]])+" "+UNITS[i];
+      h+='<div class="yc-bar b'+i+(visible[i]?"":" off")+'" style="height:'+pct+'%" title="'+tip+'">'
+        +(v>0?'<span class="yc-val">'+fmt(v)+'</span>':'')+'</div>';
+    });
+    h+='</div>';
+  }
+  h+='</div><div class="yc-x">';
+  for(var m=1;m<=12;m++) h+='<span>'+m+'</span>';
+  h+='</div><div class="yc-legend">';
+  FIELDS.forEach(function(k,i){
+    h+='<button class="lg-item k'+i+(visible[i]?"":" off")+'" data-k="'+i+'" title="点击隐藏/显示'+NAMES[i]+'"><i></i>'+NAMES[i]+'</button>';
+  });
+  return h+'</div></div>';
+}
+function render(){
+  var arr=sortedRecords(), html="", groups=[], lastYear="";
   arr.forEach(function(x){
     var year=String(x.month).slice(0,4);
-    if(year!==lastYear){ html+='<div class="year-sep"><span>'+esc(year)+' 年</span></div>'; lastYear=year; }
-    var bars=FIELDS.map(function(k,i){
-      var v=Number(x[k])||0;
-      var h=max>0 ? Math.max(v>0?3:0, v/max*100) : 0;
-      return '<div class="cbar b'+i+'" style="height:'+h+'%" title="'+NAMES[i]+' '+fmt(x[k])+' · 用量 '+fmt(x[USE_FIELDS[i]])+' '+UNITS[i]+'"></div>';
-    }).join("");
-    html+='<div class="month-row" data-id="'+esc(x.id)+'">'
-      +'<div class="month">'+esc(x.month)+'</div>'
-      +'<div class="val w">'+fmt(x.water)+'</div>'
-      +'<div class="val u">'+fmt(x.waterUse)+'</div>'
-      +'<div class="val e">'+fmt(x.electricity)+'</div>'
-      +'<div class="val u">'+fmt(x.electricityUse)+'</div>'
-      +'<div class="val g">'+fmt(x.gas)+'</div>'
-      +'<div class="val u">'+fmt(x.gasUse)+'</div>'
-      +'<div class="bars">'+bars+'</div>'
-      +'<div class="ops">'
-        +'<button data-act="edit" title="编辑该月">编辑</button>'
-        +'<button class="danger" data-act="del" title="删除该月">删除</button>'
-      +'</div>'
-    +'</div>';
+    if(year!==lastYear){ groups.push({year:year,items:[]}); lastYear=year; }
+    groups[groups.length-1].items.push(x);
   });
-  document.getElementById("list").innerHTML=html || '<div class="empty">暂无记录，在下方录入第一个月吧</div>';
+  groups.forEach(function(g){
+    html+='<div class="year-sep"><span>'+esc(g.year)+' 年</span></div>';
+    html+=yearChart(g.year,g.items);
+    g.items.forEach(function(x){
+      html+='<div class="month-row" data-id="'+esc(x.id)+'">'
+        +'<div class="month">'+esc(x.month)+'</div>'
+        +'<div class="val w">'+fmt(x.water)+'</div>'
+        +'<div class="val u">'+fmt(x.waterUse)+'</div>'
+        +'<div class="val e">'+fmt(x.electricity)+'</div>'
+        +'<div class="val u">'+fmt(x.electricityUse)+'</div>'
+        +'<div class="val g">'+fmt(x.gas)+'</div>'
+        +'<div class="val u">'+fmt(x.gasUse)+'</div>'
+        +'<div class="ops">'
+          +'<button data-act="edit" title="编辑该月">编辑</button>'
+          +'<button class="danger" data-act="del" title="删除该月">删除</button>'
+        +'</div>'
+      +'</div>';
+    });
+  });
+  document.getElementById("list").innerHTML=html || '<div class="empty">暂无记录，在上方的录入表单填入第一个月吧</div>';
   var years=arr.length ? arr[0].month.slice(0,4)+" ~ "+arr[arr.length-1].month.slice(0,4) : "—";
   document.getElementById("cnt").textContent="共 "+arr.length+" 条 · 区间 "+years;
 }
@@ -291,6 +339,12 @@ function submitRecord(){
 document.getElementById("submitBtn").onclick=submitRecord;
 document.getElementById("cancelBtn").onclick=resetForm;
 document.getElementById("list").addEventListener("click",function(e){
+  var lg=e.target.closest(".lg-item");
+  if(lg){
+    var i=Number(lg.getAttribute("data-k"));
+    if(i>=0 && i<3){ visible[i]=!visible[i]; saveVisible(); render(); }
+    return;
+  }
   var btn=e.target.closest("button[data-act]"); if(!btn) return;
   var row=btn.closest(".month-row"); if(!row) return;
   var id=row.getAttribute("data-id");
