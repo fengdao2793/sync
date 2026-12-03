@@ -120,6 +120,237 @@
       "electricityUse": 145,
       "gas": "",
       "gasUse": ""
+    },
+    {
+      "id": "wegmx7b2ttgzq5bp",
+      "month": "2025-07",
+      "createdAt": "2026-12-03T08:41:38.164Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 81,
+      "electricityUse": 178,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7b3dpch5wc0",
+      "month": "2025-08",
+      "createdAt": "2026-12-03T08:42:03.936Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 72,
+      "electricityUse": 164,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7b480cfx000",
+      "month": "2025-09",
+      "createdAt": "2026-12-03T08:42:43.212Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 69,
+      "electricityUse": 149,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7b4gpmbiey5",
+      "month": "2025-10",
+      "createdAt": "2026-12-03T08:42:54.490Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 46,
+      "electricityUse": 98,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7b55i28kcmr",
+      "month": "2025-11",
+      "createdAt": "2026-12-03T08:43:26.618Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 42,
+      "electricityUse": 87,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7b5enib1nbz",
+      "month": "2025-12",
+      "createdAt": "2026-12-03T08:43:38.478Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 49,
+      "electricityUse": 100,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7b63wp77ol6",
+      "month": "2025-06",
+      "createdAt": "2026-12-03T08:44:11.209Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 44,
+      "electricityUse": 94,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7b6bo5qpec4",
+      "month": "2025-05",
+      "createdAt": "2026-12-03T08:44:21.269Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 43,
+      "electricityUse": 88,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7b6hvhj8gyh",
+      "month": "2025-04",
+      "createdAt": "2026-12-03T08:44:29.309Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 43,
+      "electricityUse": 92,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7b6ojrpn0kz",
+      "month": "2025-03",
+      "createdAt": "2026-12-03T08:44:37.959Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 54,
+      "electricityUse": 110,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7b6uchasbyo",
+      "month": "2025-02",
+      "createdAt": "2026-12-03T08:44:45.473Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 63,
+      "electricityUse": 121,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7b6zqskfpk0",
+      "month": "2025-01",
+      "createdAt": "2026-12-03T08:44:52.468Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 43,
+      "electricityUse": 87,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7bg0r9ir8ka",
+      "month": "2024-04",
+      "createdAt": "2026-12-03T08:51:53.685Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 33,
+      "electricityUse": 67,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7bg7v3w5ce3",
+      "month": "2024-05",
+      "createdAt": "2026-12-03T08:52:02.895Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 42,
+      "electricityUse": 89,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7bgd29kvh6j",
+      "month": "2024-06",
+      "createdAt": "2026-12-03T08:52:09.633Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 44,
+      "electricityUse": 92,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7bgrff1rpku",
+      "month": "2024-07",
+      "createdAt": "2026-12-03T08:52:28.251Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 36,
+      "electricityUse": 84,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7bh2u9djbhn",
+      "month": "2024-08",
+      "createdAt": "2026-12-03T08:52:43.041Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 63,
+      "electricityUse": 141,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7bhbarws1fh",
+      "month": "2024-09",
+      "createdAt": "2026-12-03T08:52:54.003Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 67,
+      "electricityUse": 147,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7bhk3b3g31z",
+      "month": "2024-10",
+      "createdAt": "2026-12-03T08:53:05.399Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 40,
+      "electricityUse": 82,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7bhq0lloz66",
+      "month": "2024-11",
+      "createdAt": "2026-12-03T08:53:13.077Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 44,
+      "electricityUse": 90,
+      "gas": "",
+      "gasUse": ""
+    },
+    {
+      "id": "wegmx7bhxrhnz10e",
+      "month": "2024-12",
+      "createdAt": "2026-12-03T08:53:23.117Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 58,
+      "electricityUse": 117,
+      "gas": "",
+      "gasUse": ""
     }
   ]
 }
