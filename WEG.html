@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>水电气账单 WEG</title>
+<title>水电燃 WEG</title>
 <link rel="icon" href="data:,">
 <style>
 :root{
@@ -43,7 +43,7 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .year-sep{display:flex;align-items:center;gap:10px;margin:16px 0 8px;color:var(--muted);font-size:12px}
 .year-sep:first-of-type{margin-top:4px}
 .year-sep::before,.year-sep::after{content:"";flex:1;height:1px;background:var(--border)}
-.head,.month-row{display:grid;grid-template-columns:88px repeat(3,72px) minmax(120px,1fr) 104px;gap:10px;align-items:center}
+.head,.month-row{display:grid;grid-template-columns:88px repeat(3,64px 70px) minmax(90px,1fr) 104px;gap:8px;align-items:center}
 .head{font-size:12px;color:var(--muted);padding:4px 8px 8px;border-bottom:1px solid var(--border)}
 .month-row{padding:7px 8px;border-bottom:1px solid var(--border);min-height:56px}
 .month-row:last-child{border-bottom:none}
@@ -51,6 +51,7 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .month-row .month{font-weight:600;font-variant-numeric:tabular-nums}
 .val{font-variant-numeric:tabular-nums;white-space:nowrap}
 .val.w{color:var(--water)} .val.e{color:var(--elec)} .val.g{color:var(--gas)}
+.val.u{color:var(--muted);font-size:12px}
 .bars{height:48px;display:flex;align-items:flex-end;gap:6px;padding-left:6px}
 .cbar{width:20px;min-height:0;border-radius:3px 3px 0 0;transition:height .2s}
 .cbar.b0{background:var(--water)} .cbar.b1{background:var(--elec)} .cbar.b2{background:var(--gas)}
@@ -58,7 +59,7 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .ops button{font-size:12px;padding:3px 8px}
 .empty{text-align:center;color:var(--muted);padding:36px 0}
 .form-card h3{margin:0 0 10px;font-size:14px}
-.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.form-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
 .form-grid label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);min-width:0}
 .form-grid label input{width:100%}
 .form-grid .btns{display:flex;gap:8px;justify-content:flex-end;grid-column:1/-1}
@@ -76,7 +77,7 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .toast.err{color:var(--red);border-color:var(--red)}
 footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-height:1.9}
 @media(max-width:760px){
-  .head,.month-row{grid-template-columns:70px repeat(3,54px) minmax(80px,1fr)}
+  .head,.month-row{grid-template-columns:66px repeat(3,44px 52px) minmax(70px,1fr)}
   .month-row .ops{grid-column:1/-1;justify-content:flex-start}
   .form-grid{grid-template-columns:1fr 1fr}
 }
@@ -85,8 +86,8 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-
 <div class="wrap">
   <header>
     <div>
-      <h1>💧⚡🔥 水电气账单</h1>
-      <div class="sub">按月记录水 / 电 / 燃气 · 按年份-月份升序 · 每年细线分隔 · 本地存储 · GitHub 同步</div>
+      <h1>💧⚡🔥 水电燃</h1>
+      <div class="sub">按月记录水（吨）/ 电（千瓦时）/ 燃气（立方米）· 按年份-月份升序 · 每年细线分隔 · 本地存储 · GitHub 同步</div>
     </div>
     <div class="tools">
       <button id="themeBtn" title="切换亮色/暗色">暗色</button>
@@ -134,7 +135,7 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-
       <span class="cnt" id="cnt"></span>
     </div>
     <div class="head">
-      <span>月份</span><span>水</span><span>电</span><span>燃气</span><span>柱状图</span><span></span>
+      <span>月份</span><span>水</span><span>用量(吨)</span><span>电</span><span>用量(千瓦时)</span><span>燃气</span><span>用量(立方米)</span><span>柱状图</span><span></span>
     </div>
     <div id="list"></div>
   </div>
@@ -144,8 +145,11 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-
     <div class="form-grid">
       <label>月份<input type="month" id="fMonth"></label>
       <label>水<input type="number" id="fWater" step="0.01" min="0" placeholder="数值"></label>
+      <label>水用量(吨)<input type="number" id="fWaterUse" step="0.01" min="0" placeholder="吨"></label>
       <label>电<input type="number" id="fElectricity" step="0.01" min="0" placeholder="数值"></label>
+      <label>电用量(千瓦时)<input type="number" id="fElectricityUse" step="0.01" min="0" placeholder="千瓦时"></label>
       <label>燃气<input type="number" id="fGas" step="0.01" min="0" placeholder="数值"></label>
+      <label>燃气用量(立方米)<input type="number" id="fGasUse" step="0.01" min="0" placeholder="立方米"></label>
       <div class="btns">
         <button class="primary" id="submitBtn">录入</button>
         <button id="cancelBtn" hidden>取消编辑</button>
@@ -166,8 +170,12 @@ footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center;line-
 var KEY="WEG_v1", KEY_SYNC="WEG_sync", THEME="WEG_theme";
 var state={records:[]};
 var editId=null;
-var FIELDS=["water","electricity","gas"];
+/* 每项两列：金额 + 用量（单位） */
+var FIELDS=["water","electricity","gas"];         /* 金额（用于柱状图） */
+var USE_FIELDS=["waterUse","electricityUse","gasUse"];
+var ALL_FIELDS=["water","waterUse","electricity","electricityUse","gas","gasUse"];
 var NAMES=["水","电","燃气"];
+var UNITS=["吨","千瓦时","立方米"];
 
 function genId(){ return "weg"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -181,7 +189,7 @@ function normalizeState(d){
   d.records.forEach(function(x){
     if(!x.id) x.id=genId();
     if(!/^\d{4}-\d{2}$/.test(String(x.month||""))) x.month="";
-    FIELDS.forEach(function(k){ if(x[k]==null) x[k]=""; });
+    ALL_FIELDS.forEach(function(k){ if(x[k]==null) x[k]=""; });
   });
   return d;
 }
@@ -215,13 +223,16 @@ function render(){
     var bars=FIELDS.map(function(k,i){
       var v=Number(x[k])||0;
       var h=max>0 ? Math.max(v>0?3:0, v/max*100) : 0;
-      return '<div class="cbar b'+i+'" style="height:'+h+'%" title="'+NAMES[i]+'：'+fmt(x[k])+'"></div>';
+      return '<div class="cbar b'+i+'" style="height:'+h+'%" title="'+NAMES[i]+' '+fmt(x[k])+' · 用量 '+fmt(x[USE_FIELDS[i]])+' '+UNITS[i]+'"></div>';
     }).join("");
     html+='<div class="month-row" data-id="'+esc(x.id)+'">'
       +'<div class="month">'+esc(x.month)+'</div>'
       +'<div class="val w">'+fmt(x.water)+'</div>'
+      +'<div class="val u">'+fmt(x.waterUse)+'</div>'
       +'<div class="val e">'+fmt(x.electricity)+'</div>'
+      +'<div class="val u">'+fmt(x.electricityUse)+'</div>'
       +'<div class="val g">'+fmt(x.gas)+'</div>'
+      +'<div class="val u">'+fmt(x.gasUse)+'</div>'
       +'<div class="bars">'+bars+'</div>'
       +'<div class="ops">'
         +'<button data-act="edit" title="编辑该月">编辑</button>'
@@ -242,7 +253,7 @@ function thisMonth(){
 function resetForm(){
   editId=null;
   document.getElementById("fMonth").value=thisMonth();
-  FIELDS.forEach(function(k){ document.getElementById("f"+k.charAt(0).toUpperCase()+k.slice(1)).value=""; });
+  ALL_FIELDS.forEach(function(k){ document.getElementById("f"+k.charAt(0).toUpperCase()+k.slice(1)).value=""; });
   document.getElementById("formTitle").textContent="＋ 录入月度账单";
   document.getElementById("submitBtn").textContent="录入";
   document.getElementById("cancelBtn").hidden=true;
@@ -252,7 +263,7 @@ function submitRecord(){
   if(!month){ toast("请选择月份",true); return; }
   var data={month:month};
   var hasValue=false;
-  FIELDS.forEach(function(k){
+  ALL_FIELDS.forEach(function(k){
     var el=document.getElementById("f"+k.charAt(0).toUpperCase()+k.slice(1));
     var v=el.value.trim();
     data[k]=v==="" ? "" : Number(v);
@@ -268,10 +279,12 @@ function submitRecord(){
     target=state.records.filter(function(x){return x.month===month;})[0];
   }
   if(target){
-    FIELDS.forEach(function(k){ target[k]=data[k]; });
+    ALL_FIELDS.forEach(function(k){ target[k]=data[k]; });
     target.month=month;
   }else{
-    state.records.push({id:genId(),month:month,water:data.water,electricity:data.electricity,gas:data.gas,createdAt:new Date().toISOString()});
+    var rec={id:genId(),month:month,createdAt:new Date().toISOString()};
+    ALL_FIELDS.forEach(function(k){ rec[k]=data[k]; });
+    state.records.push(rec);
   }
   save(); resetForm(); render();
   toast(target ? "已更新 "+month : "已录入 "+month);
@@ -292,7 +305,7 @@ document.getElementById("list").addEventListener("click",function(e){
   }else{
     editId=id;
     document.getElementById("fMonth").value=x.month;
-    FIELDS.forEach(function(k){ document.getElementById("f"+k.charAt(0).toUpperCase()+k.slice(1)).value=(x[k]===""?"":String(x[k])); });
+    ALL_FIELDS.forEach(function(k){ document.getElementById("f"+k.charAt(0).toUpperCase()+k.slice(1)).value=(x[k]===""?"":String(x[k])); });
     document.getElementById("formTitle").textContent="✏️ 修改 "+x.month+" 的记录";
     document.getElementById("submitBtn").textContent="保存修改";
     document.getElementById("cancelBtn").hidden=false;
