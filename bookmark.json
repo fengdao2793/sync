@@ -1286,6 +1286,14 @@
               "created": 1796292297036
             },
             {
+              "id": "bmmx7e3346qb1iw",
+              "title": "Sublime Text",
+              "url": "https://www.sublimetext.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796292349062
+            },
+            {
               "id": "bmmx7e2kaspxs6v",
               "title": "Notepad--",
               "url": "https://gitee.com/cxasm/notepad--",
@@ -1302,20 +1310,20 @@
               "created": 1796292337016
             },
             {
-              "id": "bmmx7e3346qb1iw",
-              "title": "Sublime Text",
-              "url": "https://www.sublimetext.com/",
-              "gitUrl": "",
-              "note": "",
-              "created": 1796292349062
-            },
-            {
               "id": "bmmx7e452mdoigr",
               "title": "Notepad3",
               "url": "https://rizonesoft.com/downloads/notepad3/",
               "gitUrl": "https://github.com/rizonesoft/Notepad3",
               "note": "",
               "created": 1796292398254
+            },
+            {
+              "id": "bmmx8a6811upw4x",
+              "title": "Notepad11",
+              "url": "https://9soc.cn/notepad.html",
+              "gitUrl": "https://gitee.com/weiqifa/notepad11",
+              "note": "",
+              "created": 1796346243109
             },
             {
               "id": "bmmx7e512u4p5xt",
@@ -1395,13 +1403,175 @@
           "id": "bmmw8s2zthgxrd7",
           "name": "镜像站",
           "children": [],
-          "bookmarks": []
+          "bookmarks": [
+            {
+              "id": "bmmx8a77vz2pqql",
+              "title": "镜像站汇兑",
+              "url": "https://www.cnblogs.com/jtlgb/p/5702713.html",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796346289583
+            },
+            {
+              "id": "bmmx8a7ui2bezxz",
+              "title": "华为镜像站",
+              "url": "https://mirrors.huaweicloud.com/home",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796346318890
+            },
+            {
+              "id": "bmmx8a857ueoqw5",
+              "title": "腾讯软件源",
+              "url": "https://mirrors.cloud.tencent.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796346332778
+            },
+            {
+              "id": "bmmx8a8hd1z0gcn",
+              "title": "阿里镜像站",
+              "url": "https://developer.aliyun.com/mirror/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796346348517
+            },
+            {
+              "id": "bmmx8a8pz9531tr",
+              "title": "网易镜像站",
+              "url": "https://mirrors.163.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796346359685
+            },
+            {
+              "id": "bmmx8a90sc2luon",
+              "title": "北京大学镜像站",
+              "url": "https://mirrors.pku.edu.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796346373692
+            },
+            {
+              "id": "bmmx8a9dodx9s6l",
+              "title": "清华大学镜像站",
+              "url": "https://mirrors.tuna.tsinghua.edu.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796346390397
+            }
+          ]
         },
         {
           "id": "bmmw8s2zzjxp4oa",
           "name": "思维导图",
           "children": [],
-          "bookmarks": []
+          "bookmarks": [
+            {
+              "id": "bmmx8byp2tq23bi",
+              "title": "幕布",
+              "url": "https://mubu.com/home",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796349251189
+            },
+            {
+              "id": "bmmx8bz8fj3f7la",
+              "title": "百度脑图",
+              "url": "https://naotu.baidu.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796349276271
+            },
+            {
+              "id": "bmmx8bzuz8uwdlo",
+              "title": "万兴脑图MindMaster",
+              "url": "https://edraw.wondershare.cn/mindmaster/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796349305492
+            },
+            {
+              "id": "bmmx8c2p5qq90au",
+              "title": "万兴画板EdrawBoard",
+              "url": "https://edraw.wondershare.cn/edrawboard/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796349437918
+            },
+            {
+              "id": "bmmx8cqox9i3u73",
+              "title": "GitMind",
+              "url": "https://gitmind.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796350557357
+            },
+            {
+              "id": "bmmx8cqyfvb9sh0",
+              "title": "Xmind",
+              "url": "https://xmind.cn/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796350569691
+            },
+            {
+              "id": "bmmx8crxb0c2aq6",
+              "title": "EXCALIDRAW",
+              "url": "https://excalidraw.com/",
+              "gitUrl": "https://github.com/excalidraw/excalidraw",
+              "note": "",
+              "created": 1796350614876,
+              "starred": true
+            },
+            {
+              "id": "bmmx8cu8np9uubq",
+              "title": "draw.io在线版",
+              "url": "https://app.diagrams.net/",
+              "gitUrl": "",
+              "note": "网页版",
+              "created": 1796350722901
+            },
+            {
+              "id": "bmmx8cv0obo6w96",
+              "title": "draw.io",
+              "url": "https://www.drawio.com/",
+              "gitUrl": "https://github.com/jgraph/drawio-desktop",
+              "note": "",
+              "created": 1796350759211
+            },
+            {
+              "id": "bmmx8cwb0ipqb7o",
+              "title": "VisionOn",
+              "url": "https://visionon.cn/clipboard",
+              "gitUrl": "",
+              "note": "网页版",
+              "created": 1796350819266
+            }
+          ]
+        },
+        {
+          "id": "bmmw8s7egcyfbej",
+          "name": "项目管理",
+          "children": [],
+          "bookmarks": [
+            {
+              "id": "bmmx8c57swftam7",
+              "title": "万兴项目管理edrawproject",
+              "url": "https://edraw.wondershare.cn/edrawproject/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796349555392
+            },
+            {
+              "id": "bmmx8c69hx9ykrq",
+              "title": "Teambition",
+              "url": "https://www.teambition.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796349604245
+            }
+          ]
         },
         {
           "id": "bmmw8s30qvmn4yn",
@@ -1418,12 +1588,6 @@
         {
           "id": "bmmw8s316rirstt",
           "name": "SQL设计",
-          "children": [],
-          "bookmarks": []
-        },
-        {
-          "id": "bmmw8s7egcyfbej",
-          "name": "项目管理",
           "children": [],
           "bookmarks": []
         },
@@ -1485,7 +1649,24 @@
           "id": "bmmw8s7obg0lbhn",
           "name": "在线工具",
           "children": [],
-          "bookmarks": []
+          "bookmarks": [
+            {
+              "id": "bmmx8aerqr25rma",
+              "title": "T-X-M条形码生成器",
+              "url": "https://www.t-x-m.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796346641907
+            },
+            {
+              "id": "bmmx8af69rjwemy",
+              "title": "百川条码生成器",
+              "url": "https://barcode.cnaidc.com/html/BCGcode128.php",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796346660735
+            }
+          ]
         }
       ],
       "bookmarks": []
@@ -1554,6 +1735,22 @@
           "name": "资源管理器",
           "children": [],
           "bookmarks": []
+        },
+        {
+          "id": "bmmx8b9lt1mynv5",
+          "name": "任务管理器",
+          "children": [],
+          "bookmarks": [
+            {
+              "id": "bmmx8bchq2gmulo",
+              "title": "Argus任务管理器",
+              "url": "https://argustask.com/",
+              "gitUrl": "https://github.com/Ray-lea/Argus",
+              "note": "",
+              "created": 1796348215226,
+              "starred": true
+            }
+          ]
         },
         {
           "id": "bmmw8s9eqh41d1p",
