@@ -249,7 +249,7 @@ function countBookmarks(list){
 }
 /* 在树中查找节点：返回 {node,parent,level,list,index} */
 function find(id, list, parent, level){
-  list=list||state.tree;
+  list=list||state.tree; level=level===undefined?1:level;
   for(var i=0;i<list.length;i++){
     var n=list[i];
     if(n.id===id) return {node:n,parent:parent,level:level,list:list,index:i};
@@ -326,7 +326,7 @@ function nodeDragStart(e,id){
 function nodeDragOver(e,id){
   if(dragId===null) return;
   var s=find(dragId), t=find(id);
-  if(!s||!t||s.level!==t.level) return;   /* 仅同级排序 */
+  if(!s||!t||s.level!==t.level||s.list!==t.list) return;   /* 仅同级同组排序 */
   e.preventDefault();
   e.currentTarget.classList.add("drag-over");
 }
