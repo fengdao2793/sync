@@ -2337,6 +2337,15 @@
               "starred": true
             },
             {
+              "id": "bmmxefcjlx9zed4",
+              "title": "Pulse",
+              "url": "https://github.com/jimmgreen/pulse",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796717733189,
+              "starred": true
+            },
+            {
               "id": "bmmxcrrp58w80f2",
               "title": "rustyfiles",
               "url": "https://rustyfiles.com/",
@@ -3311,6 +3320,12 @@
               "created": 1796382556432
             }
           ]
+        },
+        {
+          "id": "bmmxe46oxppsgfu",
+          "name": "浏览器插件",
+          "children": [],
+          "bookmarks": []
         },
         {
           "id": "bmmw8s9gbjjvq88",
@@ -4791,7 +4806,16 @@
           ]
         }
       ],
-      "bookmarks": []
+      "bookmarks": [
+        {
+          "id": "bmmxe47hfkis2cd",
+          "title": "iTab",
+          "url": "https://itab.link/",
+          "gitUrl": "",
+          "note": "",
+          "created": 1796699021312
+        }
+      ]
     },
     {
       "id": "bmmw8pvl16650uk",
@@ -4809,7 +4833,16 @@
       "id": "bmmw8pw4u0ha70h",
       "name": "杂",
       "children": [],
-      "bookmarks": []
+      "bookmarks": [
+        {
+          "id": "bmmxe0g8lj4mzmv",
+          "title": "AubZhang",
+          "url": "https://aubzhang.com/",
+          "gitUrl": "",
+          "note": "一些有趣的软件",
+          "created": 1796692711303
+        }
+      ]
     },
     {
       "id": "bmmw8pwqli9vct3",
