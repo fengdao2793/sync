@@ -1254,6 +1254,14 @@
               "gitUrl": "https://github.com/t8y2/motty",
               "note": "",
               "created": 1796369455395
+            },
+            {
+              "id": "bmmxfql7q83a24l",
+              "title": "Tabby",
+              "url": "https://tabby.sh/",
+              "gitUrl": "https://github.com/Eugeny/tabby",
+              "note": "",
+              "created": 1796797079648
             }
           ]
         },
@@ -3131,6 +3139,14 @@
               "gitUrl": "",
               "note": "",
               "created": 1796612994521
+            },
+            {
+              "id": "bmmxfszd00b3anj",
+              "title": "ContextMenuManager",
+              "url": "https://github.com/BluePointLilac/ContextMenuManager",
+              "gitUrl": "",
+              "note": "右键管家",
+              "created": 1796801098896
             }
           ]
         },
@@ -4875,6 +4891,14 @@
           "gitUrl": "",
           "note": "",
           "created": 1796786842284
+        },
+        {
+          "id": "bmmxflbj4sipsqv",
+          "title": "官网大全",
+          "url": "https://guanwangdaquan.com/",
+          "gitUrl": "",
+          "note": "",
+          "created": 1796788229788
         }
       ]
     },
