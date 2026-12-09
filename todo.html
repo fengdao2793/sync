@@ -51,7 +51,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .add .row1{display:flex;gap:8px}
 .add .row1 input{flex:1}
 .add .row2{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.add .row2 input[type=text]{flex:1;min-width:180px}
+.add .row2 input[type=text],.add .row2 textarea{flex:1;min-width:180px}
+.add .row2 textarea{resize:vertical;line-height:1.5;min-height:46px}
 
 /* 同步面板 */
 .sync{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px}
@@ -97,7 +98,7 @@ li .drag{cursor:grab;color:var(--muted);user-select:none;padding:0 2px}
 .chk.on::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .body{flex:1;min-width:0}
 .title{font-weight:500;word-break:break-word}
-.note{font-size:12px;color:var(--muted);word-break:break-word;margin-top:2px}
+.note{font-size:12px;color:var(--muted);word-break:break-word;margin-top:2px;white-space:pre-wrap}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
 .tag{font-size:11px;padding:1px 8px;border-radius:20px;border:1px solid var(--border);color:var(--muted)}
 .tag.cat{background:var(--soft)}
@@ -113,6 +114,7 @@ li .drag{cursor:grab;color:var(--muted);user-select:none;padding:0 2px}
 
 /* 编辑态 */
 .edit-title,.edit-note{width:100%;margin-bottom:6px}
+.edit-note{resize:vertical;line-height:1.5;min-height:70px}
 .edit-row{display:flex;gap:6px;flex-wrap:wrap}
 .edit-row select,.edit-row input{padding:4px 8px;font-size:13px}
 
@@ -177,11 +179,11 @@ kbd{background:var(--surface);border:1px solid var(--border);border-radius:4px;p
 
   <div class="add" data-page-node-id="lXR4GERJwIoZeNl4TKGEi2">
     <div class="row1" data-page-node-id="FtcoTBZMWOsLw9HKXORMhl">
-      <input type="text" id="qTitle" placeholder="要做什么？回车快速添加（Ctrl + Enter 加备注）" maxlength="200" autocomplete="off" data-page-node-id="GQG8W2Ymb4a0EOSmgiCP2T">
+      <input type="text" id="qTitle" placeholder="要做什么？回车快速添加（Ctrl + Enter 跳到备注）" maxlength="200" autocomplete="off" data-page-node-id="GQG8W2Ymb4a0EOSmgiCP2T">
       <button class="primary" id="addBtn" data-page-node-id="HwTPM4X1vrbHBRlCvBT2OC">添加</button>
     </div>
     <div class="row2" data-page-node-id="nRFtvAFGyqRPp50QVwtTDc">
-      <input type="text" id="qNote" placeholder="备注（选填）" maxlength="500" autocomplete="off" data-page-node-id="8JNw2fg9F5ULWJbvC7QtjI">
+      <textarea id="qNote" rows="2" placeholder="备注（选填，可换行写 1、2、3、…）" maxlength="2000" data-page-node-id="8JNw2fg9F5ULWJbvC7QtjI"></textarea>
       <select id="qCat" data-page-node-id="b5MJw10X6T3FEGgaDlpMxE">
         <option value="工作" data-page-node-id="hIWr8x4BNaMHuD07NUBTy3">工作</option>
         <option value="个人" data-page-node-id="xoFdkFHU2luNcQarSNFI28">个人</option>
@@ -265,7 +267,7 @@ kbd{background:var(--surface);border:1px solid var(--border);border-radius:4px;p
     if(!x || typeof x.title !== "string" || !x.title.trim()) return null;
     return {
       id: x.id || uid(), title: String(x.title).slice(0,200),
-      note: typeof x.note === "string" ? x.note.slice(0,500) : "",
+      note: typeof x.note === "string" ? x.note.slice(0,2000) : "",
       cat: ["工作","个人","临时","其他"].indexOf(x.cat) >= 0 ? x.cat : "其他",
       pri: ["high","mid","low"].indexOf(x.pri) >= 0 ? x.pri : "mid",
       due: typeof x.due === "string" ? x.due : "",
@@ -473,8 +475,8 @@ kbd{background:var(--surface);border:1px solid var(--border);border-radius:4px;p
     if(editId === x.id){
       var ti = document.createElement("input");
       ti.className = "edit-title"; ti.value = x.title; ti.maxLength = 200;
-      var nt = document.createElement("input");
-      nt.className = "edit-note"; nt.value = x.note || ""; nt.maxLength = 500; nt.placeholder = "备注（选填）";
+      var nt = document.createElement("textarea");
+      nt.rows = 3; nt.className = "edit-note"; nt.value = x.note || ""; nt.maxLength = 2000; nt.placeholder = "备注（选填，可换行写 1、2、3、…）";
       var row = el("div", "edit-row");
       var sc = document.createElement("select");
       ["工作","个人","临时","其他"].forEach(function(c){
@@ -499,11 +501,13 @@ kbd{background:var(--surface);border:1px solid var(--border);border-radius:4px;p
         editId = null; save(); render();
       });
       cc.addEventListener("click", function(){ editId = null; render(); });
-      [ti,nt].forEach(function(inp){
-        inp.addEventListener("keydown", function(e){
-          if(e.key === "Enter"){ sv.click(); }
-          if(e.key === "Escape"){ editId = null; render(); }
-        });
+      ti.addEventListener("keydown", function(e){
+        if(e.key === "Enter"){ e.preventDefault(); sv.click(); }
+        if(e.key === "Escape"){ editId = null; render(); }
+      });
+      nt.addEventListener("keydown", function(e){
+        if(e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); sv.click(); }
+        if(e.key === "Escape"){ editId = null; render(); }
       });
       setTimeout(function(){ ti.focus(); ti.select(); }, 0);
     }else{
@@ -589,7 +593,7 @@ kbd{background:var(--surface);border:1px solid var(--border);border-radius:4px;p
     if(e.key === "Enter" && e.ctrlKey){ e.preventDefault(); $("qNote").focus(); }
   });
   $("qNote").addEventListener("keydown", function(e){
-    if(e.key === "Enter"){ e.preventDefault(); addTodo(false); }
+    if(e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); addTodo(false); }
     if(e.key === "Escape"){ $("qTitle").focus(); }
   });
 
