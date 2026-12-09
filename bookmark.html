@@ -115,6 +115,9 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .sr-title:hover{text-decoration:underline}
 .sr-cat{font-size:12px;color:var(--muted);cursor:pointer;border:1px solid var(--border);border-radius:12px;padding:1px 9px}
 .sr-cat:hover{color:var(--accent);border-color:var(--accent)}
+.sr-go{margin-left:auto;font-size:12px;color:#c2255c;background:transparent;border:1px solid #e83e8c;border-radius:6px;padding:2px 9px;cursor:pointer;white-space:nowrap}
+.sr-go:hover{background:#fce4ef}
+.bm-row.jump-hit{background:#ffe4ef;border-color:#e83e8c}
 .sr-url{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:3px}
 .sr-note{font-size:12px;color:var(--muted);margin-top:2px}
 .sr-empty{text-align:center;color:var(--muted);padding:30px 0}
@@ -573,7 +576,7 @@ function renderMain(){
   if(p && p.length>1) html+='<div class="crumb">位置：'+p.map(escapeHtml).join(' / ')+'</div>';
   if(bms.length){
     bms.forEach(function(b){
-      html+='<div class="bm-row" draggable="true" data-bmid="'+b.id+'"><span class="bm-handle" title="拖动排序">⠿</span><div class="bm-left">'
+      html+='<div class="bm-row'+(b.id===jumpHitId?' jump-hit':'')+'" draggable="true" data-bmid="'+b.id+'"><span class="bm-handle" title="拖动排序">⠿</span><div class="bm-left">'
         +'<a class="bm-title" draggable="false" href="'+escapeAttr(b.url)+'" target="_blank" rel="noopener" title="'+escapeAttr(b.title)+'">'+escapeHtml(b.title)+'</a>'
         +'<span class="bm-url" title="'+escapeAttr(b.url)+'">'+escapeHtml(b.url)+'</span>'
         +(b.gitUrl?'<a class="bm-git" draggable="false" href="'+escapeAttr(b.gitUrl)+'" target="_blank" rel="noopener" title="'+escapeAttr(b.gitUrl)+'">Git</a><span class="bm-git-state" data-bmid="'+b.id+'" title="Git 链接检测状态"></span>':'')
@@ -617,9 +620,11 @@ function openSearch(){
   i.value=""; renderSearch(); i.focus();
 }
 function closeSearch(){ document.getElementById("searchModal").hidden=true; }
-function gotoCategory(catId){
+var jumpHitId=null;   /* 搜索「到那去」跳转后临时高亮的书签 id（仅内存，刷新即失效） */
+function gotoCategory(catId, bmId){
   if(!find(catId)) return;
   closeSearch();
+  jumpHitId = bmId || null;
   selectedId=catId; expanded={};
   (function expandTo(id,list,path){
     path=path||[];
@@ -654,6 +659,7 @@ function renderSearch(){
       +'<span class="sr-cat" title="点击跳转到该分类" data-cat="'+escapeAttr(x.catId)+'">'+escapeHtml(path.join(" / "))+'</span>'
       +(b.gitUrl?'<a class="bm-git" draggable="false" target="_blank" rel="noopener" href="'+escapeAttr(b.gitUrl)+'" title="'+escapeAttr(b.gitUrl)+'">Git</a>':'')
       +(b.starred?'<span title="已星标">★</span>':'')
+      +'<button class="sr-go" data-bmid="'+escapeAttr(b.id)+'" data-cat="'+escapeAttr(x.catId)+'" title="关闭弹框并跳转到该书签所在目录">到那去</button>'
       +'</div>'
       +'<div class="sr-url">'+escapeHtml(b.url)+'</div>'
       +(b.note?'<div class="sr-note">'+escapeHtml(b.note)+'</div>':'')
@@ -663,6 +669,8 @@ function renderSearch(){
 document.getElementById("searchBtn").onclick=openSearch;
 document.getElementById("searchInput").addEventListener("input",renderSearch);
 document.getElementById("searchResults").addEventListener("click",function(e){
+  var go=e.target.closest(".sr-go");
+  if(go){ gotoCategory(go.getAttribute("data-cat"), go.getAttribute("data-bmid")); return; }
   var c=e.target.closest(".sr-cat"); if(c) gotoCategory(c.getAttribute("data-cat"));
 });
 document.addEventListener("keydown",function(e){
