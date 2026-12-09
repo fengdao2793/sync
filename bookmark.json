@@ -692,6 +692,14 @@
               "gitUrl": "",
               "note": "",
               "created": 1796285446710
+            },
+            {
+              "id": "bmmxfikdt4flvbx",
+              "title": "Lithe",
+              "url": "https://lithe.top",
+              "gitUrl": "https://github.com/1lck/Lithe-IDEA",
+              "note": "",
+              "created": 1796783603944
             }
           ]
         },
@@ -2860,9 +2868,10 @@
               "id": "bmmxco4ubk7lu48",
               "title": "Readest",
               "url": "https://readest.com/zh",
-              "gitUrl": "",
+              "gitUrl": "https://github.com/readest/readest",
               "note": "",
-              "created": 1796611558016
+              "created": 1796611558016,
+              "starred": true
             },
             {
               "id": "bmmxco56rqtjla0",
@@ -4097,6 +4106,15 @@
               "gitUrl": "",
               "note": "",
               "created": 1796623637054
+            },
+            {
+              "id": "bmmxfk9kv1iynec",
+              "title": "Bili23",
+              "url": "https://bili23.scott-sloan.cn/",
+              "gitUrl": "https://github.com/ScottSloan/Bili23-Downloader",
+              "note": "",
+              "created": 1796786459101,
+              "starred": true
             }
           ]
         },
@@ -4835,12 +4853,28 @@
       "children": [],
       "bookmarks": [
         {
-          "id": "bmmxe0g8lj4mzmv",
-          "title": "AubZhang",
-          "url": "https://aubzhang.com/",
+          "id": "bmmxfkh4w3zsw27",
+          "title": "SourceForge",
+          "url": "https://sourceforge.net/",
           "gitUrl": "",
-          "note": "一些有趣的软件",
-          "created": 1796692711303
+          "note": "",
+          "created": 1796786811651
+        },
+        {
+          "id": "bmmxfkf8saxuane",
+          "title": "知乎",
+          "url": "https://www.zhihu.com/",
+          "gitUrl": "",
+          "note": "",
+          "created": 1796786723386
+        },
+        {
+          "id": "bmmxfkhsj07mh0d",
+          "title": "吾爱破解",
+          "url": "https://www.52pojie.cn/",
+          "gitUrl": "",
+          "note": "",
+          "created": 1796786842284
         }
       ]
     },
