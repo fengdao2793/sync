@@ -1,14 +1,177 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-18T00:46:34.609Z",
+  "updatedAt": "2026-12-11T05:50:00.195Z",
   "items": [
+    {
+      "id": "mxikflt2-17-pz0i3",
+      "url": "https://jc.pep.com.cn/",
+      "title": "中小学教材电子版",
+      "savedAt": 1796968138807,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-16-iimf4",
+      "url": "https://storage.to/zh",
+      "title": "免费文件分享：发送最大 25 GB 的大文件 - storage.to",
+      "savedAt": 1796968138806,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-15-wgcul",
+      "url": "https://www.coonote.com/note/xampp-install.html",
+      "title": "xampp的安装及使用-菜鸟笔记",
+      "savedAt": 1796968138805,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-14-sq5sl",
+      "url": "https://cloud.tencent.com/developer/article/1433343",
+      "title": "XAMPP下载，安装及其配置-腾讯云开发者社区-腾讯云",
+      "savedAt": 1796968138804,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-13-b7ljg",
+      "url": "https://docs.apifox.com/",
+      "title": "帮助中心 - Apifox 帮助文档",
+      "savedAt": 1796968138803,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-12-ajo4c",
+      "url": "https://docs.apifox.com/apifox-basic-concepts",
+      "title": "基本概念 - Apifox 帮助文档",
+      "savedAt": 1796968138802,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-11-64ctj",
+      "url": "https://account.aliyun.com/login/login.htm?oauth_callback=https%3A%2F%2Faccount-devops.aliyun.com%2Flogin%3Fnext_url%3Dhttp%253A%252F%252Faccount-devops.aliyun.com%252Flogin%253Fnext_url%253Dhttp%25253A%25252F%25252Fcodeup.aliyun.com%25252F",
+      "title": "阿里云登录页",
+      "savedAt": 1796968138801,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-10-ghyan",
+      "url": "https://account.aliyun.com/login/login.htm?oauth_callback=https%3A%2F%2Fnotifications2.console.aliyun.com%2FinnerMsg%2Funread%2F0&lang=zh",
+      "title": "阿里云登录页",
+      "savedAt": 1796968138800,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-9-zfypz",
+      "url": "https://account.aliyun.com/login/login.htm?oauth_callback=https%3A%2F%2Fdevops.console.aliyun.com%2Foverview&clearRedirectCookie=1&lang=zh",
+      "title": "阿里云登录页",
+      "savedAt": 1796968138799,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-8-mb3bo",
+      "url": "https://account.aliyun.com/login/login.htm?oauth_callback=https%3A%2F%2Faccount-devops.aliyun.com%2Flogin%3Fnext_url%3Dhttp%253A%252F%252Faccount-devops.aliyun.com%252Flogin%253Fnext_url%253Dhttp%25253A%25252F%25252Fcodeup.aliyun.com%25252F5f2ca2c66207a1a8b17f7a9e%25252Fwqgpcom%25252Fwanqian",
+      "title": "阿里云登录页",
+      "savedAt": 1796968138798,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-7-a3ztd",
+      "url": "https://help.gitee.com/enterprise/code-manage/Git%20%E7%9F%A5%E8%AF%86%E5%A4%A7%E5%85%A8/Git%20%E7%9A%84%E5%AE%89%E8%A3%85",
+      "title": "Git 的安装 | Gitee 帮助中心",
+      "savedAt": 1796968138797,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-6-3a66f",
+      "url": "https://account.aliyun.com/login/login.htm?oauth_callback=https%3A%2F%2Faccount-devops.aliyun.com%2Flogin%3Fnext_url%3Dhttp%253A%252F%252Faccount-devops.aliyun.com%252Flogin%253Fnext_url%253Dhttp%25253A%25252F%25252Fcodeup.aliyun.com%25252F5f2ca2c66207a1a8b17f7a9e%25252Fwqgpcom%25252Fwanqian",
+      "title": "阿里云登录页",
+      "savedAt": 1796968138796,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-5-vwx87",
+      "url": "https://devcloud.cn-north-4.huaweicloud.com/chat/home?openWelfare=true",
+      "title": "码道CodeArts",
+      "savedAt": 1796968138795,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-4-p2s0l",
+      "url": "https://help.gitee.com/base/account/SSH%E5%85%AC%E9%92%A5%E8%AE%BE%E7%BD%AE#%E7%94%9F%E6%88%90-ssh-%E5%85%AC%E9%92%A5",
+      "title": "SSH 公钥设置 | Gitee 帮助中心",
+      "savedAt": 1796968138794,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-3-kctcf",
+      "url": "https://www.bilibili.com/video/BV1rmGczpEbG/?vd_source=e7135a2f872117126b9094413fd14179",
+      "title": "Python入门教程_哔哩哔哩_bilibili",
+      "savedAt": 1796968138793,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-2-xivcj",
+      "url": "https://whale.naver.com/ko/",
+      "title": "네이버 웨일 브라우저",
+      "savedAt": 1796968138792,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-1-epqzk",
+      "url": "https://github.com/qutebrowser/qutebrowser/releases",
+      "title": "Releases · qutebrowser/qutebrowser · GitHub",
+      "savedAt": 1796968138791,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
+    {
+      "id": "mxikflt2-0-b65gi",
+      "url": "https://github.com/binaricat/Netcatty/releases",
+      "title": "Releases · binaricat/Netcatty · GitHub",
+      "savedAt": 1796968138790,
+      "updatedAt": 1796968138790,
+      "archived": false,
+      "batchId": "bmxikflt2-2qbx"
+    },
     {
       "id": "mwlehu0j-24-uex4x",
       "url": "https://github.com/binaricat/Netcatty/releases",
       "title": "Releases · binaricat/Netcatty",
       "savedAt": 1794962781259,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-23-64v9l",
@@ -16,7 +179,8 @@
       "title": "我的小工具箱",
       "savedAt": 1794962781258,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-22-9e3cu",
@@ -24,7 +188,8 @@
       "title": "Naver Whale浏览器",
       "savedAt": 1794962781257,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-21-q9q2c",
@@ -32,7 +197,8 @@
       "title": "Releases · qutebrowser/qutebrowser",
       "savedAt": 1794962781256,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-20-eon5c",
@@ -40,7 +206,8 @@
       "title": "WMS 仓库管理系统 v1 — 需求原型",
       "savedAt": 1794962781255,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-19-lh687",
@@ -48,7 +215,8 @@
       "title": "WMS 仓库管理系统 v1.0 — 原型效果图",
       "savedAt": 1794962781254,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-18-a7gq5",
@@ -56,7 +224,8 @@
       "title": "WMS 仓库管理系统 v1",
       "savedAt": 1794962781253,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-17-1vss0",
@@ -64,7 +233,8 @@
       "title": "Python入门教程_哔哩哔哩_bilibili",
       "savedAt": 1794962781252,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-16-ahwoi",
@@ -72,7 +242,8 @@
       "title": "码道CodeArts",
       "savedAt": 1794962781251,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-15-z8hci",
@@ -80,7 +251,8 @@
       "title": "SSH 公钥设置 | Gitee 帮助中心",
       "savedAt": 1794962781250,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-14-ipoud",
@@ -88,7 +260,8 @@
       "title": "Git 的安装 | Gitee 帮助中心",
       "savedAt": 1794962781249,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-13-j65pt",
@@ -96,7 +269,8 @@
       "title": "阿里云登录页",
       "savedAt": 1794962781248,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-12-0egvc",
@@ -104,7 +278,8 @@
       "title": "阿里云登录页",
       "savedAt": 1794962781247,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-11-cxdro",
@@ -112,7 +287,8 @@
       "title": "阿里云登录页",
       "savedAt": 1794962781246,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-10-s0pj6",
@@ -120,7 +296,8 @@
       "title": "阿里云登录页",
       "savedAt": 1794962781245,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-9-xs506",
@@ -128,7 +305,8 @@
       "title": "阿里云登录页",
       "savedAt": 1794962781244,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-8-baxky",
@@ -136,7 +314,8 @@
       "title": "clash-verge-rev/clash-verge-rev: A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
       "savedAt": 1794962781243,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-7-3ok5t",
@@ -144,7 +323,8 @@
       "title": "xampp的安装及使用-菜鸟笔记",
       "savedAt": 1794962781242,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-6-1tlj4",
@@ -152,7 +332,8 @@
       "title": "XAMPP下载，安装及其配置-腾讯云开发者社区-腾讯云",
       "savedAt": 1794962781241,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-5-ypb3p",
@@ -160,7 +341,8 @@
       "title": "基本概念 - Apifox 帮助文档",
       "savedAt": 1794962781240,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-4-bg4mx",
@@ -168,7 +350,8 @@
       "title": "帮助中心 - Apifox 帮助文档",
       "savedAt": 1794962781239,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-3-316q1",
@@ -176,7 +359,8 @@
       "title": "免费文件分享：发送最大 25 GB 的大文件 - storage.to",
       "savedAt": 1794962781238,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-2-eaewo",
@@ -184,7 +368,8 @@
       "title": "中小学教材电子版",
       "savedAt": 1794962781237,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-1-gbojt",
@@ -192,7 +377,8 @@
       "title": "192.168.8.226",
       "savedAt": 1794962781236,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     },
     {
       "id": "mwlehu0j-0-gi5s7",
@@ -200,10 +386,13 @@
       "title": "localhost",
       "savedAt": 1794962781235,
       "updatedAt": 1794962781235,
-      "archived": false
+      "archived": false,
+      "batchId": "legacy"
     }
   ],
   "deletedIds": [
+    "mxikg91o-0-bru4i",
+    "mxikg91o-1-4uj9u",
     "mwegrr5m-0-243pq",
     "mwegrr5m-1-wm3ls",
     "mwegrr5m-2-9n08q",
