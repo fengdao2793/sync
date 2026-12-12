@@ -3,8 +3,39 @@
     {
       "id": "gmx7d6ayys3fra",
       "name": "小米手机",
-      "models": [],
-      "params": []
+      "models": [
+        {
+          "id": "mmxjw21tb361q3",
+          "name": "小米18"
+        },
+        {
+          "id": "mmxjwdacfpenub",
+          "name": "小米17"
+        }
+      ],
+      "params": [
+        {
+          "id": "pmxjw1tatb7wyx",
+          "name": "首发时间",
+          "vals": {
+            "mmxjw21tb361q3": "2026-12-10",
+            "mmxjwdacfpenub": "2025-09-25"
+          }
+        },
+        {
+          "id": "pmxjw1zaatam9a",
+          "name": "首发金额",
+          "vals": {}
+        },
+        {
+          "id": "pmxjwdwmendk5x",
+          "name": "处理器",
+          "vals": {
+            "mmxjwdacfpenub": "第六代骁龙8至尊版",
+            "mmxjw21tb361q3": "第五代骁龙8至尊版"
+          }
+        }
+      ]
     },
     {
       "id": "gmx7d6jdz5gl0y",
