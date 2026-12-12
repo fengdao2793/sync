@@ -53,7 +53,18 @@ thead th.col-name,tbody td.col-name{position:sticky;left:0;z-index:2;width:150px
 tbody td.col-name{background:var(--card);font-weight:600}
 tbody tr:hover td.col-name{background:var(--surface)}
 .cell{padding:7px 10px;min-height:38px;display:flex;align-items:center;justify-content:center;cursor:text;word-break:break-word;white-space:pre-wrap;text-align:center;width:100%;height:100%}
-.cell.name-cell{justify-content:space-between;gap:6px}
+.cell.name-cell{justify-content:flex-start;gap:5px}
+.cell.name-cell .param-name{flex:1;cursor:text;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 拖拽排序：⠿ 拖柄 */
+.drag-handle{flex:none;color:var(--muted);cursor:grab;font-size:14px;line-height:1;user-select:none;letter-spacing:-2px;padding:0 2px}
+.drag-handle:hover{color:var(--accent)}
+.drag-handle:active{cursor:grabbing}
+.cell.model-head{position:relative;justify-content:center;gap:3px}
+.cell.model-head .model-name{cursor:text}
+.cell.model-head .x-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+.col-over{background:var(--accent-soft)!important;box-shadow:inset 0 -2px 0 var(--accent)}
+.row-over td{background:var(--accent-soft)!important}
+.dragging-col,.dragging-row{opacity:.45}
 .cell:focus{outline:none}
 .cell-input{width:100%;height:100%;border:0;background:transparent;color:var(--text);font:inherit;padding:7px 10px;text-align:inherit}
 .cell-input:focus{box-shadow:none;border:0}
@@ -184,8 +195,10 @@ function render(){
       html+='<div class="tbl-wrap"><table style="width:'+(150+cols*150)+'px"><thead><tr>';
       html+='<th class="col-name">参数</th>';
       g.models.forEach(function(m){
-        html+='<th data-m="'+esc(m.id)+'"><div class="cell" data-t="model" data-g="'+esc(g.id)+'" data-m="'+esc(m.id)+'" title="点击改名">'
-          +esc(m.name)+' <span class="x-btn" data-t="delmodel" data-g="'+esc(g.id)+'" data-m="'+esc(m.id)+'" title="删除该型号">×</span></div></th>';
+        html+='<th data-m="'+esc(m.id)+'" data-col="'+esc(m.id)+'"><div class="cell model-head">'
+          +'<span class="drag-handle" draggable="true" data-t="dragcol" data-g="'+esc(g.id)+'" data-m="'+esc(m.id)+'" title="按住拖动，左右调整列顺序">⠿</span>'
+          +'<span class="model-name" data-t="model" data-g="'+esc(g.id)+'" data-m="'+esc(m.id)+'" title="点击改名">'+esc(m.name)+'</span>'
+          +'<span class="x-btn" data-t="delmodel" data-g="'+esc(g.id)+'" data-m="'+esc(m.id)+'" title="删除该型号">×</span></div></th>';
       });
       html+='<th class="add-col-th" data-t="addmodel" data-g="'+esc(g.id)+'" title="添加型号">＋</th>';
       html+='</tr></thead><tbody>';
@@ -193,9 +206,11 @@ function render(){
         html+='<tr><td colspan="'+(cols+2)+'" style="text-align:center;color:var(--muted);height:40px">还没有参数，点下面的「＋ 添加参数」开始</td></tr>';
       }
       g.params.forEach(function(p){
-        html+='<tr>';
-        html+='<td class="col-name"><div class="cell name-cell" data-t="param" data-g="'+esc(g.id)+'" data-p="'+esc(p.id)+'" title="点击改名">'
-          +'<span>'+esc(p.name)+'</span><span class="x-btn" data-t="delparam" data-g="'+esc(g.id)+'" data-p="'+esc(p.id)+'" title="删除该参数">×</span></div></td>';
+        html+='<tr data-row="'+esc(p.id)+'">';
+        html+='<td class="col-name"><div class="cell name-cell">'
+          +'<span class="drag-handle" draggable="true" data-t="dragrow" data-g="'+esc(g.id)+'" data-p="'+esc(p.id)+'" title="按住拖动，上下调整行顺序">⠿</span>'
+          +'<span class="param-name" data-t="param" data-g="'+esc(g.id)+'" data-p="'+esc(p.id)+'" title="点击改名">'+esc(p.name)+'</span>'
+          +'<span class="x-btn" data-t="delparam" data-g="'+esc(g.id)+'" data-p="'+esc(p.id)+'" title="删除该参数">×</span></div></td>';
         g.models.forEach(function(m){
           var v=p.vals[m.id]==null?"":p.vals[m.id];
           html+='<td><div class="cell'+(v===""?" empty-val":"")+'" data-t="val" data-g="'+esc(g.id)+'" data-p="'+esc(p.id)+'" data-m="'+esc(m.id)+'">'+esc(v)+'</div></td>';
@@ -241,6 +256,57 @@ function makeEditable(el, current, onSave, isName){
     else if(e.key==="Escape"){ e.preventDefault(); finish(false); }
   });
 }
+
+/* ====== 拖拽排序：列（型号）/ 行（参数） ====== */
+var dnd={type:null,gid:null,id:null};
+function clearDragMarks(){
+  var els=document.querySelectorAll("#groups .dragging-col,#groups .dragging-row,#groups .col-over,#groups .row-over");
+  for(var i=0;i<els.length;i++) els[i].classList.remove("dragging-col","dragging-row","col-over","row-over");
+}
+document.getElementById("groups").addEventListener("dragstart",function(e){
+  var h=e.target.closest(".drag-handle"); if(!h || !h.getAttribute("draggable")) return;
+  dnd.type=h.getAttribute("data-t"); dnd.gid=h.getAttribute("data-g");
+  dnd.id=h.getAttribute("data-m")||h.getAttribute("data-p");
+  try{ e.dataTransfer.effectAllowed="move"; e.dataTransfer.setData("text/plain",dnd.id); }catch(_){}
+  var src=dnd.type==="dragcol" ? h.closest("th") : h.closest("tr");
+  if(src) src.classList.add(dnd.type==="dragcol"?"dragging-col":"dragging-row");
+});
+document.getElementById("groups").addEventListener("dragover",function(e){
+  if(!dnd.type) return;
+  var over=null;
+  if(dnd.type==="dragcol") over=e.target.closest("th[data-col]");
+  else over=e.target.closest("tr[data-row]");
+  if(!over) return;
+  var id=dnd.type==="dragcol"?over.getAttribute("data-col"):over.getAttribute("data-row");
+  if(id===dnd.id) return;
+  e.preventDefault();
+  try{ e.dataTransfer.dropEffect="move"; }catch(_){}
+  clearDragMarks();
+  over.classList.add(dnd.type==="dragcol"?"col-over":"row-over");
+  var src=dnd.type==="dragcol" ? document.querySelector('th[data-col="'+dnd.id+'"]') : document.querySelector('tr[data-row="'+dnd.id+'"]');
+  if(src) src.classList.add(dnd.type==="dragcol"?"dragging-col":"dragging-row");
+});
+document.getElementById("groups").addEventListener("dragleave",function(e){
+  if(e.target.classList && (e.target.classList.contains("col-over")||e.target.classList.contains("row-over"))) e.target.classList.remove("col-over","row-over");
+});
+document.getElementById("groups").addEventListener("drop",function(e){
+  if(!dnd.type) return;
+  e.preventDefault();
+  var over=dnd.type==="dragcol"?e.target.closest("th[data-col]"):e.target.closest("tr[data-row]");
+  var g=findGroup(dnd.gid);
+  if(over && g){
+    var toId=dnd.type==="dragcol"?over.getAttribute("data-col"):over.getAttribute("data-row");
+    var arr=dnd.type==="dragcol"?g.models:g.params;
+    var fi=-1,ti=-1;
+    arr.forEach(function(x,i){ if(x.id===dnd.id) fi=i; if(x.id===toId) ti=i; });
+    if(fi>=0 && ti>=0 && fi!==ti){
+      arr.splice(ti,0,arr.splice(fi,1)[0]);
+      save(); render(); toast(dnd.type==="dragcol"?"列顺序已调整":"参数顺序已调整"); return;
+    }
+  }
+  clearDragMarks();
+});
+document.getElementById("groups").addEventListener("dragend",function(){ clearDragMarks(); dnd={type:null,gid:null,id:null}; });
 
 /* ====== 事件委托 ====== */
 document.getElementById("groups").addEventListener("click",function(e){
