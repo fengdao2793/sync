@@ -3022,6 +3022,30 @@
               "created": 1796122577681
             },
             {
+              "id": "bmmxjpgm0hlq6ru",
+              "title": "Lertaro",
+              "url": "https://lertaro.github.io/",
+              "gitUrl": "https://github.com/Lertaro/Lertaro",
+              "note": "文件搜索",
+              "created": 1797037049969
+            },
+            {
+              "id": "bmmxjpqutzgec2o",
+              "title": "WinShun Win顺",
+              "url": "https://lcstp.com/projects/winshun#downloads",
+              "gitUrl": "https://github.com/LingCore/WinShun",
+              "note": "文件搜索",
+              "created": 1797037527959
+            },
+            {
+              "id": "bmmx4l4mntbqwye",
+              "title": "Flow Launcher",
+              "url": "https://www.flowlauncher.com/",
+              "gitUrl": "",
+              "note": "文件搜索",
+              "created": 1796122779833
+            },
+            {
               "id": "bmmx4l14wjoslou",
               "title": "Wox",
               "url": "http://www.wox.one/",
@@ -3036,14 +3060,6 @@
               "gitUrl": "",
               "note": "文件搜索",
               "created": 1796122675446
-            },
-            {
-              "id": "bmmx4l4mntbqwye",
-              "title": "Flow Launcher",
-              "url": "https://www.flowlauncher.com/",
-              "gitUrl": "",
-              "note": "文件搜索",
-              "created": 1796122779833
             },
             {
               "id": "bmmx5phsaa2k08b",
@@ -3882,6 +3898,14 @@
           "children": [],
           "bookmarks": [
             {
+              "id": "bmmxjr94sfdewg2",
+              "title": "MusicFree",
+              "url": "https://musicfree.catcat.work/",
+              "gitUrl": "https://github.com/maotoumao/MusicFreeDesktop",
+              "note": "",
+              "created": 1797040060287
+            },
+            {
               "id": "bmmxcrz7jrtprw9",
               "title": "Poweramp",
               "url": "https://powerampapp.com/",
@@ -4549,6 +4573,14 @@
               "gitUrl": "",
               "note": "",
               "created": 1796612938990
+            },
+            {
+              "id": "bmmxilomfav579y",
+              "title": "爱企查",
+              "url": "https://aiqicha.baidu.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796970239110
             }
           ]
         },
