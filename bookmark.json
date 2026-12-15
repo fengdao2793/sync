@@ -194,6 +194,14 @@
               "gitUrl": "",
               "note": "",
               "created": 1796210402431
+            },
+            {
+              "id": "bmmxk1na9qslnmy",
+              "title": "Loomy",
+              "url": "https://loomy.xunfei.cn/",
+              "gitUrl": "",
+              "note": "讯飞",
+              "created": 1797057516734
             }
           ]
         },
@@ -700,6 +708,14 @@
               "gitUrl": "https://github.com/1lck/Lithe-IDEA",
               "note": "",
               "created": 1796783603944
+            },
+            {
+              "id": "bmmxo8hjsb3rdu9",
+              "title": "OpenIDEA",
+              "url": "https://openidea.sh/",
+              "gitUrl": "https://github.com/l0ng-ai/openidea",
+              "note": "",
+              "created": 1797310871147
             }
           ]
         },
@@ -845,7 +861,7 @@
             {
               "id": "bmmx7a9417c1avd",
               "title": "Vue.js",
-              "url": "https://cn.vuejs.org/",
+              "url": "https://vuejs.org/",
               "gitUrl": "",
               "note": "",
               "created": 1796285911723
@@ -1034,6 +1050,15 @@
               "gitUrl": "https://github.com/logseq/logseq",
               "note": "126邮箱-QZwx@16",
               "created": 1796895500949
+            },
+            {
+              "id": "bmmxmpubbz1m6l9",
+              "title": "Inkora",
+              "url": "https://inkora.yomahub.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1797219087839,
+              "starred": true
             }
           ]
         },
@@ -1270,6 +1295,14 @@
               "gitUrl": "https://github.com/Eugeny/tabby",
               "note": "",
               "created": 1796797079648
+            },
+            {
+              "id": "bmmxmxi96ay6iq1",
+              "title": "Netcatty",
+              "url": "https://netcatty.app/",
+              "gitUrl": "https://github.com/binaricat/Netcatty",
+              "note": "",
+              "created": 1797231962098
             }
           ]
         },
@@ -1428,6 +1461,14 @@
               "gitUrl": "",
               "note": "",
               "created": 1796292595350
+            },
+            {
+              "id": "bmmxo7rvq9n16yk",
+              "title": "zpad",
+              "url": "https://zpad.xphub.dev/",
+              "gitUrl": "https://github.com/helloxz/zpad",
+              "note": "",
+              "created": 1797309673569
             }
           ]
         },
@@ -2347,6 +2388,21 @@
           ]
         },
         {
+          "id": "bmmxo8anq7zbye8",
+          "name": "应用商店",
+          "children": [],
+          "bookmarks": [
+            {
+              "id": "bmmxo8bgb9wt398",
+              "title": "komi",
+              "url": "https://komistore.app/",
+              "gitUrl": "https://github.com/komi-store/komi-store",
+              "note": "",
+              "created": 1797310586709
+            }
+          ]
+        },
+        {
           "id": "bmmxh470qdbahyf",
           "name": "VPN",
           "children": [],
@@ -2376,6 +2432,15 @@
               "starred": true
             },
             {
+              "id": "bmmxmoedl8ghx8g",
+              "title": "Spacedrive",
+              "url": "https://spacedrive.com/",
+              "gitUrl": "https://github.com/spacedriveapp/spacedrive",
+              "note": "",
+              "created": 1797216664652,
+              "starred": true
+            },
+            {
               "id": "bmmxefcjlx9zed4",
               "title": "Pulse",
               "url": "https://github.com/jimmgreen/pulse",
@@ -2391,6 +2456,15 @@
               "gitUrl": "https://github.com/gelenmedya/rustyfiles",
               "note": "",
               "created": 1796617663244,
+              "starred": true
+            },
+            {
+              "id": "bmmxmmni99g8dt6",
+              "title": "Arke",
+              "url": "https://github.com/Koimsurai/Arke",
+              "gitUrl": "",
+              "note": "",
+              "created": 1797213731373,
               "starred": true
             },
             {
@@ -2449,6 +2523,14 @@
               "gitUrl": "https://github.com/sxyazi/yazi",
               "note": "",
               "created": 1796373931048
+            },
+            {
+              "id": "bmmxoa19xd6oiww",
+              "title": "ZFM",
+              "url": "https://zfm.xphub.dev/",
+              "gitUrl": "https://github.com/helloxz/zfm",
+              "note": "",
+              "created": 1797313471105
             }
           ]
         },
@@ -3241,6 +3323,15 @@
               "gitUrl": "",
               "note": "右键管家",
               "created": 1796801098896
+            },
+            {
+              "id": "bmmxmwb0u84se1f",
+              "title": "TrafficMonitor",
+              "url": "https://github.com/zhongyang219/TrafficMonitor",
+              "gitUrl": "",
+              "note": "",
+              "created": 1797229945088,
+              "starred": true
             }
           ]
         },
@@ -3552,6 +3643,15 @@
               "gitUrl": "",
               "note": "",
               "created": 1796118791262
+            },
+            {
+              "id": "bmmxk1pblb3uf8n",
+              "title": "Rustshot",
+              "url": "https://github.com/nappsllc/Rustshot",
+              "gitUrl": "",
+              "note": "",
+              "created": 1797057611759,
+              "starred": true
             }
           ]
         },
@@ -3944,6 +4044,22 @@
               "gitUrl": "",
               "note": "",
               "created": 1796618086883
+            },
+            {
+              "id": "bmmxjuccozu62op",
+              "title": "YesPlayMusic",
+              "url": "https://yesplaymusic.0xtangerine.com/",
+              "gitUrl": "https://github.com/qier222/YesPlayMusic",
+              "note": "",
+              "created": 1797045249347
+            },
+            {
+              "id": "bmmxjudjgrg54v6",
+              "title": "SPlayer Next",
+              "url": "https://splayer-next.imsyy.top/",
+              "gitUrl": "https://github.com/SPlayer-Dev/SPlayer-Next",
+              "note": "",
+              "created": 1797045304779
             }
           ]
         },
@@ -4996,6 +5112,15 @@
           "gitUrl": "",
           "note": "",
           "created": 1796788229788
+        },
+        {
+          "id": "bmmxo7gopttu2sw",
+          "title": "中小学教材电子版",
+          "url": "https://jc.pep.com.cn/",
+          "gitUrl": "",
+          "note": "非常有用",
+          "created": 1797309151265,
+          "starred": true
         }
       ]
     },
