@@ -1303,6 +1303,22 @@
               "gitUrl": "https://github.com/binaricat/Netcatty",
               "note": "",
               "created": 1797231962098
+            },
+            {
+              "id": "bmmxpgwneo1g52s",
+              "title": "Motty",
+              "url": "https://motty.page/",
+              "gitUrl": "https://github.com/t8y2/motty",
+              "note": "",
+              "created": 1797385478784
+            },
+            {
+              "id": "bmmxpgxp08l8uwa",
+              "title": "uniterm",
+              "url": "https://uniterm.net/",
+              "gitUrl": "https://github.com/ys-ll/uniterm",
+              "note": "",
+              "created": 1797385527512
             }
           ]
         },
