@@ -1220,10 +1220,11 @@
             {
               "id": "bmmx7duknzsbfl2",
               "title": "Reqable",
-              "url": "https://reqable.com/zh-CN/",
+              "url": "https://reqable.com/",
               "gitUrl": "https://github.com/reqable/reqable-app",
               "note": "",
-              "created": 1796291951903
+              "created": 1796291951903,
+              "starred": true
             },
             {
               "id": "bmmx7dut6f91ihs",
