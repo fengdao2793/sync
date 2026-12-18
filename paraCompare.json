@@ -5,12 +5,12 @@
       "name": "小米手机",
       "models": [
         {
-          "id": "mmxjw21tb361q3",
-          "name": "小米18"
-        },
-        {
           "id": "mmxjwdacfpenub",
           "name": "小米17"
+        },
+        {
+          "id": "mmxjw21tb361q3",
+          "name": "小米18"
         }
       ],
       "params": [
@@ -25,14 +25,73 @@
         {
           "id": "pmxjw1zaatam9a",
           "name": "首发金额",
-          "vals": {}
+          "vals": {
+            "mmxjw21tb361q3": "16+512（6299）  16+1TB(7499)",
+            "mmxjwdacfpenub": "16+512（4999）  16+1TB(5299)"
+          }
         },
         {
           "id": "pmxjwdwmendk5x",
           "name": "处理器",
           "vals": {
-            "mmxjwdacfpenub": "第六代骁龙8至尊版",
-            "mmxjw21tb361q3": "第五代骁龙8至尊版"
+            "mmxjwdacfpenub": "第5代骁龙8至尊版（3nm)",
+            "mmxjw21tb361q3": "第六代骁龙8至尊版(2nm)"
+          }
+        },
+        {
+          "id": "pmxjy8tztwgkrx",
+          "name": "内存/闪存",
+          "vals": {
+            "mmxjwdacfpenub": "LPDDR5X + USF4.1",
+            "mmxjw21tb361q3": "LPDDR5X + USF4.1"
+          }
+        },
+        {
+          "id": "pmxjy7ogf12a0s",
+          "name": "屏幕",
+          "vals": {
+            "mmxjwdacfpenub": "6.3\" OLED 直屏，120Hz，3500nit",
+            "mmxjw21tb361q3": "6.4\" LTPO AMOLED，1~120Hz，4000nit，全RGB"
+          }
+        },
+        {
+          "id": "pmxoiesrkkt6h5",
+          "name": "分辨率",
+          "vals": {
+            "mmxjwdacfpenub": "2656×1220",
+            "mmxjw21tb361q3": "2436×1120"
+          }
+        },
+        {
+          "id": "pmxjygg429fvjv",
+          "name": "机身",
+          "vals": {
+            "mmxjwdacfpenub": "151.1×71.8×8.06mm，191g",
+            "mmxjw21tb361q3": "151.8×72×8.41mm，200g"
+          }
+        },
+        {
+          "id": "pmxjygi9ce7zbs",
+          "name": "电池",
+          "vals": {
+            "mmxjwdacfpenub": "7000mAh",
+            "mmxjw21tb361q3": "7250mAh"
+          }
+        },
+        {
+          "id": "pmxjygmyajiahs",
+          "name": "充电",
+          "vals": {
+            "mmxjwdacfpenub": "100W有线 + 50W无线",
+            "mmxjw21tb361q3": "100W有线 + 50W无线（27W反向）"
+          }
+        },
+        {
+          "id": "pmxjyhr35zlg3e",
+          "name": "系统",
+          "vals": {
+            "mmxjwdacfpenub": "HyperOS 3",
+            "mmxjw21tb361q3": "HyperOS 4（Android 17）"
           }
         }
       ]
