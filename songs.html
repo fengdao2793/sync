@@ -20,8 +20,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
   font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 56px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 h1{font-size:20px;margin:0;font-weight:600}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 button,input{font:inherit;color:var(--text);background:var(--card);
@@ -48,6 +48,27 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .sync-msg.ok{color:var(--green)}
 .sync-msg.err{color:var(--red)}
 
+.layout{display:flex;gap:16px;align-items:flex-start}
+.side{flex:0 0 240px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;position:sticky;top:20px}
+.side h2{font-size:14px;margin:2px 6px 8px}
+.cat-list{list-style:none;margin:0;padding:0}
+.cat-row{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;border:1px solid transparent;margin-bottom:2px;font-size:13px;line-height:1.3;user-select:none}
+.cat-row:hover{background:var(--soft)}
+.cat-row.sel{background:var(--accent-soft)}
+.cat-row.sel .cname{color:var(--accent);font-weight:600}
+.cat-row.dragging{opacity:.4}
+.cat-row.drag-over{background:var(--accent-soft);box-shadow:inset 2px 0 0 var(--accent)}
+.drag-handle{flex:none;width:12px;text-align:center;color:var(--muted);cursor:grab;font-size:12px;line-height:1.25;user-select:none}
+.drag-handle:hover{color:var(--accent)}
+.drag-handle:active{cursor:grabbing}
+.cname{flex:1;min-width:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{font-size:12px;color:var(--muted);flex:none}
+.ops{display:none;gap:1px;flex:none}
+.cat-row:hover .ops{display:flex}
+.ops button{padding:0 4px;font-size:12px;line-height:1.3;border-radius:5px}
+.cat-edit{flex:1;min-width:0;padding:1px 5px;font-size:13px;border:1px solid var(--accent);border-radius:4px;box-shadow:0 0 0 2px var(--accent-soft);background:var(--card)}
+.addcat{margin-top:8px;width:100%;background:var(--soft);border:1px solid var(--border);border-radius:8px}
+.main{flex:1;min-width:0}
 .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px}
 .add-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .add-row input{flex:1;min-width:90px}
@@ -61,15 +82,12 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
   background:var(--surface);color:var(--text);cursor:pointer;white-space:nowrap}
 .chip:hover{border-color:var(--accent)}
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-.cat-line input{width:180px;min-width:140px;font-size:12px;padding:4px 8px}
-.bar{display:flex;gap:10px;align-items:center;margin:14px 0 8px}
+.bar{display:flex;gap:10px;align-items:center;margin:12px 0 8px}
 .bar input{flex:1}
 .bar .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
-.cat-filter{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-.cat-filter .lab{font-size:12px;color:var(--muted);margin-right:2px}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
-.table{min-width:900px}
+.table{min-width:860px}
 .row{display:grid;grid-template-columns:36px minmax(90px,1fr) minmax(130px,1.5fr) minmax(80px,1fr) minmax(80px,1fr) minmax(120px,1.2fr) 104px 84px;
   gap:8px;align-items:center;padding:6px 12px}
 .row.head{background:var(--surface);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
@@ -89,6 +107,10 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
   font-size:13px;z-index:50;display:none;max-width:80%}
 .toast.show{display:block}
 .toast.err{color:var(--red);border-color:var(--red)}
+@media(max-width:760px){
+  .layout{flex-direction:column}
+  .side{flex:none;width:100%;position:static}
+}
 </style>
 </head>
 <body>
@@ -130,46 +152,55 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
     </div>
   </div>
 
-  <div class="card">
-    <div class="add-row">
-      <input class="singer" id="fSinger" type="text" placeholder="歌手" maxlength="100" autocomplete="off">
-      <input class="title" id="fTitle" type="text" placeholder="歌名" maxlength="200" autocomplete="off">
-      <input id="fLyricist" type="text" placeholder="作词" maxlength="100" autocomplete="off">
-      <input id="fComposer" type="text" placeholder="作曲" maxlength="100" autocomplete="off">
-      <button class="primary" id="addBtn">加</button>
-    </div>
-    <div class="cat-line">
-      <span class="lab">分类（可多选）</span>
-      <div class="chips" id="addChips"></div>
-      <input id="fCat" type="text" placeholder="新分类，逗号分隔" autocomplete="off">
-    </div>
-  </div>
+  <div class="layout">
+    <aside class="side">
+      <h2>分类</h2>
+      <ul class="cat-list" id="catList"></ul>
+      <button class="addcat" id="addCatBtn">＋ 新建分类</button>
+    </aside>
 
-  <div class="bar">
-    <input id="q" type="text" placeholder="搜索歌手/歌名/作词/作曲/分类（只读）" autocomplete="off">
-    <span class="cnt" id="cnt"></span>
-  </div>
-  <div class="cat-filter" id="catFilter"></div>
-
-  <div class="table-wrap">
-    <div class="table">
-      <div class="row head">
-        <span>#</span><span>歌手</span><span>歌名</span><span>作词</span><span>作曲</span><span>分类</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
+    <div class="main">
+      <div class="card">
+        <div class="add-row">
+          <input class="singer" id="fSinger" type="text" placeholder="歌手" maxlength="100" autocomplete="off">
+          <input class="title" id="fTitle" type="text" placeholder="歌名" maxlength="200" autocomplete="off">
+          <input id="fLyricist" type="text" placeholder="作词" maxlength="100" autocomplete="off">
+          <input id="fComposer" type="text" placeholder="作曲" maxlength="100" autocomplete="off">
+          <button class="primary" id="addBtn">加</button>
+        </div>
+        <div class="cat-line">
+          <span class="lab">归属分类（可多选）</span>
+          <div class="chips" id="addChips"></div>
+        </div>
       </div>
-      <div id="list"></div>
+
+      <div class="bar">
+        <input id="q" type="text" placeholder="搜索歌手/歌名/作词/作曲/分类（只读）" autocomplete="off">
+        <span class="cnt" id="cnt"></span>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table">
+          <div class="row head">
+            <span>#</span><span>歌手</span><span>歌名</span><span>作词</span><span>作曲</span><span>分类</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
+          </div>
+          <div id="list"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <footer>默认显示「全部」，点分类筛选 · 自动按歌手、歌名升序 · 增删改自动保存到本机 localStorage（songs_v1） · 点「同步」上传 songs.json</footer>
+  <footer>左侧分类可增删改与拖动排序 · 默认「全部」，点分类筛选 · 自动按歌手、歌名升序 · 本地自动保存，点「同步」上传 songs.json</footer>
 </div>
 <input type="file" id="importInput" accept=".json,application/json" hidden>
 <div class="toast" id="toast"></div>
 <script>
 var KEY="songs_v1", KEY_SYNC="songs_sync_cfg", BAK="songs_v1_bak", THEME="songs_theme";
-var items=[], editingId=null, selectedCats=[], activeCat="全部", toastTimer=null;
+var state={cats:[],items:[]};
+var selectedCats=[], activeCat="全部", editingId=null, renameId=null, cancelRename=false, dragId=null, toastTimer=null;
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function genId(){ return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function genId(p){ return (p||"s")+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
 function toast(m,err){
   var e=$("toast"); e.textContent=m; e.className="toast show"+(err?" err":"");
@@ -180,48 +211,90 @@ function splitCats(s){
   if(Array.isArray(s)) return s.map(function(x){ return String(x).trim(); }).filter(Boolean);
   return String(s||"").split(/[,，、;；\s]+/).map(function(x){ return x.trim(); }).filter(Boolean);
 }
-function normalize(x){
-  if(!x || typeof x!=="object") return null;
-  var singer=typeof x.singer==="string"?x.singer.trim().slice(0,100):"";
-  var title=typeof x.title==="string"?x.title.trim().slice(0,200):"";
-  if(!singer && !title) return null;
-  var cats=[], seen={};
-  splitCats(x.cats).forEach(function(c){ c=c.slice(0,40); if(!seen[c]){ seen[c]=1; cats.push(c); } });
-  return {
-    id:x.id||genId(), singer:singer, title:title,
-    lyricist:typeof x.lyricist==="string"?x.lyricist.trim().slice(0,100):"",
-    composer:typeof x.composer==="string"?x.composer.trim().slice(0,100):"",
-    cats:cats, createdAt:x.createdAt||today()
-  };
-}
 function sortItems(){
   var coll=new Intl.Collator("zh-CN",{numeric:true,sensitivity:"base"});
-  items.sort(function(a,b){
+  state.items.sort(function(a,b){
     var c=coll.compare(a.singer||"",b.singer||"");
     return c!==0 ? c : coll.compare(a.title||"",b.title||"");
   });
 }
-function load(){
-  try{
-    var raw=localStorage.getItem(KEY);
-    var arr=raw?JSON.parse(raw):[];
-    if(!Array.isArray(arr)) arr=[];
-    items=[];
-    arr.forEach(function(x){ var n=normalize(x); if(n) items.push(n); });
-  }catch(e){ items=[]; }
+function catName(id){ var c=state.cats.filter(function(x){ return x.id===id; })[0]; return c?c.name:""; }
+function catNames(ids){ return (ids||[]).map(catName).filter(Boolean); }
+function normalizeState(raw){
+  var st={cats:[],items:[]};
+  if(!raw) return st;
+  if(Array.isArray(raw)){
+    /* 旧版：分类是自由文本数组，自动迁移成一级分类树 */
+    var map={};
+    raw.forEach(function(x){
+      if(!x||typeof x!=="object") return;
+      var singer=typeof x.singer==="string"?x.singer.trim().slice(0,100):"";
+      var title=typeof x.title==="string"?x.title.trim().slice(0,200):"";
+      if(!singer&&!title) return;
+      var ids=[];
+      splitCats(x.cats).forEach(function(c){
+        c=c.slice(0,40);
+        if(!map[c]){ var id=genId("c"); map[c]=id; st.cats.push({id:id,name:c}); }
+        if(ids.indexOf(map[c])<0) ids.push(map[c]);
+      });
+      st.items.push({
+        id:x.id||genId(), singer:singer, title:title,
+        lyricist:typeof x.lyricist==="string"?x.lyricist.trim().slice(0,100):"",
+        composer:typeof x.composer==="string"?x.composer.trim().slice(0,100):"",
+        catIds:ids, createdAt:x.createdAt||today()
+      });
+    });
+  } else {
+    var cmap={};
+    if(Array.isArray(raw.cats)){
+      raw.cats.forEach(function(c){
+        if(!c||typeof c!=="object") return;
+        var name=String(c.name||"").trim().slice(0,40);
+        if(!name) return;
+        var id=c.id||genId("c");
+        if(cmap[id]) id=genId("c");
+        cmap[id]=1; st.cats.push({id:id,name:name});
+      });
+    }
+    var known={};
+    st.cats.forEach(function(c){ known[c.id]=1; });
+    if(Array.isArray(raw.items)){
+      raw.items.forEach(function(x){
+        if(!x||typeof x!=="object") return;
+        var singer=typeof x.singer==="string"?x.singer.trim().slice(0,100):"";
+        var title=typeof x.title==="string"?x.title.trim().slice(0,200):"";
+        if(!singer&&!title) return;
+        var ids=[], seen={};
+        var src=Array.isArray(x.catIds)?x.catIds:splitCats(x.cats);
+        src.forEach(function(v){
+          var id=known[v]?v:(cmap[v]||null);
+          if(id && !seen[id]){ seen[id]=1; ids.push(id); }
+        });
+        st.items.push({
+          id:x.id||genId(), singer:singer, title:title,
+          lyricist:typeof x.lyricist==="string"?x.lyricist.trim().slice(0,100):"",
+          composer:typeof x.composer==="string"?x.composer.trim().slice(0,100):"",
+          catIds:ids, createdAt:x.createdAt||today()
+        });
+      });
+    }
+  }
   sortItems();
+  return st;
 }
-function persist(){ try{ localStorage.setItem(KEY,JSON.stringify(items)); }catch(e){ toast("保存失败，可能是存储已满",true); } }
-function backupLocal(){ try{ localStorage.setItem(BAK,localStorage.getItem(KEY)||"[]"); }catch(e){} }
-function applyRemote(remote){
-  if(!Array.isArray(remote)) return false;
-  var clean=[];
-  remote.forEach(function(x){ var n=normalize(x); if(n) clean.push(n); });
-  backupLocal();
-  items=clean; sortItems(); persist();
+function load(){
+  try{ state=normalizeState(JSON.parse(localStorage.getItem(KEY)||"null")); }
+  catch(e){ state={cats:[],items:[]}; }
   selectedCats=[]; activeCat="全部";
+}
+function persist(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ toast("保存失败，可能是存储已满",true); } }
+function backupLocal(){ try{ localStorage.setItem(BAK,localStorage.getItem(KEY)||"{}"); }catch(e){} }
+function applyRemote(remote){
+  var st=normalizeState(remote);
+  backupLocal();
+  state=st; persist();
+  selectedCats=[]; activeCat="全部"; editingId=null; renameId=null;
   renderAll();
-  return true;
 }
 function applyTheme(t){
   document.documentElement.setAttribute("data-theme",t);
@@ -235,39 +308,114 @@ function hl(text,q){
   if(i<0) return s;
   return s.slice(0,i)+'<span class="hl">'+s.slice(i,i+q.length)+'</span>'+s.slice(i+q.length);
 }
-function allCats(){
-  var coll=new Intl.Collator("zh-CN",{numeric:true,sensitivity:"base"});
-  var set={};
-  items.forEach(function(x){ x.cats.forEach(function(c){ set[c]=1; }); });
-  return Object.keys(set).sort(coll.compare);
+
+/* 分类树操作（仅一级） */
+function catById(id){ return state.cats.filter(function(c){ return c.id===id; })[0]; }
+function catCount(id){ return state.items.filter(function(x){ return (x.catIds||[]).indexOf(id)>=0; }).length; }
+function addCat(pos){
+  var c={id:genId("c"),name:"新分类"};
+  if(pos==null) state.cats.push(c); else state.cats.splice(pos,0,c);
+  persist(); renameId=c.id; cancelRename=false; renderAll();
 }
-function renderCatUI(){
-  var cats=allCats();
-  $("addChips").innerHTML=cats.map(function(c){
-    return '<button type="button" class="chip'+(selectedCats.indexOf(c)>=0?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';
-  }).join("") || '<span style="font-size:12px;color:var(--muted)">暂无，可在右侧输入新分类</span>';
-  if(activeCat!=="全部" && cats.indexOf(activeCat)<0) activeCat="全部";
-  var fc=['全部'].concat(cats);
-  $("catFilter").innerHTML='<span class="lab">分类：</span>'+fc.map(function(c){
-    var n=c==="全部"?items.length:items.filter(function(x){ return x.cats.indexOf(c)>=0; }).length;
-    return '<button type="button" class="chip'+(activeCat===c?" on":"")+'" data-filter="'+esc(c)+'">'+esc(c)+' '+n+'</button>';
+function commitRename(id){
+  var c=catById(id);
+  var inp=$("renameInput");
+  var v=inp?inp.value.trim().slice(0,40):"";
+  renameId=null;
+  if(cancelRename){ cancelRename=false; renderAll(); return; }
+  if(v && c) c.name=v;
+  persist(); renderAll();
+}
+function removeCat(id){
+  var c=catById(id); if(!c) return;
+  var n=catCount(id);
+  if(!confirm("删除分类「"+c.name+"」？"+(n?("已有 "+n+" 首歌归属该分类，将同时移除其分类归属（歌曲本身保留）。"):""))) return;
+  state.cats=state.cats.filter(function(x){ return x.id!==id; });
+  state.items.forEach(function(x){ x.catIds=(x.catIds||[]).filter(function(k){ return k!==id; }); });
+  selectedCats=selectedCats.filter(function(k){ return k!==id; });
+  if(activeCat===id) activeCat="全部";
+  persist(); renderAll();
+}
+function moveCat(id,dir){
+  var i=state.cats.findIndex(function(c){ return c.id===id; });
+  var j=i+dir;
+  if(i<0||j<0||j>=state.cats.length) return;
+  var t=state.cats[i]; state.cats[i]=state.cats[j]; state.cats[j]=t;
+  persist(); renderAll();
+}
+function catDragStart(e,id){
+  dragId=id;
+  e.dataTransfer.effectAllowed="move";
+  try{ e.dataTransfer.setData("text/plain",id); }catch(_){}
+  e.currentTarget.parentNode.classList.add("dragging");
+}
+function catDragOver(e,id){
+  if(dragId===null||dragId===id) return;
+  e.preventDefault();
+  e.currentTarget.classList.add("drag-over");
+}
+function catDragDrop(e,id){
+  e.preventDefault();
+  e.currentTarget.classList.remove("drag-over");
+  if(dragId===null||dragId===id){ dragId=null; return; }
+  var from=state.cats.findIndex(function(c){ return c.id===dragId; });
+  var to=state.cats.findIndex(function(c){ return c.id===id; });
+  dragId=null;
+  if(from<0||to<0) return;
+  var moved=state.cats.splice(from,1)[0];
+  state.cats.splice(to,0,moved);
+  persist(); renderAll();
+}
+function renderCatList(){
+  var box=$("catList");
+  var allHtml='<li class="cat-row'+(activeCat==="全部"?" sel":"")+'" data-cat="全部">'+
+    '<span style="width:12px;flex:none"></span><span class="cname" data-act="filter" data-cat="全部">全部</span>'+
+    '<span class="cnt">'+state.items.length+'</span></li>';
+  var rows=state.cats.map(function(c){
+    if(renameId===c.id){
+      return '<li class="cat-row" data-cat="'+esc(c.id)+'">'+
+        '<span class="drag-handle" title="拖动排序">⠿</span>'+
+        '<input class="cat-edit" id="renameInput" value="'+esc(c.name)+'" maxlength="40">'+
+        '<span class="cnt">'+catCount(c.id)+'</span></li>';
+    }
+    return '<li class="cat-row'+(activeCat===c.id?" sel":"")+'" data-cat="'+esc(c.id)+'">'+
+      '<span class="drag-handle" title="拖动排序" draggable="true">⠿</span>'+
+      '<span class="cname" data-act="filter" data-cat="'+esc(c.id)+'" title="'+esc(c.name)+'">'+esc(c.name)+'</span>'+
+      '<span class="cnt">'+catCount(c.id)+'</span>'+
+      '<span class="ops">'+
+        '<button class="mini" data-act="ren" data-id="'+esc(c.id)+'" title="重命名">改</button>'+
+        '<button class="mini danger" data-act="del" data-id="'+esc(c.id)+'" title="删除分类">删</button>'+
+        '<button class="mini" data-act="below" data-id="'+esc(c.id)+'" title="在下方新建分类">下加</button>'+
+      '</span></li>';
   }).join("");
+  box.innerHTML=allHtml+rows;
+  if(renameId){
+    var inp=$("renameInput");
+    if(inp){ inp.focus(); inp.select(); }
+  }
+}
+function renderAddChips(){
+  $("addChips").innerHTML=state.cats.length
+    ? state.cats.map(function(c){
+        return '<button type="button" class="chip'+(selectedCats.indexOf(c.id)>=0?" on":"")+'" data-id="'+esc(c.id)+'">'+esc(c.name)+'</button>';
+      }).join("")
+    : '<span style="font-size:12px;color:var(--muted)">暂无分类，可在左侧「＋ 新建分类」</span>';
 }
 function render(){
   var q=$("q").value.trim();
-  var list=items.filter(function(x){
-    if(activeCat!=="全部" && x.cats.indexOf(activeCat)<0) return false;
+  var list=state.items.filter(function(x){
+    if(activeCat!=="全部" && (x.catIds||[]).indexOf(activeCat)<0) return false;
     if(!q) return true;
-    var hay=[x.singer,x.title,x.lyricist,x.composer].concat(x.cats).join(" ").toLowerCase();
+    var hay=[x.singer,x.title,x.lyricist,x.composer].concat(catNames(x.catIds)).join(" ").toLowerCase();
     return hay.indexOf(q.toLowerCase())>=0;
   });
-  $("cnt").textContent="共 "+items.length+" 首"+(activeCat!=="全部"?" · "+activeCat+" "+list.length:"")+(q?" · 命中 "+list.length:"");
+  $("cnt").textContent="共 "+state.items.length+" 首"+(activeCat!=="全部"?" · "+catName(activeCat)+" "+list.length:"")+(q?" · 命中 "+list.length:"");
   if(!list.length){
     $("list").innerHTML='<div class="empty">'+(q||activeCat!=="全部"?"没有匹配的歌曲":"还没有歌曲，上面输入歌手和歌名添加")+'</div>';
     return;
   }
   $("list").innerHTML=list.map(function(x){
-    var idx=items.indexOf(x)+1;
+    var idx=state.items.indexOf(x)+1;
     if(editingId===x.id){
       return '<div class="row" data-id="'+esc(x.id)+'">'+
         '<span class="idx">'+idx+'</span>'+
@@ -275,66 +423,121 @@ function render(){
         '<input class="edit-in" data-f="title" value="'+esc(x.title)+'" maxlength="200">'+
         '<input class="edit-in" data-f="lyricist" value="'+esc(x.lyricist)+'" maxlength="100">'+
         '<input class="edit-in" data-f="composer" value="'+esc(x.composer)+'" maxlength="100">'+
-        '<input class="edit-in" data-f="cats" value="'+esc(x.cats.join("、"))+'" placeholder="逗号分隔" title="多个分类用逗号分隔">'+
+        '<input class="edit-in" data-f="cats" value="'+esc(catNames(x.catIds).join("、"))+'" placeholder="已有分类，逗号分隔">'+
         '<span class="date">'+esc(x.createdAt)+'</span>'+
         '<span class="ops"><button class="mini" data-act="save">保存</button><button class="mini" data-act="cancel">取消</button></span>'+
       '</div>';
     }
+    var names=catNames(x.catIds);
     return '<div class="row" data-id="'+esc(x.id)+'">'+
       '<span class="idx">'+idx+'</span>'+
       '<span class="cell">'+hl(x.singer,q)+'</span>'+
       '<span class="cell">'+hl(x.title,q)+'</span>'+
       '<span class="cell">'+hl(x.lyricist,q)+'</span>'+
       '<span class="cell">'+hl(x.composer,q)+'</span>'+
-      '<span class="cell cats">'+(x.cats.length?x.cats.map(function(c){ return '<span class="cat-tag">'+hl(c,q)+'</span>'; }).join(""):'<span style="color:var(--muted)">-</span>')+'</span>'+
+      '<span class="cell cats">'+(names.length?names.map(function(c){ return '<span class="cat-tag">'+hl(c,q)+'</span>'; }).join(""):'<span style="color:var(--muted)">-</span>')+'</span>'+
       '<span class="date">'+esc(x.createdAt)+'</span>'+
       '<span class="ops"><button class="mini" data-act="edit">改</button><button class="mini danger" data-act="del">删</button></span>'+
     '</div>';
   }).join("");
 }
-function renderAll(){ renderCatUI(); render(); }
+function renderAll(){ renderCatList(); renderAddChips(); render(); }
+
+/* 分类列表事件 */
+$("catList").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-act]");
+  if(b){
+    var id=b.getAttribute("data-id"), act=b.getAttribute("data-act");
+    if(act==="ren"){ renameId=id; cancelRename=false; renderAll(); return; }
+    if(act==="del"){ removeCat(id); return; }
+    if(act==="below"){
+      var idx=state.cats.findIndex(function(c){ return c.id===id; });
+      addCat(idx+1); return;
+    }
+  }
+  var n=e.target.closest('[data-act="filter"]');
+  if(n){ activeCat=n.getAttribute("data-cat"); editingId=null; renderAll(); }
+});
+$("catList").addEventListener("dragstart",function(e){
+  var h=e.target.closest(".drag-handle"); if(!h) return;
+  catDragStart(e,h.closest(".cat-row").getAttribute("data-cat"));
+});
+$("catList").addEventListener("dragend",function(){
+  document.querySelectorAll(".cat-row.dragging,.cat-row.drag-over").forEach(function(x){ x.classList.remove("dragging","drag-over"); });
+  dragId=null;
+});
+$("catList").addEventListener("dragover",function(e){
+  var r=e.target.closest(".cat-row"); if(r) catDragOver(e,r.getAttribute("data-cat"));
+});
+$("catList").addEventListener("dragleave",function(e){
+  var r=e.target.closest(".cat-row"); if(r) r.classList.remove("drag-over");
+});
+$("catList").addEventListener("drop",function(e){
+  var r=e.target.closest(".cat-row"); if(r) catDragDrop(e,r.getAttribute("data-cat"));
+});
+$("catList").addEventListener("focusout",function(e){
+  if(e.target.id==="renameInput" && renameId) commitRename(renameId);
+});
+$("catList").addEventListener("keydown",function(e){
+  if(e.target.id!=="renameInput") return;
+  if(e.key==="Enter"){ e.preventDefault(); e.target.blur(); }
+  else if(e.key==="Escape"){ e.preventDefault(); cancelRename=true; e.target.blur(); }
+});
+$("addCatBtn").onclick=function(){ addCat(); };
+
+/* 新增歌曲 */
+$("addChips").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-id]"); if(!b) return;
+  var id=b.getAttribute("data-id"), i=selectedCats.indexOf(id);
+  if(i>=0) selectedCats.splice(i,1); else selectedCats.push(id);
+  renderAddChips();
+});
 function add(){
   var s=$("fSinger").value.trim(), t=$("fTitle").value.trim();
   if(!s && !t){ toast("请填写歌手和歌名",true); return; }
-  var cats=[], seen={};
-  selectedCats.concat(splitCats($("fCat").value)).forEach(function(c){
-    c=c.slice(0,40);
-    if(c && !seen[c]){ seen[c]=1; cats.push(c); }
-  });
-  items.push({
+  state.items.push({
     id:genId(), singer:s, title:t,
     lyricist:$("fLyricist").value.trim().slice(0,100),
     composer:$("fComposer").value.trim().slice(0,100),
-    cats:cats, createdAt:today()
+    catIds:selectedCats.slice(), createdAt:today()
   });
   sortItems(); persist();
-  ["fSinger","fTitle","fLyricist","fComposer","fCat"].forEach(function(id){ $(id).value=""; });
+  ["fSinger","fTitle","fLyricist","fComposer"].forEach(function(id){ $(id).value=""; });
   selectedCats=[];
   renderAll();
   $("fSinger").focus();
 }
 $("addBtn").onclick=add;
-["fSinger","fTitle","fLyricist","fComposer","fCat"].forEach(function(id){
+["fSinger","fTitle","fLyricist","fComposer"].forEach(function(id){
   $(id).addEventListener("keydown",function(e){ if(e.key==="Enter") add(); });
 });
-$("addChips").addEventListener("click",function(e){
-  var b=e.target.closest("button[data-cat]"); if(!b) return;
-  var c=b.getAttribute("data-cat"), i=selectedCats.indexOf(c);
-  if(i>=0) selectedCats.splice(i,1); else selectedCats.push(c);
-  renderCatUI();
-});
-$("catFilter").addEventListener("click",function(e){
-  var b=e.target.closest("button[data-filter]"); if(!b) return;
-  activeCat=b.getAttribute("data-filter");
-  editingId=null;
-  renderAll();
-});
 $("q").addEventListener("input",render);
+
+/* 列表编辑删除 */
+function saveEdit(row){
+  var id=row.getAttribute("data-id");
+  var it=state.items.filter(function(x){ return x.id===id; })[0];
+  if(!it) return;
+  it.singer=row.querySelector('[data-f="singer"]').value.trim().slice(0,100);
+  it.title=row.querySelector('[data-f="title"]').value.trim().slice(0,200);
+  it.lyricist=row.querySelector('[data-f="lyricist"]').value.trim().slice(0,100);
+  it.composer=row.querySelector('[data-f="composer"]').value.trim().slice(0,100);
+  var texts=splitCats(row.querySelector('[data-f="cats"]').value);
+  var byName={}; state.cats.forEach(function(c){ byName[c.name]=c.id; });
+  var ids=[], unknown=[];
+  texts.forEach(function(n){
+    if(byName[n]){ if(ids.indexOf(byName[n])<0) ids.push(byName[n]); }
+    else unknown.push(n);
+  });
+  it.catIds=ids;
+  editingId=null; sortItems(); persist(); renderAll();
+  if(unknown.length) toast("未识别的分类已忽略："+unknown.join("、")+"（请先在左侧新建）",true);
+}
 $("list").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-act]"); if(!btn) return;
   var row=btn.closest(".row"), id=row.getAttribute("data-id"), act=btn.getAttribute("data-act");
   if(act==="del"){
-    items=items.filter(function(x){ return x.id!==id; });
+    state.items=state.items.filter(function(x){ return x.id!==id; });
     if(editingId===id) editingId=null;
     persist(); renderAll(); return;
   }
@@ -342,29 +545,15 @@ $("list").addEventListener("click",function(e){
   if(act==="cancel"){ editingId=null; render(); return; }
   if(act==="save"){ saveEdit(row); }
 });
-function saveEdit(row){
-  var id=row.getAttribute("data-id");
-  var it=items.filter(function(x){ return x.id===id; })[0];
-  if(!it) return;
-  it.singer=row.querySelector('[data-f="singer"]').value.trim().slice(0,100);
-  it.title=row.querySelector('[data-f="title"]').value.trim().slice(0,200);
-  it.lyricist=row.querySelector('[data-f="lyricist"]').value.trim().slice(0,100);
-  it.composer=row.querySelector('[data-f="composer"]').value.trim().slice(0,100);
-  var cats=[], seen={};
-  splitCats(row.querySelector('[data-f="cats"]').value).forEach(function(c){
-    c=c.slice(0,40); if(c && !seen[c]){ seen[c]=1; cats.push(c); }
-  });
-  it.cats=cats;
-  editingId=null; sortItems(); persist(); renderAll();
-}
 $("list").addEventListener("keydown",function(e){
   if(e.key==="Enter" && editingId && e.target.classList.contains("edit-in")){
     saveEdit(e.target.closest(".row"));
   }
 });
 
+/* 导出导入 */
 function exportFile(){
-  var blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json;charset=utf-8"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob); a.download="songs.json";
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
@@ -377,11 +566,8 @@ $("importInput").addEventListener("change",function(){
   var r=new FileReader();
   r.onload=function(){
     try{
-      var j=JSON.parse(r.result);
-      var arr=Array.isArray(j)?j:(j&&Array.isArray(j.items)?j.items:null);
-      if(!arr) throw new Error("格式不对");
-      applyRemote(arr);
-      toast("已导入 "+items.length+" 首（旧数据已备份）");
+      applyRemote(JSON.parse(r.result));
+      toast("已导入 "+state.items.length+" 首 / "+state.cats.length+" 个分类（旧数据已备份）");
     }catch(err){ toast("导入失败："+err.message,true); }
   };
   r.readAsText(f,"utf-8");
@@ -446,7 +632,7 @@ function apiPut(cfg,content,sha){
 function pushSync(){
   var cfg=readCfg(); if(!cfg) return;
   var btn=$("pushBtn"); btn.disabled=true; msg("同步中…","");
-  var content=b64encode(JSON.stringify(items,null,2));
+  var content=b64encode(JSON.stringify(state,null,2));
   apiGet(cfg,cfg.path).then(function(res){
     if(res.isDir) throw new Error("远端 "+cfg.path+" 是个目录，不能当文件写入");
     var sha=(res&&res.json)?res.json.sha:null;
@@ -459,7 +645,7 @@ function pushSync(){
       });
     });
   }).then(function(){
-    msg("已更新到Github："+cfg.path+"（"+items.length+" 首）","ok");
+    msg("已更新到Github："+cfg.path+"（"+state.items.length+" 首 / "+state.cats.length+" 个分类）","ok");
   }).catch(function(e){
     msg("同步失败："+((e&&e.message)||e),"err");
   }).then(function(){ btn.disabled=false; });
@@ -483,9 +669,8 @@ function pullSync(){
     if(!res.json||!res.json.content) throw new Error("接口没返回文件内容（检查 Token 权限）");
     var remote;
     try{ remote=JSON.parse(b64decode(res.json.content)); }catch(e){ throw new Error("远端文件不是合法 JSON"); }
-    if(!Array.isArray(remote)) throw new Error("远端数据格式不对");
-    if(!applyRemote(remote)) throw new Error("写入本地失败");
-    msg("已从Github更新（"+items.length+" 首；旧数据已备份）","ok");
+    applyRemote(remote);
+    msg("已从Github更新（"+state.items.length+" 首 / "+state.cats.length+" 个分类；旧数据已备份）","ok");
   }).catch(function(e){
     msg("更新失败："+((e&&e.message)||e),"err");
   }).then(function(){ btn.disabled=false; btn.textContent="从Github更新"; });
