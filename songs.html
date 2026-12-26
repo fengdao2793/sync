@@ -8,13 +8,13 @@
 :root{
   --bg:#ffffff; --surface:#f6f8fa; --card:#ffffff; --border:#d0d7de; --soft:#eaeef2;
   --text:#1f2328; --muted:#656d76; --accent:#0969da; --accent-soft:#ddf4ff;
-  --green:#1a7f37; --red:#cf222e;
+  --green:#1a7f37; --red:#cf222e; --amber:#9a6700;
   --shadow:0 1px 3px rgba(31,35,40,.08);
 }
 [data-theme="dark"]{
   --bg:#0d1117; --surface:#161b22; --card:#0d1117; --border:#30363d; --soft:#21262d;
   --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --accent-soft:#121d2f;
-  --green:#3fb950; --red:#f85149;
+  --green:#3fb950; --red:#f85149; --amber:#d29922;
   --shadow:0 1px 3px rgba(1,4,9,.6);
 }
 *{box-sizing:border-box}
@@ -87,8 +87,8 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .bar .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
-.table{min-width:860px}
-.row{display:grid;grid-template-columns:36px minmax(90px,1fr) minmax(130px,1.5fr) minmax(80px,1fr) minmax(80px,1fr) minmax(120px,1.2fr) 104px 84px;
+.table{min-width:940px}
+.row{display:grid;grid-template-columns:36px minmax(90px,1fr) minmax(130px,1.5fr) minmax(80px,1fr) minmax(80px,1fr) minmax(120px,1.2fr) 56px 104px 84px;
   gap:8px;align-items:center;padding:6px 12px}
 .row.head{background:var(--surface);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
 .row:not(.head)+.row{border-top:1px solid var(--border)}
@@ -98,6 +98,10 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .row .cell{word-break:break-word}
 .row .cats{display:flex;gap:4px;flex-wrap:wrap}
 .row .cat-tag{font-size:11px;padding:0 6px;border-radius:10px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--border)}
+.row .star-col{text-align:center}
+.star-btn{border:none;background:transparent;font-size:16px;line-height:1;padding:2px 4px;color:var(--muted)}
+.star-btn:hover{color:var(--amber);border:none}
+.star-btn.on{color:var(--amber)}
 .row .edit-in{width:100%;padding:3px 6px;font-size:13px}
 .row .hl{background:var(--accent-soft);border-radius:3px}
 .empty{text-align:center;color:var(--muted);padding:28px 0}
@@ -182,7 +186,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
       <div class="table-wrap">
         <div class="table">
           <div class="row head">
-            <span>#</span><span>歌手</span><span>歌名</span><span>作词</span><span>作曲</span><span>分类</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
+            <span>#</span><span>歌手</span><span>歌名</span><span>作词</span><span>作曲</span><span>分类</span><span class="star-col">星标</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
           </div>
           <div id="list"></div>
         </div>
@@ -241,7 +245,7 @@ function normalizeState(raw){
         id:x.id||genId(), singer:singer, title:title,
         lyricist:typeof x.lyricist==="string"?x.lyricist.trim().slice(0,100):"",
         composer:typeof x.composer==="string"?x.composer.trim().slice(0,100):"",
-        catIds:ids, createdAt:x.createdAt||today()
+        catIds:ids, star:!!x.star, createdAt:x.createdAt||today()
       });
     });
   } else {
@@ -274,7 +278,7 @@ function normalizeState(raw){
           id:x.id||genId(), singer:singer, title:title,
           lyricist:typeof x.lyricist==="string"?x.lyricist.trim().slice(0,100):"",
           composer:typeof x.composer==="string"?x.composer.trim().slice(0,100):"",
-          catIds:ids, createdAt:x.createdAt||today()
+          catIds:ids, star:!!x.star, createdAt:x.createdAt||today()
         });
       });
     }
@@ -424,6 +428,7 @@ function render(){
         '<input class="edit-in" data-f="lyricist" value="'+esc(x.lyricist)+'" maxlength="100">'+
         '<input class="edit-in" data-f="composer" value="'+esc(x.composer)+'" maxlength="100">'+
         '<input class="edit-in" data-f="cats" value="'+esc(catNames(x.catIds).join("、"))+'" placeholder="已有分类，逗号分隔">'+
+        '<span class="star-col"><button class="star-btn'+(x.star?" on":"")+'" data-act="star" title="切换星标">'+(x.star?"★":"☆")+'</button></span>'+
         '<span class="date">'+esc(x.createdAt)+'</span>'+
         '<span class="ops"><button class="mini" data-act="save">保存</button><button class="mini" data-act="cancel">取消</button></span>'+
       '</div>';
@@ -436,6 +441,7 @@ function render(){
       '<span class="cell">'+hl(x.lyricist,q)+'</span>'+
       '<span class="cell">'+hl(x.composer,q)+'</span>'+
       '<span class="cell cats">'+(names.length?names.map(function(c){ return '<span class="cat-tag">'+hl(c,q)+'</span>'; }).join(""):'<span style="color:var(--muted)">-</span>')+'</span>'+
+      '<span class="star-col"><button class="star-btn'+(x.star?" on":"")+'" data-act="star" title="切换星标">'+(x.star?"★":"☆")+'</button></span>'+
       '<span class="date">'+esc(x.createdAt)+'</span>'+
       '<span class="ops"><button class="mini" data-act="edit">改</button><button class="mini danger" data-act="del">删</button></span>'+
     '</div>';
@@ -499,7 +505,7 @@ function add(){
     id:genId(), singer:s, title:t,
     lyricist:$("fLyricist").value.trim().slice(0,100),
     composer:$("fComposer").value.trim().slice(0,100),
-    catIds:selectedCats.slice(), createdAt:today()
+    catIds:selectedCats.slice(), star:false, createdAt:today()
   });
   sortItems(); persist();
   ["fSinger","fTitle","fLyricist","fComposer"].forEach(function(id){ $(id).value=""; });
@@ -536,6 +542,15 @@ function saveEdit(row){
 $("list").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-act]"); if(!btn) return;
   var row=btn.closest(".row"), id=row.getAttribute("data-id"), act=btn.getAttribute("data-act");
+  if(act==="star"){
+    var it=state.items.filter(function(x){ return x.id===id; })[0];
+    if(it){
+      it.star=!it.star; persist();
+      btn.textContent=it.star?"★":"☆";
+      btn.classList.toggle("on",!!it.star);
+    }
+    return;
+  }
   if(act==="del"){
     state.items=state.items.filter(function(x){ return x.id!==id; });
     if(editingId===id) editingId=null;
