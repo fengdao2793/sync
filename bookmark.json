@@ -2599,7 +2599,7 @@
             {
               "id": "bmmxh8s8qvh0yxn",
               "title": "LightC",
-              "url": "https://www.lightc.app/zh-CN/",
+              "url": "https://www.lightc.app/",
               "gitUrl": "https://github.com/Chunyu33/light-c",
               "note": "",
               "created": 1796888106823,
@@ -2706,6 +2706,45 @@
               "gitUrl": "",
               "note": "",
               "created": 1796381715137
+            }
+          ]
+        },
+        {
+          "id": "bmmw8sb4c8zh3ds",
+          "name": "桌面软件",
+          "children": [],
+          "bookmarks": [
+            {
+              "id": "bmmxcpih8michq4",
+              "title": "小智桌面",
+              "url": "https://xzdesktop.cqttech.com/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796613873862
+            },
+            {
+              "id": "bmmxcpisk27ggnp",
+              "title": "腾讯桌面电脑管家",
+              "url": "https://guanjia.qq.com/product/zmzl/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796613888530
+            },
+            {
+              "id": "bmmxcpj68ou0wj2",
+              "title": "Rainmeter",
+              "url": "https://www.rainmeter.net/",
+              "gitUrl": "",
+              "note": "",
+              "created": 1796613906264
+            },
+            {
+              "id": "bmmxskbv92w13vp",
+              "title": "Seelen UI",
+              "url": "https://github.com/eythaann/Seelen-UI",
+              "gitUrl": "",
+              "note": "苹果桌面系统",
+              "created": 1797572626166
             }
           ]
         },
@@ -3357,6 +3396,45 @@
               "note": "",
               "created": 1797229945088,
               "starred": true
+            },
+            {
+              "id": "bmmy3u79yo4pcf5",
+              "title": "Switch Hosts",
+              "url": "https://switchhosts.app/",
+              "gitUrl": "https://github.com/oldj/SwitchHosts",
+              "note": "",
+              "created": 1798254336048
+            }
+          ]
+        },
+        {
+          "id": "bmmxsgxx7wzf9z2",
+          "name": "小工具",
+          "children": [],
+          "bookmarks": [
+            {
+              "id": "bmmxsh060hpryhj",
+              "title": "WirelessDeviceBatteryMonitor",
+              "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
+              "gitUrl": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
+              "note": "无线电量（原版）",
+              "created": 1797567041393
+            },
+            {
+              "id": "bmmxsgyhgdfhjab",
+              "title": "WirelessDeviceBatteryMonitor",
+              "url": "https://github.com/ferloom/Wireless-Device-Battery-Monitor",
+              "gitUrl": "https://github.com/ferloom/Wireless-Device-Battery-Monitor",
+              "note": "无线电量（在上面的基础上优化）",
+              "created": 1797566962909
+            },
+            {
+              "id": "bmmxsod1b4m308m",
+              "title": "Storage.to",
+              "url": "https://storage.to/",
+              "gitUrl": "",
+              "note": "大文件传输",
+              "created": 1797579399136
             }
           ]
         },
@@ -3553,6 +3631,14 @@
               "gitUrl": "",
               "note": "",
               "created": 1796382556432
+            },
+            {
+              "id": "bmmxsd3joblu53b",
+              "title": "ego-lite",
+              "url": "https://lite.ego.app/",
+              "gitUrl": "https://github.com/citrolabs/ego-lite",
+              "note": "",
+              "created": 1797560480603
             }
           ]
         },
@@ -3819,37 +3905,6 @@
               "gitUrl": "",
               "note": "",
               "created": 1796613572140
-            }
-          ]
-        },
-        {
-          "id": "bmmw8sb4c8zh3ds",
-          "name": "桌面启动",
-          "children": [],
-          "bookmarks": [
-            {
-              "id": "bmmxcpih8michq4",
-              "title": "小智桌面",
-              "url": "https://xzdesktop.cqttech.com/",
-              "gitUrl": "",
-              "note": "",
-              "created": 1796613873862
-            },
-            {
-              "id": "bmmxcpisk27ggnp",
-              "title": "腾讯桌面电脑管家",
-              "url": "https://guanjia.qq.com/product/zmzl/",
-              "gitUrl": "",
-              "note": "",
-              "created": 1796613888530
-            },
-            {
-              "id": "bmmxcpj68ou0wj2",
-              "title": "Rainmeter",
-              "url": "https://www.rainmeter.net/",
-              "gitUrl": "",
-              "note": "",
-              "created": 1796613906264
             }
           ]
         },
@@ -4209,6 +4264,14 @@
           "name": "音乐",
           "children": [],
           "bookmarks": [
+            {
+              "id": "bmmy42o94qmmzln",
+              "title": "GD音乐台",
+              "url": "https://music.gdstudio.org/",
+              "gitUrl": "",
+              "note": "https://music.gdstudio.xyz/",
+              "created": 1798268565050
+            },
             {
               "id": "bmmxculj9tltpx9",
               "title": "Alger Music",
@@ -5169,6 +5232,14 @@
           "note": "非常有用",
           "created": 1797309151265,
           "starred": true
+        },
+        {
+          "id": "bmmxskl47v41f43",
+          "title": "Android 软件下载",
+          "url": "https://sonyrom.com/software.html",
+          "gitUrl": "",
+          "note": "",
+          "created": 1797573057691
         }
       ]
     },
