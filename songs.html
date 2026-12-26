@@ -20,7 +20,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
   font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:920px;margin:0 auto;padding:20px 18px 56px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 56px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 h1{font-size:20px;margin:0;font-weight:600}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
@@ -50,16 +50,27 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 
 .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px}
 .add-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.add-row input{flex:1;min-width:120px}
-.add-row input.singer{flex:1;min-width:120px}
-.add-row input.title{flex:2;min-width:180px}
+.add-row input{flex:1;min-width:90px}
+.add-row input.singer{flex:1;min-width:100px}
+.add-row input.title{flex:1.6;min-width:140px}
 .add-row button{flex:none}
+.cat-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.cat-line .lab{font-size:12px;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font-size:12px;padding:2px 9px;border-radius:14px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.cat-line input{width:180px;min-width:140px;font-size:12px;padding:4px 8px}
 .bar{display:flex;gap:10px;align-items:center;margin:14px 0 8px}
 .bar input{flex:1}
 .bar .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
+.cat-filter{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.cat-filter .lab{font-size:12px;color:var(--muted);margin-right:2px}
 
-.table{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--card)}
-.row{display:grid;grid-template-columns:40px minmax(90px,1fr) minmax(140px,1.8fr) 108px 96px;
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+.table{min-width:900px}
+.row{display:grid;grid-template-columns:36px minmax(90px,1fr) minmax(130px,1.5fr) minmax(80px,1fr) minmax(80px,1fr) minmax(120px,1.2fr) 104px 84px;
   gap:8px;align-items:center;padding:6px 12px}
 .row.head{background:var(--surface);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
 .row:not(.head)+.row{border-top:1px solid var(--border)}
@@ -67,7 +78,9 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .row .date{color:var(--muted);font-size:12px;white-space:nowrap}
 .row .ops{display:flex;gap:6px;justify-content:flex-end}
 .row .cell{word-break:break-word}
-.row .edit-in{width:100%;padding:3px 7px}
+.row .cats{display:flex;gap:4px;flex-wrap:wrap}
+.row .cat-tag{font-size:11px;padding:0 6px;border-radius:10px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--border)}
+.row .edit-in{width:100%;padding:3px 6px;font-size:13px}
 .row .hl{background:var(--accent-soft);border-radius:3px}
 .empty{text-align:center;color:var(--muted);padding:28px 0}
 footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-height:1.8}
@@ -76,11 +89,6 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
   font-size:13px;z-index:50;display:none;max-width:80%}
 .toast.show{display:block}
 .toast.err{color:var(--red);border-color:var(--red)}
-@media(max-width:620px){
-  .row{grid-template-columns:30px 1fr 1.4fr 88px;gap:6px;padding:6px 8px}
-  .row .date{display:none}
-  .row.head .date{display:none}
-}
 </style>
 </head>
 <body>
@@ -126,29 +134,39 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
     <div class="add-row">
       <input class="singer" id="fSinger" type="text" placeholder="歌手" maxlength="100" autocomplete="off">
       <input class="title" id="fTitle" type="text" placeholder="歌名" maxlength="200" autocomplete="off">
+      <input id="fLyricist" type="text" placeholder="作词" maxlength="100" autocomplete="off">
+      <input id="fComposer" type="text" placeholder="作曲" maxlength="100" autocomplete="off">
       <button class="primary" id="addBtn">加</button>
+    </div>
+    <div class="cat-line">
+      <span class="lab">分类（可多选）</span>
+      <div class="chips" id="addChips"></div>
+      <input id="fCat" type="text" placeholder="新分类，逗号分隔" autocomplete="off">
     </div>
   </div>
 
   <div class="bar">
-    <input id="q" type="text" placeholder="搜索歌手或歌名（只读）" autocomplete="off">
+    <input id="q" type="text" placeholder="搜索歌手/歌名/作词/作曲/分类（只读）" autocomplete="off">
     <span class="cnt" id="cnt"></span>
   </div>
+  <div class="cat-filter" id="catFilter"></div>
 
-  <div class="table">
-    <div class="row head">
-      <span>#</span><span>歌手</span><span>歌名</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
+  <div class="table-wrap">
+    <div class="table">
+      <div class="row head">
+        <span>#</span><span>歌手</span><span>歌名</span><span>作词</span><span>作曲</span><span>分类</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
+      </div>
+      <div id="list"></div>
     </div>
-    <div id="list"></div>
   </div>
 
-  <footer>自动按歌手、歌名升序 · 增删改自动保存到本机 localStorage（songs_v1） · 点「同步」上传 songs.json</footer>
+  <footer>默认显示「全部」，点分类筛选 · 自动按歌手、歌名升序 · 增删改自动保存到本机 localStorage（songs_v1） · 点「同步」上传 songs.json</footer>
 </div>
 <input type="file" id="importInput" accept=".json,application/json" hidden>
 <div class="toast" id="toast"></div>
 <script>
 var KEY="songs_v1", KEY_SYNC="songs_sync_cfg", BAK="songs_v1_bak", THEME="songs_theme";
-var items=[], editingId=null, toastTimer=null;
+var items=[], editingId=null, selectedCats=[], activeCat="全部", toastTimer=null;
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function genId(){ return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
@@ -158,12 +176,23 @@ function toast(m,err){
   if(toastTimer) clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){ e.className="toast"; },2600);
 }
+function splitCats(s){
+  if(Array.isArray(s)) return s.map(function(x){ return String(x).trim(); }).filter(Boolean);
+  return String(s||"").split(/[,，、;；\s]+/).map(function(x){ return x.trim(); }).filter(Boolean);
+}
 function normalize(x){
   if(!x || typeof x!=="object") return null;
   var singer=typeof x.singer==="string"?x.singer.trim().slice(0,100):"";
   var title=typeof x.title==="string"?x.title.trim().slice(0,200):"";
   if(!singer && !title) return null;
-  return { id:x.id||genId(), singer:singer, title:title, createdAt:x.createdAt||today() };
+  var cats=[], seen={};
+  splitCats(x.cats).forEach(function(c){ c=c.slice(0,40); if(!seen[c]){ seen[c]=1; cats.push(c); } });
+  return {
+    id:x.id||genId(), singer:singer, title:title,
+    lyricist:typeof x.lyricist==="string"?x.lyricist.trim().slice(0,100):"",
+    composer:typeof x.composer==="string"?x.composer.trim().slice(0,100):"",
+    cats:cats, createdAt:x.createdAt||today()
+  };
 }
 function sortItems(){
   var coll=new Intl.Collator("zh-CN",{numeric:true,sensitivity:"base"});
@@ -189,7 +218,9 @@ function applyRemote(remote){
   var clean=[];
   remote.forEach(function(x){ var n=normalize(x); if(n) clean.push(n); });
   backupLocal();
-  items=clean; sortItems(); persist(); render();
+  items=clean; sortItems(); persist();
+  selectedCats=[]; activeCat="全部";
+  renderAll();
   return true;
 }
 function applyTheme(t){
@@ -204,14 +235,35 @@ function hl(text,q){
   if(i<0) return s;
   return s.slice(0,i)+'<span class="hl">'+s.slice(i,i+q.length)+'</span>'+s.slice(i+q.length);
 }
+function allCats(){
+  var coll=new Intl.Collator("zh-CN",{numeric:true,sensitivity:"base"});
+  var set={};
+  items.forEach(function(x){ x.cats.forEach(function(c){ set[c]=1; }); });
+  return Object.keys(set).sort(coll.compare);
+}
+function renderCatUI(){
+  var cats=allCats();
+  $("addChips").innerHTML=cats.map(function(c){
+    return '<button type="button" class="chip'+(selectedCats.indexOf(c)>=0?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';
+  }).join("") || '<span style="font-size:12px;color:var(--muted)">暂无，可在右侧输入新分类</span>';
+  if(activeCat!=="全部" && cats.indexOf(activeCat)<0) activeCat="全部";
+  var fc=['全部'].concat(cats);
+  $("catFilter").innerHTML='<span class="lab">分类：</span>'+fc.map(function(c){
+    var n=c==="全部"?items.length:items.filter(function(x){ return x.cats.indexOf(c)>=0; }).length;
+    return '<button type="button" class="chip'+(activeCat===c?" on":"")+'" data-filter="'+esc(c)+'">'+esc(c)+' '+n+'</button>';
+  }).join("");
+}
 function render(){
   var q=$("q").value.trim();
   var list=items.filter(function(x){
-    return !q || (x.singer+" "+x.title).toLowerCase().indexOf(q.toLowerCase())>=0;
+    if(activeCat!=="全部" && x.cats.indexOf(activeCat)<0) return false;
+    if(!q) return true;
+    var hay=[x.singer,x.title,x.lyricist,x.composer].concat(x.cats).join(" ").toLowerCase();
+    return hay.indexOf(q.toLowerCase())>=0;
   });
-  $("cnt").textContent="共 "+items.length+" 首"+(q?" · 命中 "+list.length:"");
+  $("cnt").textContent="共 "+items.length+" 首"+(activeCat!=="全部"?" · "+activeCat+" "+list.length:"")+(q?" · 命中 "+list.length:"");
   if(!list.length){
-    $("list").innerHTML='<div class="empty">'+(q?"没有匹配的歌曲":"还没有歌曲，上面输入歌手和歌名添加")+'</div>';
+    $("list").innerHTML='<div class="empty">'+(q||activeCat!=="全部"?"没有匹配的歌曲":"还没有歌曲，上面输入歌手和歌名添加")+'</div>';
     return;
   }
   $("list").innerHTML=list.map(function(x){
@@ -221,6 +273,9 @@ function render(){
         '<span class="idx">'+idx+'</span>'+
         '<input class="edit-in" data-f="singer" value="'+esc(x.singer)+'" maxlength="100">'+
         '<input class="edit-in" data-f="title" value="'+esc(x.title)+'" maxlength="200">'+
+        '<input class="edit-in" data-f="lyricist" value="'+esc(x.lyricist)+'" maxlength="100">'+
+        '<input class="edit-in" data-f="composer" value="'+esc(x.composer)+'" maxlength="100">'+
+        '<input class="edit-in" data-f="cats" value="'+esc(x.cats.join("、"))+'" placeholder="逗号分隔" title="多个分类用逗号分隔">'+
         '<span class="date">'+esc(x.createdAt)+'</span>'+
         '<span class="ops"><button class="mini" data-act="save">保存</button><button class="mini" data-act="cancel">取消</button></span>'+
       '</div>';
@@ -229,21 +284,51 @@ function render(){
       '<span class="idx">'+idx+'</span>'+
       '<span class="cell">'+hl(x.singer,q)+'</span>'+
       '<span class="cell">'+hl(x.title,q)+'</span>'+
+      '<span class="cell">'+hl(x.lyricist,q)+'</span>'+
+      '<span class="cell">'+hl(x.composer,q)+'</span>'+
+      '<span class="cell cats">'+(x.cats.length?x.cats.map(function(c){ return '<span class="cat-tag">'+hl(c,q)+'</span>'; }).join(""):'<span style="color:var(--muted)">-</span>')+'</span>'+
       '<span class="date">'+esc(x.createdAt)+'</span>'+
       '<span class="ops"><button class="mini" data-act="edit">改</button><button class="mini danger" data-act="del">删</button></span>'+
     '</div>';
   }).join("");
 }
+function renderAll(){ renderCatUI(); render(); }
 function add(){
   var s=$("fSinger").value.trim(), t=$("fTitle").value.trim();
   if(!s && !t){ toast("请填写歌手和歌名",true); return; }
-  items.push({id:genId(),singer:s,title:t,createdAt:today()});
-  sortItems(); persist(); render();
-  $("fSinger").value=""; $("fTitle").value="";
+  var cats=[], seen={};
+  selectedCats.concat(splitCats($("fCat").value)).forEach(function(c){
+    c=c.slice(0,40);
+    if(c && !seen[c]){ seen[c]=1; cats.push(c); }
+  });
+  items.push({
+    id:genId(), singer:s, title:t,
+    lyricist:$("fLyricist").value.trim().slice(0,100),
+    composer:$("fComposer").value.trim().slice(0,100),
+    cats:cats, createdAt:today()
+  });
+  sortItems(); persist();
+  ["fSinger","fTitle","fLyricist","fComposer","fCat"].forEach(function(id){ $(id).value=""; });
+  selectedCats=[];
+  renderAll();
   $("fSinger").focus();
 }
 $("addBtn").onclick=add;
-["fSinger","fTitle"].forEach(function(id){ $(id).addEventListener("keydown",function(e){ if(e.key==="Enter") add(); }); });
+["fSinger","fTitle","fLyricist","fComposer","fCat"].forEach(function(id){
+  $(id).addEventListener("keydown",function(e){ if(e.key==="Enter") add(); });
+});
+$("addChips").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-cat]"); if(!b) return;
+  var c=b.getAttribute("data-cat"), i=selectedCats.indexOf(c);
+  if(i>=0) selectedCats.splice(i,1); else selectedCats.push(c);
+  renderCatUI();
+});
+$("catFilter").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-filter]"); if(!b) return;
+  activeCat=b.getAttribute("data-filter");
+  editingId=null;
+  renderAll();
+});
 $("q").addEventListener("input",render);
 $("list").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-act]"); if(!btn) return;
@@ -251,26 +336,30 @@ $("list").addEventListener("click",function(e){
   if(act==="del"){
     items=items.filter(function(x){ return x.id!==id; });
     if(editingId===id) editingId=null;
-    persist(); render(); return;
+    persist(); renderAll(); return;
   }
   if(act==="edit"){ editingId=id; render(); return; }
   if(act==="cancel"){ editingId=null; render(); return; }
-  if(act==="save"){
-    var singer=row.querySelector('[data-f="singer"]').value.trim();
-    var title=row.querySelector('[data-f="title"]').value.trim();
-    var it=items.filter(function(x){ return x.id===id; })[0];
-    if(it){ it.singer=singer; it.title=title; }
-    editingId=null; sortItems(); persist(); render();
-  }
+  if(act==="save"){ saveEdit(row); }
 });
+function saveEdit(row){
+  var id=row.getAttribute("data-id");
+  var it=items.filter(function(x){ return x.id===id; })[0];
+  if(!it) return;
+  it.singer=row.querySelector('[data-f="singer"]').value.trim().slice(0,100);
+  it.title=row.querySelector('[data-f="title"]').value.trim().slice(0,200);
+  it.lyricist=row.querySelector('[data-f="lyricist"]').value.trim().slice(0,100);
+  it.composer=row.querySelector('[data-f="composer"]').value.trim().slice(0,100);
+  var cats=[], seen={};
+  splitCats(row.querySelector('[data-f="cats"]').value).forEach(function(c){
+    c=c.slice(0,40); if(c && !seen[c]){ seen[c]=1; cats.push(c); }
+  });
+  it.cats=cats;
+  editingId=null; sortItems(); persist(); renderAll();
+}
 $("list").addEventListener("keydown",function(e){
   if(e.key==="Enter" && editingId && e.target.classList.contains("edit-in")){
-    var row=e.target.closest(".row");
-    var s=row.querySelector('[data-f="singer"]').value.trim();
-    var t=row.querySelector('[data-f="title"]').value.trim();
-    var it=items.filter(function(x){ return x.id===editingId; })[0];
-    if(it){ it.singer=s; it.title=t; }
-    editingId=null; sortItems(); persist(); render();
+    saveEdit(e.target.closest(".row"));
   }
 });
 
@@ -417,7 +506,7 @@ load();
 var savedTheme="light";
 try{ savedTheme=localStorage.getItem(THEME)||"light"; }catch(e){}
 applyTheme(savedTheme);
-render();
+renderAll();
 </script>
 </body>
 </html>
