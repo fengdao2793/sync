@@ -128,7 +128,7 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(-
 .addcard .fld{display:flex;flex-direction:column;min-width:0}
 .addcard label{font-size:12px;color:var(--muted);margin:0 0 3px}
 .addcard input{width:100%;padding:7px 9px}
-.addcard .fld.btns{display:flex;flex-direction:row;justify-content:flex-end;align-items:flex-end;gap:8px;grid-column:1/-1}
+.addcard .fld.btns{display:flex;flex-direction:row;justify-content:flex-end;align-items:flex-end;gap:8px}
 .addcard .fld.btns button{padding:7px 16px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 14px;box-shadow:var(--shadow);font-size:13px;z-index:50;max-width:80%}
 .toast.err{color:var(--red);border-color:var(--red)}
@@ -355,21 +355,23 @@ function addOrUpdateBookmark(){
   var url=document.getElementById("fUrl").value.trim();
   var gitUrl=document.getElementById("fGitUrl").value.trim();
   var note=document.getElementById("fNote").value.trim();
+  var account=document.getElementById("fAccount").value.trim();
   if(!title||!url){ toast("标题和链接必填",true); return; }
   if(!/^https?:\/\//i.test(url)) url="https://"+url;
   if(gitUrl && !/^https?:\/\//i.test(gitUrl)) gitUrl="https://"+gitUrl;
   if(!f.node.bookmarks) f.node.bookmarks=[];
   if(editBmId){
     var bm=f.node.bookmarks.filter(function(x){return x.id===editBmId;})[0];
-    if(bm){ bm.title=title; bm.url=url; bm.gitUrl=gitUrl; bm.note=note; }
+    if(bm){ bm.title=title; bm.url=url; bm.gitUrl=gitUrl; bm.note=note; bm.account=account; }
     editBmId=null;
   } else {
-    f.node.bookmarks.push({id:genId(),title:title,url:url,gitUrl:gitUrl,note:note,created:Date.now()});
+    f.node.bookmarks.push({id:genId(),title:title,url:url,gitUrl:gitUrl,note:note,account:account,created:Date.now()});
   }
   document.getElementById("fTitle").value="";
   document.getElementById("fUrl").value="";
   document.getElementById("fGitUrl").value="";
   document.getElementById("fNote").value="";
+  document.getElementById("fAccount").value="";
   setFormTitle("＋ 添加书签到「"+f.node.name+"」");
   var sb=document.getElementById("bmSubmit"); if(sb) sb.textContent="添加书签";
   save(); render();
@@ -382,6 +384,7 @@ function editBookmark(bmId){
   document.getElementById("fUrl").value=bm.url;
   document.getElementById("fGitUrl").value=bm.gitUrl||"";
   document.getElementById("fNote").value=bm.note||"";
+  document.getElementById("fAccount").value=bm.account||"";
   setFormTitle("保存修改");
   var sb=document.getElementById("bmSubmit"); if(sb) sb.textContent="保存修改";
 }
@@ -489,6 +492,7 @@ function resetForm(){
   document.getElementById("fUrl").value="";
   document.getElementById("fGitUrl").value="";
   document.getElementById("fNote").value="";
+  document.getElementById("fAccount").value="";
   var f=find(selectedId);
   setFormTitle(f? ("＋ 添加书签到「"+f.node.name+"」") : "＋ 添加书签");
   var sb=document.getElementById("bmSubmit"); if(sb) sb.textContent="添加书签";
@@ -598,6 +602,7 @@ function renderMain(){
     +'<div class="fld"><label>链接</label><input id="fUrl" placeholder="https://... 或粘贴裸域名自动补 https://"></div>'
     +'<div class="fld"><label>Git链接</label><input id="fGitUrl" placeholder="https://github.com/... （可选，裸域名自动补 https）"></div>'
     +'<div class="fld"><label>备注（可选）</label><input id="fNote" placeholder="一句话说明"></div>'
+    +'<div class="fld"><label>账密（可选）</label><input id="fAccount" placeholder="账号 / 密码" autocomplete="off"></div>'
     +'<div class="fld btns"><button class="primary" id="bmSubmit" onclick="addOrUpdateBookmark()">添加书签</button>'
     +'<button onclick="resetForm()">清空</button></div>'
     +'</div></div>';
