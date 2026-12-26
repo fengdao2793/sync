@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电视剧 tv</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f6f8fa; --card:#ffffff; --border:#d0d7de; --soft:#eaeef2;
+  --text:#1f2328; --muted:#656d76; --accent:#0969da; --accent-soft:#ddf4ff;
+  --green:#1a7f37; --red:#cf222e; --amber:#9a6700;
+  --shadow:0 1px 3px rgba(31,35,40,.08);
+}
+[data-theme="dark"]{
+  --bg:#0d1117; --surface:#161b22; --card:#0d1117; --border:#30363d; --soft:#21262d;
+  --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --accent-soft:#121d2f;
+  --green:#3fb950; --red:#f85149; --amber:#d29922;
+  --shadow:0 1px 3px rgba(1,4,9,.6);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button,input{font:inherit;color:var(--text);background:var(--card);
+  border:1px solid var(--border);border-radius:6px;padding:6px 10px;outline:none}
+button{cursor:pointer;background:var(--surface)}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{filter:brightness(1.08)}
+button.mini{font-size:12px;padding:2px 8px}
+button.danger{color:var(--red)}
+button.danger:hover{border-color:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+.sync{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px}
+.sync-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sync-tip{font-size:12px;color:var(--muted)}
+.sync-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.sync-row label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.sync-row label.grow{flex:1;min-width:260px}
+.sync-row input[type=text],.sync-row input[type=password]{flex:1;min-width:120px}
+.sync-row .slash{color:var(--muted)}
+.sync-msg{font-size:12px;margin-left:auto}
+.sync-msg.ok{color:var(--green)}
+.sync-msg.err{color:var(--red)}
+
+.layout{display:flex;gap:16px;align-items:flex-start}
+.side{flex:0 0 240px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;position:sticky;top:20px}
+.side h2{font-size:14px;margin:2px 6px 8px}
+.cat-list{list-style:none;margin:0;padding:0}
+.cat-row{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;border:1px solid transparent;margin-bottom:2px;font-size:13px;line-height:1.3;user-select:none}
+.cat-row:hover{background:var(--soft)}
+.cat-row.sel{background:var(--accent-soft)}
+.cat-row.sel .cname{color:var(--accent);font-weight:600}
+.cat-row.dragging{opacity:.4}
+.cat-row.drag-over{background:var(--accent-soft);box-shadow:inset 2px 0 0 var(--accent)}
+.drag-handle{flex:none;width:12px;text-align:center;color:var(--muted);cursor:grab;font-size:12px;line-height:1.25;user-select:none}
+.drag-handle:hover{color:var(--accent)}
+.drag-handle:active{cursor:grabbing}
+.cname{flex:1;min-width:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{font-size:12px;color:var(--muted);flex:none}
+.ops{display:none;gap:1px;flex:none}
+.cat-row:hover .ops{display:flex}
+.ops button{padding:0 4px;font-size:12px;line-height:1.3;border-radius:5px}
+.cat-edit{flex:1;min-width:0;padding:1px 5px;font-size:13px;border:1px solid var(--accent);border-radius:4px;box-shadow:0 0 0 2px var(--accent-soft);background:var(--card)}
+.addcat{margin-top:8px;width:100%;background:var(--soft);border:1px solid var(--border);border-radius:8px}
+.main{flex:1;min-width:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px}
+.add-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.add-row input{flex:1;min-width:90px}
+.add-row input.name{flex:1;min-width:100px}
+.add-row input.director{flex:1.6;min-width:140px}
+.add-row button{flex:none}
+.cat-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.cat-line .lab{font-size:12px;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font-size:12px;padding:2px 9px;border-radius:14px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.bar{display:flex;gap:10px;align-items:center;margin:12px 0 8px}
+.bar input{flex:1}
+.bar .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+.table{min-width:940px}
+.row{display:grid;grid-template-columns:36px minmax(90px,1fr) minmax(130px,1.5fr) minmax(80px,1fr) minmax(80px,1fr) minmax(120px,1.2fr) 56px 104px 84px;
+  gap:8px;align-items:center;padding:6px 12px}
+.row.head{background:var(--surface);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
+.row:not(.head)+.row{border-top:1px solid var(--border)}
+.row .idx{color:var(--muted);font-size:12px}
+.row .date{color:var(--muted);font-size:12px;white-space:nowrap}
+.row .ops{display:flex;gap:6px;justify-content:flex-end}
+.row .cell{word-break:break-word}
+.row .cats{display:flex;gap:4px;flex-wrap:wrap}
+.row .cat-tag{font-size:11px;padding:0 6px;border-radius:10px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--border)}
+.row .star-col{text-align:center}
+.star-btn{border:none;background:transparent;font-size:16px;line-height:1;padding:2px 4px;color:var(--muted)}
+.star-btn:hover{color:var(--amber);border:none}
+.star-btn.on{color:var(--amber)}
+.row .edit-in{width:100%;padding:3px 6px;font-size:13px}
+.row .hl{background:var(--accent-soft);border-radius:3px}
+.empty{text-align:center;color:var(--muted);padding:28px 0}
+footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card);
+  border:1px solid var(--border);border-radius:8px;padding:8px 14px;box-shadow:var(--shadow);
+  font-size:13px;z-index:50;display:none;max-width:80%}
+.toast.show{display:block}
+.toast.err{color:var(--red);border-color:var(--red)}
+@media(max-width:760px){
+  .layout{flex-direction:column}
+  .side{flex:none;width:100%;position:static}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>电视剧</h1>
+    <div class="tools">
+      <button id="themeBtn" title="切换亮色/暗色">暗色</button>
+      <button id="exportBtn" title="导出 JSON 备份">导出</button>
+      <button id="importBtn" title="导入 JSON（覆盖前自动备份）">导入</button>
+      <button id="syncBtn" title="GitHub 同步设置">同步</button>
+    </div>
+  </header>
+
+  <div class="sync" id="syncPanel" hidden>
+    <div class="sync-head">
+      <strong>GitHub 同步</strong>
+      <span class="sync-tip">「更新到Github」= 上传 tv.json；「从Github更新」= 读回远端（旧数据自动备份）</span>
+    </div>
+    <div class="sync-row">
+      <label>仓库 owner/repo
+        <input type="text" id="sOwner" placeholder="yourname" autocomplete="off">
+        <span class="slash">/</span>
+        <input type="text" id="sRepo" placeholder="sync" autocomplete="off">
+      </label>
+      <label>分支<input type="text" id="sBranch" placeholder="main" autocomplete="off"></label>
+      <label>文件路径<input type="text" id="sPath" placeholder="tv.json" autocomplete="off"></label>
+    </div>
+    <div class="sync-row">
+      <label class="grow">Token（fine-grained，仅授权该仓库 contents 读写）
+        <input type="password" id="sToken" placeholder="github_pat_xxx" autocomplete="off">
+      </label>
+    </div>
+    <div class="sync-row">
+      <button id="saveSyncBtn">保存配置</button>
+      <button class="primary" id="pushBtn">更新到Github</button>
+      <button id="pullBtn">从Github更新</button>
+      <span id="syncMsg" class="sync-msg"></span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="side">
+      <h2>分类</h2>
+      <ul class="cat-list" id="catList"></ul>
+      <button class="addcat" id="addCatBtn">＋ 新建分类</button>
+    </aside>
+
+    <div class="main">
+      <div class="card">
+        <div class="add-row">
+          <input class="name" id="fName" type="text" placeholder="名称" maxlength="200" autocomplete="off">
+          <input class="director" id="fDirector" type="text" placeholder="导演" maxlength="100" autocomplete="off">
+          <input id="fWriter" type="text" placeholder="编剧" maxlength="100" autocomplete="off">
+          <input id="fCast" type="text" placeholder="主演" maxlength="200" autocomplete="off">
+          <button class="primary" id="addBtn">加</button>
+        </div>
+        <div class="cat-line">
+          <span class="lab">归属分类（可多选）</span>
+          <div class="chips" id="addChips"></div>
+        </div>
+      </div>
+
+      <div class="bar">
+        <input id="q" type="text" placeholder="搜索名称/导演/编剧/主演/分类（只读）" autocomplete="off">
+        <span class="cnt" id="cnt"></span>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table">
+          <div class="row head">
+            <span>#</span><span>名称</span><span>导演</span><span>编剧</span><span>主演</span><span>分类</span><span class="star-col">星标</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
+          </div>
+          <div id="list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>左侧分类可增删改与拖动排序 · 默认「全部」，点分类筛选 · 自动按名称升序 · 本地自动保存，点「同步」上传 tv.json</footer>
+</div>
+<input type="file" id="importInput" accept=".json,application/json" hidden>
+<div class="toast" id="toast"></div>
+<script>
+var KEY="tv_v1", KEY_SYNC="tv_sync_cfg", BAK="tv_v1_bak", THEME="tv_theme";
+var state={cats:[],items:[]};
+var selectedCats=[], activeCat="全部", editingId=null, renameId=null, cancelRename=false, dragId=null, toastTimer=null;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function genId(p){ return (p||"s")+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+function toast(m,err){
+  var e=$("toast"); e.textContent=m; e.className="toast show"+(err?" err":"");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ e.className="toast"; },2600);
+}
+function splitCats(s){
+  if(Array.isArray(s)) return s.map(function(x){ return String(x).trim(); }).filter(Boolean);
+  return String(s||"").split(/[,，、;；\s]+/).map(function(x){ return x.trim(); }).filter(Boolean);
+}
+function sortItems(){
+  var coll=new Intl.Collator("zh-CN",{numeric:true,sensitivity:"base"});
+  state.items.sort(function(a,b){
+    var c=coll.compare(a.name||"",b.name||"");
+    return c!==0 ? c : coll.compare(a.director||"",b.director||"");
+  });
+}
+function catName(id){ var c=state.cats.filter(function(x){ return x.id===id; })[0]; return c?c.name:""; }
+function catNames(ids){ return (ids||[]).map(catName).filter(Boolean); }
+function normalizeState(raw){
+  var st={cats:[],items:[]};
+  if(!raw) return st;
+  if(Array.isArray(raw)){
+    /* 旧版：分类是自由文本数组，自动迁移成一级分类树 */
+    var map={};
+    raw.forEach(function(x){
+      if(!x||typeof x!=="object") return;
+      var name=typeof x.name==="string"?x.name.trim().slice(0,200):"";
+      var director=typeof x.director==="string"?x.director.trim().slice(0,100):"";
+      if(!name&&!director) return;
+      var ids=[];
+      splitCats(x.cats).forEach(function(c){
+        c=c.slice(0,40);
+        if(!map[c]){ var id=genId("c"); map[c]=id; st.cats.push({id:id,name:c}); }
+        if(ids.indexOf(map[c])<0) ids.push(map[c]);
+      });
+      st.items.push({
+        id:x.id||genId(), name:name, director:director,
+        writer:typeof x.writer==="string"?x.writer.trim().slice(0,100):"",
+        cast:typeof x.cast==="string"?x.cast.trim().slice(0,200):"",
+        catIds:ids, star:!!x.star, createdAt:x.createdAt||today()
+      });
+    });
+  } else {
+    var cmap={};
+    if(Array.isArray(raw.cats)){
+      raw.cats.forEach(function(c){
+        if(!c||typeof c!=="object") return;
+        var name=String(c.name||"").trim().slice(0,40);
+        if(!name) return;
+        var id=c.id||genId("c");
+        if(cmap[id]) id=genId("c");
+        cmap[id]=1; st.cats.push({id:id,name:name});
+      });
+    }
+    var known={};
+    st.cats.forEach(function(c){ known[c.id]=1; });
+    if(Array.isArray(raw.items)){
+      raw.items.forEach(function(x){
+        if(!x||typeof x!=="object") return;
+        var name=typeof x.name==="string"?x.name.trim().slice(0,200):"";
+        var director=typeof x.director==="string"?x.director.trim().slice(0,100):"";
+        if(!name&&!director) return;
+        var ids=[], seen={};
+        var src=Array.isArray(x.catIds)?x.catIds:splitCats(x.cats);
+        src.forEach(function(v){
+          var id=known[v]?v:(cmap[v]||null);
+          if(id && !seen[id]){ seen[id]=1; ids.push(id); }
+        });
+        st.items.push({
+          id:x.id||genId(), name:name, director:director,
+          writer:typeof x.writer==="string"?x.writer.trim().slice(0,100):"",
+          cast:typeof x.cast==="string"?x.cast.trim().slice(0,200):"",
+          catIds:ids, star:!!x.star, createdAt:x.createdAt||today()
+        });
+      });
+    }
+  }
+  sortItems();
+  return st;
+}
+function load(){
+  try{ state=normalizeState(JSON.parse(localStorage.getItem(KEY)||"null")); }
+  catch(e){ state={cats:[],items:[]}; }
+  selectedCats=[]; activeCat="全部";
+}
+function persist(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ toast("保存失败，可能是存储已满",true); } }
+function backupLocal(){ try{ localStorage.setItem(BAK,localStorage.getItem(KEY)||"{}"); }catch(e){} }
+function applyRemote(remote){
+  var st=normalizeState(remote);
+  backupLocal();
+  state=st; persist();
+  selectedCats=[]; activeCat="全部"; editingId=null; renameId=null;
+  renderAll();
+}
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  $("themeBtn").textContent=t==="dark"?"亮色":"暗色";
+  try{ localStorage.setItem(THEME,t); }catch(e){}
+}
+function hl(text,q){
+  var s=esc(text);
+  if(!q) return s;
+  var i=s.toLowerCase().indexOf(q.toLowerCase());
+  if(i<0) return s;
+  return s.slice(0,i)+'<span class="hl">'+s.slice(i,i+q.length)+'</span>'+s.slice(i+q.length);
+}
+
+/* 分类树操作（仅一级） */
+function catById(id){ return state.cats.filter(function(c){ return c.id===id; })[0]; }
+function catCount(id){ return state.items.filter(function(x){ return (x.catIds||[]).indexOf(id)>=0; }).length; }
+function addCat(pos){
+  var c={id:genId("c"),name:"新分类"};
+  if(pos==null) state.cats.push(c); else state.cats.splice(pos,0,c);
+  persist(); renameId=c.id; cancelRename=false; renderAll();
+}
+function commitRename(id){
+  var c=catById(id);
+  var inp=$("renameInput");
+  var v=inp?inp.value.trim().slice(0,40):"";
+  renameId=null;
+  if(cancelRename){ cancelRename=false; renderAll(); return; }
+  if(v && c) c.name=v;
+  persist(); renderAll();
+}
+function removeCat(id){
+  var c=catById(id); if(!c) return;
+  var n=catCount(id);
+  if(!confirm("删除分类「"+c.name+"」？"+(n?("已有 "+n+" 部电视剧归属该分类，将同时移除其分类归属（电视剧本身保留）。"):""))) return;
+  state.cats=state.cats.filter(function(x){ return x.id!==id; });
+  state.items.forEach(function(x){ x.catIds=(x.catIds||[]).filter(function(k){ return k!==id; }); });
+  selectedCats=selectedCats.filter(function(k){ return k!==id; });
+  if(activeCat===id) activeCat="全部";
+  persist(); renderAll();
+}
+function moveCat(id,dir){
+  var i=state.cats.findIndex(function(c){ return c.id===id; });
+  var j=i+dir;
+  if(i<0||j<0||j>=state.cats.length) return;
+  var t=state.cats[i]; state.cats[i]=state.cats[j]; state.cats[j]=t;
+  persist(); renderAll();
+}
+function catDragStart(e,id){
+  dragId=id;
+  e.dataTransfer.effectAllowed="move";
+  try{ e.dataTransfer.setData("text/plain",id); }catch(_){}
+  e.currentTarget.parentNode.classList.add("dragging");
+}
+function catDragOver(e,id){
+  if(dragId===null||dragId===id) return;
+  e.preventDefault();
+  e.currentTarget.classList.add("drag-over");
+}
+function catDragDrop(e,id){
+  e.preventDefault();
+  e.currentTarget.classList.remove("drag-over");
+  if(dragId===null||dragId===id){ dragId=null; return; }
+  var from=state.cats.findIndex(function(c){ return c.id===dragId; });
+  var to=state.cats.findIndex(function(c){ return c.id===id; });
+  dragId=null;
+  if(from<0||to<0) return;
+  var moved=state.cats.splice(from,1)[0];
+  state.cats.splice(to,0,moved);
+  persist(); renderAll();
+}
+function renderCatList(){
+  var box=$("catList");
+  var allHtml='<li class="cat-row'+(activeCat==="全部"?" sel":"")+'" data-cat="全部">'+
+    '<span style="width:12px;flex:none"></span><span class="cname" data-act="filter" data-cat="全部">全部</span>'+
+    '<span class="cnt">'+state.items.length+'</span></li>';
+  var rows=state.cats.map(function(c){
+    if(renameId===c.id){
+      return '<li class="cat-row" data-cat="'+esc(c.id)+'">'+
+        '<span class="drag-handle" title="拖动排序">⠿</span>'+
+        '<input class="cat-edit" id="renameInput" value="'+esc(c.name)+'" maxlength="40">'+
+        '<span class="cnt">'+catCount(c.id)+'</span></li>';
+    }
+    return '<li class="cat-row'+(activeCat===c.id?" sel":"")+'" data-cat="'+esc(c.id)+'">'+
+      '<span class="drag-handle" title="拖动排序" draggable="true">⠿</span>'+
+      '<span class="cname" data-act="filter" data-cat="'+esc(c.id)+'" title="'+esc(c.name)+'">'+esc(c.name)+'</span>'+
+      '<span class="cnt">'+catCount(c.id)+'</span>'+
+      '<span class="ops">'+
+        '<button class="mini" data-act="ren" data-id="'+esc(c.id)+'" title="重命名">改</button>'+
+        '<button class="mini danger" data-act="del" data-id="'+esc(c.id)+'" title="删除分类">删</button>'+
+        '<button class="mini" data-act="below" data-id="'+esc(c.id)+'" title="在下方新建分类">下加</button>'+
+      '</span></li>';
+  }).join("");
+  box.innerHTML=allHtml+rows;
+  if(renameId){
+    var inp=$("renameInput");
+    if(inp){ inp.focus(); inp.select(); }
+  }
+}
+function renderAddChips(){
+  $("addChips").innerHTML=state.cats.length
+    ? state.cats.map(function(c){
+        return '<button type="button" class="chip'+(selectedCats.indexOf(c.id)>=0?" on":"")+'" data-id="'+esc(c.id)+'">'+esc(c.name)+'</button>';
+      }).join("")
+    : '<span style="font-size:12px;color:var(--muted)">暂无分类，可在左侧「＋ 新建分类」</span>';
+}
+function render(){
+  var q=$("q").value.trim();
+  var list=state.items.filter(function(x){
+    if(activeCat!=="全部" && (x.catIds||[]).indexOf(activeCat)<0) return false;
+    if(!q) return true;
+    var hay=[x.name,x.director,x.writer,x.cast].concat(catNames(x.catIds)).join(" ").toLowerCase();
+    return hay.indexOf(q.toLowerCase())>=0;
+  });
+  $("cnt").textContent="共 "+state.items.length+" 部"+(activeCat!=="全部"?" · "+catName(activeCat)+" "+list.length:"")+(q?" · 命中 "+list.length:"");
+  if(!list.length){
+    $("list").innerHTML='<div class="empty">'+(q||activeCat!=="全部"?"没有匹配的电视剧":"还没有记录，上面输入名称等信息添加")+'</div>';
+    return;
+  }
+  $("list").innerHTML=list.map(function(x){
+    var idx=state.items.indexOf(x)+1;
+    if(editingId===x.id){
+      return '<div class="row" data-id="'+esc(x.id)+'">'+
+        '<span class="idx">'+idx+'</span>'+
+        '<input class="edit-in" data-f="name" value="'+esc(x.name)+'" maxlength="200">'+
+        '<input class="edit-in" data-f="director" value="'+esc(x.director)+'" maxlength="100">'+
+        '<input class="edit-in" data-f="writer" value="'+esc(x.writer)+'" maxlength="100">'+
+        '<input class="edit-in" data-f="cast" value="'+esc(x.cast)+'" maxlength="200">'+
+        '<input class="edit-in" data-f="cats" value="'+esc(catNames(x.catIds).join("、"))+'" placeholder="已有分类，逗号分隔">'+
+        '<span class="star-col"><button class="star-btn'+(x.star?" on":"")+'" data-act="star" title="切换星标">'+(x.star?"★":"☆")+'</button></span>'+
+        '<span class="date">'+esc(x.createdAt)+'</span>'+
+        '<span class="ops"><button class="mini" data-act="save">保存</button><button class="mini" data-act="cancel">取消</button></span>'+
+      '</div>';
+    }
+    var names=catNames(x.catIds);
+    return '<div class="row" data-id="'+esc(x.id)+'">'+
+      '<span class="idx">'+idx+'</span>'+
+      '<span class="cell">'+hl(x.name,q)+'</span>'+
+      '<span class="cell">'+hl(x.director,q)+'</span>'+
+      '<span class="cell">'+hl(x.writer,q)+'</span>'+
+      '<span class="cell">'+hl(x.cast,q)+'</span>'+
+      '<span class="cell cats">'+(names.length?names.map(function(c){ return '<span class="cat-tag">'+hl(c,q)+'</span>'; }).join(""):'<span style="color:var(--muted)">-</span>')+'</span>'+
+      '<span class="star-col"><button class="star-btn'+(x.star?" on":"")+'" data-act="star" title="切换星标">'+(x.star?"★":"☆")+'</button></span>'+
+      '<span class="date">'+esc(x.createdAt)+'</span>'+
+      '<span class="ops"><button class="mini" data-act="edit">改</button><button class="mini danger" data-act="del">删</button></span>'+
+    '</div>';
+  }).join("");
+}
+function renderAll(){ renderCatList(); renderAddChips(); render(); }
+
+/* 分类列表事件 */
+$("catList").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-act]");
+  if(b){
+    var id=b.getAttribute("data-id"), act=b.getAttribute("data-act");
+    if(act==="ren"){ renameId=id; cancelRename=false; renderAll(); return; }
+    if(act==="del"){ removeCat(id); return; }
+    if(act==="below"){
+      var idx=state.cats.findIndex(function(c){ return c.id===id; });
+      addCat(idx+1); return;
+    }
+  }
+  var n=e.target.closest('[data-act="filter"]');
+  if(n){ activeCat=n.getAttribute("data-cat"); editingId=null; renderAll(); }
+});
+$("catList").addEventListener("dragstart",function(e){
+  var h=e.target.closest(".drag-handle"); if(!h) return;
+  catDragStart(e,h.closest(".cat-row").getAttribute("data-cat"));
+});
+$("catList").addEventListener("dragend",function(){
+  document.querySelectorAll(".cat-row.dragging,.cat-row.drag-over").forEach(function(x){ x.classList.remove("dragging","drag-over"); });
+  dragId=null;
+});
+$("catList").addEventListener("dragover",function(e){
+  var r=e.target.closest(".cat-row"); if(r) catDragOver(e,r.getAttribute("data-cat"));
+});
+$("catList").addEventListener("dragleave",function(e){
+  var r=e.target.closest(".cat-row"); if(r) r.classList.remove("drag-over");
+});
+$("catList").addEventListener("drop",function(e){
+  var r=e.target.closest(".cat-row"); if(r) catDragDrop(e,r.getAttribute("data-cat"));
+});
+$("catList").addEventListener("focusout",function(e){
+  if(e.target.id==="renameInput" && renameId) commitRename(renameId);
+});
+$("catList").addEventListener("keydown",function(e){
+  if(e.target.id!=="renameInput") return;
+  if(e.key==="Enter"){ e.preventDefault(); e.target.blur(); }
+  else if(e.key==="Escape"){ e.preventDefault(); cancelRename=true; e.target.blur(); }
+});
+$("addCatBtn").onclick=function(){ addCat(); };
+
+/* 新增电视剧 */
+$("addChips").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-id]"); if(!b) return;
+  var id=b.getAttribute("data-id"), i=selectedCats.indexOf(id);
+  if(i>=0) selectedCats.splice(i,1); else selectedCats.push(id);
+  renderAddChips();
+});
+function add(){
+  var s=$("fName").value.trim(), t=$("fDirector").value.trim();
+  if(!s && !t){ toast("请填写名称",true); return; }
+  state.items.push({
+    id:genId(), name:s, director:t,
+    writer:$("fWriter").value.trim().slice(0,100),
+    cast:$("fCast").value.trim().slice(0,200),
+    catIds:selectedCats.slice(), star:false, createdAt:today()
+  });
+  sortItems(); persist();
+  ["fName","fDirector","fWriter","fCast"].forEach(function(id){ $(id).value=""; });
+  selectedCats=[];
+  renderAll();
+  $("fName").focus();
+}
+$("addBtn").onclick=add;
+["fName","fDirector","fWriter","fCast"].forEach(function(id){
+  $(id).addEventListener("keydown",function(e){ if(e.key==="Enter") add(); });
+});
+$("q").addEventListener("input",render);
+
+/* 列表编辑删除 */
+function saveEdit(row){
+  var id=row.getAttribute("data-id");
+  var it=state.items.filter(function(x){ return x.id===id; })[0];
+  if(!it) return;
+  it.name=row.querySelector('[data-f="name"]').value.trim().slice(0,100);
+  it.director=row.querySelector('[data-f="director"]').value.trim().slice(0,200);
+  it.writer=row.querySelector('[data-f="writer"]').value.trim().slice(0,100);
+  it.cast=row.querySelector('[data-f="cast"]').value.trim().slice(0,100);
+  var texts=splitCats(row.querySelector('[data-f="cats"]').value);
+  var byName={}; state.cats.forEach(function(c){ byName[c.name]=c.id; });
+  var ids=[], unknown=[];
+  texts.forEach(function(n){
+    if(byName[n]){ if(ids.indexOf(byName[n])<0) ids.push(byName[n]); }
+    else unknown.push(n);
+  });
+  it.catIds=ids;
+  editingId=null; sortItems(); persist(); renderAll();
+  if(unknown.length) toast("未识别的分类已忽略："+unknown.join("、")+"（请先在左侧新建）",true);
+}
+$("list").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-act]"); if(!btn) return;
+  var row=btn.closest(".row"), id=row.getAttribute("data-id"), act=btn.getAttribute("data-act");
+  if(act==="star"){
+    var it=state.items.filter(function(x){ return x.id===id; })[0];
+    if(it){
+      it.star=!it.star; persist();
+      btn.textContent=it.star?"★":"☆";
+      btn.classList.toggle("on",!!it.star);
+    }
+    return;
+  }
+  if(act==="del"){
+    state.items=state.items.filter(function(x){ return x.id!==id; });
+    if(editingId===id) editingId=null;
+    persist(); renderAll(); return;
+  }
+  if(act==="edit"){ editingId=id; render(); return; }
+  if(act==="cancel"){ editingId=null; render(); return; }
+  if(act==="save"){ saveEdit(row); }
+});
+$("list").addEventListener("keydown",function(e){
+  if(e.key==="Enter" && editingId && e.target.classList.contains("edit-in")){
+    saveEdit(e.target.closest(".row"));
+  }
+});
+
+/* 导出导入 */
+function exportFile(){
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="tv.json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+}
+$("exportBtn").onclick=exportFile;
+$("importBtn").onclick=function(){ $("importInput").click(); };
+$("importInput").addEventListener("change",function(){
+  var f=this.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      applyRemote(JSON.parse(r.result));
+      toast("已导入 "+state.items.length+" 部 / "+state.cats.length+" 个分类（旧数据已备份）");
+    }catch(err){ toast("导入失败："+err.message,true); }
+  };
+  r.readAsText(f,"utf-8");
+  this.value="";
+});
+
+/* GitHub 同步 */
+function b64encode(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64decode(str){
+  var bin=atob(String(str).replace(/\s+/g,""));
+  var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+  if(typeof TextDecoder!=="undefined") return new TextDecoder("utf-8").decode(bytes);
+  return decodeURIComponent(escape(bin));
+}
+function ghHeaders(token,put){
+  var h={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};
+  if(put) h["Content-Type"]="application/json";
+  return h;
+}
+function saveCfg(cfg){ try{ localStorage.setItem(KEY_SYNC,JSON.stringify(cfg)); }catch(e){} }
+function fillCfg(){
+  var c=null;
+  try{ c=JSON.parse(localStorage.getItem(KEY_SYNC)); }catch(e){}
+  if(!c) c={};
+  $("sOwner").value=c.owner||"fengdao2793";
+  $("sRepo").value=c.repo||"sync";
+  $("sBranch").value=c.branch||"main";
+  $("sPath").value=c.path||"tv.json";
+  if(c.token) $("sToken").value=c.token;
+}
+function readCfg(){
+  var cfg={
+    owner:$("sOwner").value.trim(), repo:$("sRepo").value.trim(),
+    branch:$("sBranch").value.trim()||"main", path:$("sPath").value.trim()||"tv.json",
+    token:$("sToken").value.trim()
+  };
+  if(!cfg.owner||!cfg.repo){ msg("请先填写 owner / repo","err"); return null; }
+  if(!cfg.token){ msg("请填写 Token（读写仓库需要授权）","err"); return null; }
+  saveCfg(cfg); return cfg;
+}
+function msg(m,kind){ var e=$("syncMsg"); if(!e) return; e.textContent=m; e.className="sync-msg"+(kind?" "+kind:""); }
+function apiGet(cfg,path){
+  var p=(path||cfg.path).split("/").map(encodeURIComponent).join("/");
+  var url="https://api.github.com/repos/"+encodeURIComponent(cfg.owner)+"/"+encodeURIComponent(cfg.repo)+"/contents/"+p+"?ref="+encodeURIComponent(cfg.branch)+"&_t="+Date.now();
+  return fetch(url,{headers:ghHeaders(cfg.token),cache:"no-store"}).then(function(r){
+    if(r.status===404) return {notFound:true};
+    if(!r.ok) return r.json().then(function(j){ throw new Error(j.message||("HTTP "+r.status)); });
+    return r.json().then(function(j){ return Array.isArray(j)?{isDir:true}:{json:j}; });
+  });
+}
+function apiPut(cfg,content,sha){
+  var p=cfg.path.split("/").map(encodeURIComponent).join("/");
+  var url="https://api.github.com/repos/"+encodeURIComponent(cfg.owner)+"/"+encodeURIComponent(cfg.repo)+"/contents/"+p;
+  var body={message:"tv sync "+new Date().toISOString(),content:content,branch:cfg.branch};
+  if(sha) body.sha=sha;
+  return fetch(url,{method:"PUT",headers:ghHeaders(cfg.token,true),body:JSON.stringify(body)}).then(function(r){
+    if(!r.ok) return r.json().then(function(j){ throw new Error(j.message||("HTTP "+r.status)); });
+    return r.json();
+  });
+}
+function pushSync(){
+  var cfg=readCfg(); if(!cfg) return;
+  var btn=$("pushBtn"); btn.disabled=true; msg("同步中…","");
+  var content=b64encode(JSON.stringify(state,null,2));
+  apiGet(cfg,cfg.path).then(function(res){
+    if(res.isDir) throw new Error("远端 "+cfg.path+" 是个目录，不能当文件写入");
+    var sha=(res&&res.json)?res.json.sha:null;
+    return apiPut(cfg,content,sha).catch(function(err){
+      var m=(err&&err.message)||"";
+      if(!/sha/i.test(m)) throw err;
+      return apiGet(cfg,cfg.path).then(function(r2){
+        if(r2.isDir||!r2.json) throw err;
+        return apiPut(cfg,content,r2.json.sha);
+      });
+    });
+  }).then(function(){
+    msg("已更新到Github："+cfg.path+"（"+state.items.length+" 部 / "+state.cats.length+" 个分类）","ok");
+  }).catch(function(e){
+    msg("同步失败："+((e&&e.message)||e),"err");
+  }).then(function(){ btn.disabled=false; });
+}
+function armPull(btn,fn){
+  if(btn.getAttribute("data-armed")==="1"){
+    btn.removeAttribute("data-armed"); fn(); return;
+  }
+  btn.setAttribute("data-armed","1"); btn.textContent="确认覆盖本地？";
+  if(btn._t) clearTimeout(btn._t);
+  btn._t=setTimeout(function(){ btn.removeAttribute("data-armed"); btn.textContent="从Github更新"; },5000);
+}
+function pullSync(){
+  var cfg=readCfg(); if(!cfg) return;
+  var btn=$("pullBtn");
+  if(btn._t) clearTimeout(btn._t);
+  btn.removeAttribute("data-armed"); btn.disabled=true; btn.textContent="读取中…"; msg("读取中…","");
+  apiGet(cfg,cfg.path).then(function(res){
+    if(res.notFound) throw new Error("远端还没有 "+cfg.path+"，请先「更新到Github」");
+    if(res.isDir) throw new Error("远端 "+cfg.path+" 是个目录而不是文件");
+    if(!res.json||!res.json.content) throw new Error("接口没返回文件内容（检查 Token 权限）");
+    var remote;
+    try{ remote=JSON.parse(b64decode(res.json.content)); }catch(e){ throw new Error("远端文件不是合法 JSON"); }
+    applyRemote(remote);
+    msg("已从Github更新（"+state.items.length+" 部 / "+state.cats.length+" 个分类；旧数据已备份）","ok");
+  }).catch(function(e){
+    msg("更新失败："+((e&&e.message)||e),"err");
+  }).then(function(){ btn.disabled=false; btn.textContent="从Github更新"; });
+}
+$("syncBtn").onclick=function(){
+  var p=$("syncPanel");
+  if(p.hidden){ fillCfg(); p.hidden=false; } else p.hidden=true;
+};
+$("saveSyncBtn").onclick=function(){ if(readCfg()) msg("配置已保存（下次自动填充）","ok"); };
+$("pushBtn").onclick=pushSync;
+$("pullBtn").onclick=function(){ armPull(this,pullSync); };
+$("themeBtn").onclick=function(){
+  applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+};
+
+/* 启动 */
+load();
+var savedTheme="light";
+try{ savedTheme=localStorage.getItem(THEME)||"light"; }catch(e){}
+applyTheme(savedTheme);
+renderAll();
+</script>
+</body>
+</html>
