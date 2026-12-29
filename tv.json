@@ -7,9 +7,45 @@
     {
       "id": "cmy88ks5l1o7jl",
       "name": "现代"
+    },
+    {
+      "id": "cmy89gvnci3hzj",
+      "name": "战争"
+    },
+    {
+      "id": "cmy89jpk2y9dab",
+      "name": "权谋"
     }
   ],
   "items": [
+    {
+      "id": "smy89jy8w1h1pg",
+      "name": "大明王朝1566",
+      "director": "张黎",
+      "writer": "刘和平",
+      "cast": "陈宝国、黄志忠、倪大红、徐光明、肖竹、王庆祥",
+      "year": "2007",
+      "catIds": [
+        "cmy88d9ck9abv3",
+        "cmy89jpk2y9dab"
+      ],
+      "star": false,
+      "createdAt": "2026-12-29"
+    },
+    {
+      "id": "smy89h5jhagzhi",
+      "name": "跨过鸭绿江",
+      "director": "",
+      "writer": "",
+      "cast": "唐国强、丁勇岱、孙维民、王志飞、刘之冰、姚刚",
+      "year": "2020",
+      "catIds": [
+        "cmy89gvnci3hzj",
+        "cmy88ks5l1o7jl"
+      ],
+      "star": false,
+      "createdAt": "2026-12-29"
+    },
     {
       "id": "smy88gr7wc9zxh",
       "name": "无头东宫",
