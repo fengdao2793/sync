@@ -1,0 +1,27 @@
+{
+  "cats": [
+    {
+      "id": "cmy88d9ck9abv3",
+      "name": "古装"
+    },
+    {
+      "id": "cmy88ks5l1o7jl",
+      "name": "现代"
+    }
+  ],
+  "items": [
+    {
+      "id": "smy88gr7wc9zxh",
+      "name": "无头东宫",
+      "director": "",
+      "writer": "",
+      "cast": "向海岚、陈妙瑛、张兆辉、魏骏杰",
+      "catIds": [
+        "cmy88d9ck9abv3"
+      ],
+      "year": "2002",
+      "star": false,
+      "createdAt": "2026-12-29"
+    }
+  ]
+}
