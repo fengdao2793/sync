@@ -28,10 +28,12 @@
       "director": "",
       "writer": "",
       "cast": "",
-      "year": "",
       "catIds": [
         "cmyd50fil54iim"
       ],
+      "year": "",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     },
@@ -41,23 +43,27 @@
       "director": "",
       "writer": "",
       "cast": "",
-      "year": "",
       "catIds": [
         "cmyb22jg0ny03b"
       ],
+      "year": "",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     },
     {
       "id": "smyd51pxm56c4q",
       "name": "剑雨",
-      "director": "",
-      "writer": "",
-      "cast": "",
-      "year": "",
+      "director": "苏照彬",
+      "writer": "苏照彬",
+      "cast": "杨紫琼、郑雨盛、王学圻、徐熙媛、余文乐",
       "catIds": [
         "cmyd50p482glcs"
       ],
+      "year": "2010",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     },
@@ -72,6 +78,8 @@
         "cmyb22k5kbogpx"
       ],
       "year": "1985",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2026-12-31"
     },
@@ -81,34 +89,40 @@
       "director": "陈嘉上",
       "writer": "陈嘉上、林纪陶、叶广俭",
       "cast": "李连杰、钱小豪、周比利",
-      "year": "1994",
       "catIds": [
         "cmyd525g1wxmji"
       ],
+      "year": "1994",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     },
     {
       "id": "smyd545ais55rd",
       "name": "青蛇",
-      "director": "",
-      "writer": "",
-      "cast": "",
-      "year": "",
+      "director": "徐克",
+      "writer": "徐克、李碧华",
+      "cast": "张曼玉、吴兴国、赵文卓、王祖贤",
       "catIds": [
         "cmyb22jg0ny03b"
       ],
+      "year": "1993",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     },
     {
       "id": "smyd54hpele7ck",
       "name": "三大队",
-      "director": "",
-      "writer": "",
-      "cast": "",
-      "year": "",
+      "director": "戴墨",
+      "writer": "张冀",
+      "cast": "张译、魏晨、曹炳琨、王骁、张子贤",
       "catIds": [],
+      "year": "2023",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     },
@@ -118,10 +132,12 @@
       "director": "",
       "writer": "",
       "cast": "",
-      "year": "",
       "catIds": [
         "cmyd50p482glcs"
       ],
+      "year": "",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     },
@@ -131,8 +147,10 @@
       "director": "",
       "writer": "",
       "cast": "",
-      "year": "",
       "catIds": [],
+      "year": "",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     },
@@ -142,8 +160,10 @@
       "director": "",
       "writer": "",
       "cast": "",
-      "year": "",
       "catIds": [],
+      "year": "",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     },
@@ -153,11 +173,13 @@
       "director": "",
       "writer": "",
       "cast": "",
-      "year": "",
       "catIds": [
         "cmyb22jg0ny03b",
         "cmyd50p482glcs"
       ],
+      "year": "",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     },
@@ -167,11 +189,13 @@
       "director": "",
       "writer": "",
       "cast": "",
-      "year": "",
       "catIds": [
         "cmyb22jg0ny03b",
         "cmyd50p482glcs"
       ],
+      "year": "",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     },
@@ -181,10 +205,12 @@
       "director": "",
       "writer": "",
       "cast": "",
-      "year": "",
       "catIds": [
         "cmyd50fil54iim"
       ],
+      "year": "",
+      "watchDate": "",
+      "times": "1",
       "star": false,
       "createdAt": "2027-01-01"
     }
