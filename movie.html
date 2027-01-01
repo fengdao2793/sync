@@ -92,8 +92,8 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .bar .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
-.table{min-width:1496px}
-.row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(90px,0.8fr) minmax(140px,1.2fr) minmax(420px,max-content) 68px 132px 108px 68px 56px 100px 84px;
+.table{min-width:1586px}
+.row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(90px,0.8fr) minmax(90px,0.8fr) minmax(140px,1.2fr) minmax(420px,max-content) 68px 132px 108px 68px 56px 100px 84px;
   gap:8px;align-items:center;padding:6px 12px}
 .row.head{background:var(--surface);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
 .row.head .sortable{cursor:pointer;user-select:none}
@@ -178,6 +178,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
       <div class="card" id="addCard">
         <div class="add-row">
           <input class="name" id="fName" type="text" placeholder="名称" maxlength="200" autocomplete="off">
+          <input id="fProducer" type="text" placeholder="监制" maxlength="100" autocomplete="off">
           <input class="director" id="fDirector" type="text" placeholder="导演" maxlength="100" autocomplete="off">
           <input id="fWriter" type="text" placeholder="编剧" maxlength="100" autocomplete="off">
           <input class="cast-in" id="fCast" type="text" placeholder="主演" maxlength="200" autocomplete="off">
@@ -194,14 +195,14 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
       </div>
 
       <div class="bar">
-        <input id="q" type="text" placeholder="搜索名称/导演/编剧/主演/年/观看时间/次数/分类（只读）" autocomplete="off">
+        <input id="q" type="text" placeholder="搜索名称/监制/导演/编剧/主演/年/观看时间/次数/分类（只读）" autocomplete="off">
         <span class="cnt" id="cnt"></span>
       </div>
 
       <div class="table-wrap">
         <div class="table">
           <div class="row head">
-            <span>#</span><span class="sortable" data-sort="name">名称<i class="sort-ind"></i></span><span>导演</span><span>编剧</span><span>主演</span><span class="sortable" data-sort="year">年<i class="sort-ind"></i></span><span>分类</span><span>观看时间</span><span>次数</span><span class="star-col">星标</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
+            <span>#</span><span class="sortable" data-sort="name">名称<i class="sort-ind"></i></span><span>监制</span><span>导演</span><span>编剧</span><span>主演</span><span class="sortable" data-sort="year">年<i class="sort-ind"></i></span><span>分类</span><span>观看时间</span><span>次数</span><span class="star-col">星标</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
           </div>
           <div id="list"></div>
         </div>
@@ -286,6 +287,7 @@ function normalizeState(raw){
       });
       st.items.push({
         id:x.id||genId(), name:name, director:director,
+        producer:typeof x.producer==="string"?x.producer.trim().slice(0,100):"",
         writer:typeof x.writer==="string"?x.writer.trim().slice(0,100):"",
         cast:typeof x.cast==="string"?x.cast.trim().slice(0,200):"",
         catIds:ids, year:x.year!=null?String(x.year).trim().slice(0,20):"",
@@ -322,6 +324,7 @@ function normalizeState(raw){
         });
         st.items.push({
           id:x.id||genId(), name:name, director:director,
+          producer:typeof x.producer==="string"?x.producer.trim().slice(0,100):"",
           writer:typeof x.writer==="string"?x.writer.trim().slice(0,100):"",
           cast:typeof x.cast==="string"?x.cast.trim().slice(0,200):"",
           catIds:ids, year:x.year!=null?String(x.year).trim().slice(0,20):"",
@@ -344,7 +347,7 @@ function load(){
   selectedCats=[]; activeCat="全部"; editingId=null;
   if(raw && JSON.stringify(raw)!==JSON.stringify(state)) persist();
 }
-var FORM_FIELDS=["fName","fDirector","fWriter","fCast","fYear","fWatchDate","fTimes"];
+var FORM_FIELDS=["fName","fProducer","fDirector","fWriter","fCast","fYear","fWatchDate","fTimes"];
 function resetForm(){
   editingId=null;
   FORM_FIELDS.forEach(function(id){ $(id).value=id==="fTimes"?"1":""; });
@@ -473,7 +476,7 @@ function render(){
   var list=state.items.filter(function(x){
     if(activeCat!=="全部" && (x.catIds||[]).indexOf(activeCat)<0) return false;
     if(!q) return true;
-    var hay=[x.name,x.director,x.writer,x.cast,x.year,x.watchDate,x.times].concat(catNames(x.catIds)).join(" ").toLowerCase();
+    var hay=[x.name,x.producer,x.director,x.writer,x.cast,x.year,x.watchDate,x.times].concat(catNames(x.catIds)).join(" ").toLowerCase();
     return hay.indexOf(q.toLowerCase())>=0;
   });
   $("cnt").textContent="共 "+state.items.length+" 部"+(activeCat!=="全部"?" · "+catName(activeCat)+" "+list.length:"")+(q?" · 命中 "+list.length:"");
@@ -487,6 +490,7 @@ function render(){
     return '<div class="row'+(editingId===x.id?" editing-row":"")+'" data-id="'+esc(x.id)+'">'+
       '<span class="idx">'+idx+'</span>'+
       '<span class="cell">'+hl(x.name,q)+'</span>'+
+      '<span class="cell">'+hl(x.producer||"",q)+'</span>'+
       '<span class="cell">'+hl(x.director,q)+'</span>'+
       '<span class="cell">'+hl(x.writer,q)+'</span>'+
       '<span class="cell cast" title="'+esc(x.cast)+'">'+hl(x.cast,q)+'</span>'+
@@ -556,6 +560,7 @@ function add(){
   if(!s && !t){ toast("请填写名称",true); return; }
   var data={
     name:s, director:t,
+    producer:$("fProducer").value.trim().slice(0,100),
     writer:$("fWriter").value.trim().slice(0,100),
     cast:$("fCast").value.trim().slice(0,200),
     year:$("fYear").value.trim().slice(0,20),
@@ -581,6 +586,7 @@ function loadEdit(id){
   if(!it) return;
   editingId=id;
   $("fName").value=it.name||"";
+  $("fProducer").value=it.producer||"";
   $("fDirector").value=it.director||"";
   $("fWriter").value=it.writer||"";
   $("fCast").value=it.cast||"";
