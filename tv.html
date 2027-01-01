@@ -49,10 +49,10 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .sync-msg.err{color:var(--red)}
 
 .layout{display:flex;gap:16px;align-items:flex-start}
-.side{flex:0 0 240px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;position:sticky;top:20px}
+.side{flex:0 0 168px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;position:sticky;top:20px}
 .side h2{font-size:14px;margin:2px 6px 8px}
 .cat-list{list-style:none;margin:0;padding:0}
-.cat-row{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;border:1px solid transparent;margin-bottom:2px;font-size:13px;line-height:1.3;user-select:none}
+.cat-row{position:relative;display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;border:1px solid transparent;margin-bottom:2px;font-size:13px;line-height:1.3;user-select:none}
 .cat-row:hover{background:var(--soft)}
 .cat-row.sel{background:var(--accent-soft)}
 .cat-row.sel .cname{color:var(--accent);font-weight:600}
@@ -64,16 +64,21 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .cname{flex:1;min-width:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cnt{font-size:12px;color:var(--muted);flex:none}
 .ops{display:none;gap:1px;flex:none}
+.cat-row .ops{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:var(--soft);padding:2px 0 2px 8px}
 .cat-row:hover .ops{display:flex}
 .ops button{padding:0 4px;font-size:12px;line-height:1.3;border-radius:5px}
 .cat-edit{flex:1;min-width:0;padding:1px 5px;font-size:13px;border:1px solid var(--accent);border-radius:4px;box-shadow:0 0 0 2px var(--accent-soft);background:var(--card)}
 .addcat{margin-top:8px;width:100%;background:var(--soft);border:1px solid var(--border);border-radius:8px}
 .main{flex:1;min-width:0}
 .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px}
+.card.editing{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .add-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.add-row input{flex:1;min-width:90px}
+.add-row input{flex:1;min-width:80px}
 .add-row input.name{flex:1;min-width:100px}
-.add-row input.director{flex:1.6;min-width:140px}
+.add-row input.director{flex:1.2;min-width:100px}
+.add-row input.cast-in{flex:2.2;min-width:180px}
+.add-row input.short{flex:0.5;min-width:64px}
+.add-row input.date-in{flex:0.8;min-width:110px}
 .add-row button{flex:none}
 .cat-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .cat-line .lab{font-size:12px;color:var(--muted);white-space:nowrap}
@@ -87,10 +92,11 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .bar .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
-.table{min-width:1240px}
-.row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(90px,0.8fr) minmax(90px,0.8fr) minmax(360px,max-content) 68px minmax(120px,1.1fr) 56px 100px 84px;
+.table{min-width:1380px}
+.row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(90px,0.8fr) minmax(90px,0.8fr) minmax(360px,max-content) 68px minmax(120px,1.1fr) 108px 68px 56px 100px 84px;
   gap:8px;align-items:center;padding:6px 12px}
 .row.head{background:var(--surface);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
+.row.editing-row{background:var(--accent-soft)}
 .row:not(.head)+.row{border-top:1px solid var(--border)}
 .row .idx{color:var(--muted);font-size:12px}
 .row .date{color:var(--muted);font-size:12px;white-space:nowrap}
@@ -103,7 +109,6 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .star-btn{border:none;background:transparent;font-size:16px;line-height:1;padding:2px 4px;color:var(--muted)}
 .star-btn:hover{color:var(--amber);border:none}
 .star-btn.on{color:var(--amber)}
-.row .edit-in{width:100%;padding:3px 6px;font-size:13px}
 .row .hl{background:var(--accent-soft);border-radius:3px}
 .empty{text-align:center;color:var(--muted);padding:28px 0}
 footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-height:1.8}
@@ -165,14 +170,17 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
     </aside>
 
     <div class="main">
-      <div class="card">
+      <div class="card" id="addCard">
         <div class="add-row">
           <input class="name" id="fName" type="text" placeholder="名称" maxlength="200" autocomplete="off">
           <input class="director" id="fDirector" type="text" placeholder="导演" maxlength="100" autocomplete="off">
           <input id="fWriter" type="text" placeholder="编剧" maxlength="100" autocomplete="off">
-          <input id="fCast" type="text" placeholder="主演" maxlength="200" autocomplete="off">
-          <input id="fYear" type="text" placeholder="年" maxlength="20" autocomplete="off" style="flex:0.5;min-width:70px">
+          <input class="cast-in" id="fCast" type="text" placeholder="主演" maxlength="200" autocomplete="off">
+          <input class="short" id="fYear" type="text" placeholder="年" maxlength="20" autocomplete="off">
+          <input class="date-in" id="fWatchDate" type="text" placeholder="观看时间" maxlength="30" autocomplete="off">
+          <input class="short" id="fTimes" type="number" placeholder="次数" min="0" max="9999" autocomplete="off">
           <button class="primary" id="addBtn">加</button>
+          <button id="cancelEditBtn" hidden>取消</button>
         </div>
         <div class="cat-line">
           <span class="lab">归属分类（可多选）</span>
@@ -181,14 +189,14 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
       </div>
 
       <div class="bar">
-        <input id="q" type="text" placeholder="搜索名称/导演/编剧/主演/分类（只读）" autocomplete="off">
+        <input id="q" type="text" placeholder="搜索名称/导演/编剧/主演/年/观看时间/次数/分类（只读）" autocomplete="off">
         <span class="cnt" id="cnt"></span>
       </div>
 
       <div class="table-wrap">
         <div class="table">
           <div class="row head">
-            <span>#</span><span>名称</span><span>导演</span><span>编剧</span><span>主演</span><span>年</span><span>分类</span><span class="star-col">星标</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
+            <span>#</span><span>名称</span><span>导演</span><span>编剧</span><span>主演</span><span>年</span><span>分类</span><span>观看时间</span><span>次数</span><span class="star-col">星标</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
           </div>
           <div id="list"></div>
         </div>
@@ -247,7 +255,10 @@ function normalizeState(raw){
         id:x.id||genId(), name:name, director:director,
         writer:typeof x.writer==="string"?x.writer.trim().slice(0,100):"",
         cast:typeof x.cast==="string"?x.cast.trim().slice(0,200):"",
-        catIds:ids, year:x.year!=null?String(x.year).trim().slice(0,20):"", star:!!x.star, createdAt:x.createdAt||today()
+        catIds:ids, year:x.year!=null?String(x.year).trim().slice(0,20):"",
+        watchDate:x.watchDate!=null?String(x.watchDate).trim().slice(0,30):"",
+        times:x.times!=null?String(x.times).trim().slice(0,10):"",
+        star:!!x.star, createdAt:x.createdAt||today()
       });
     });
   } else {
@@ -280,7 +291,10 @@ function normalizeState(raw){
           id:x.id||genId(), name:name, director:director,
           writer:typeof x.writer==="string"?x.writer.trim().slice(0,100):"",
           cast:typeof x.cast==="string"?x.cast.trim().slice(0,200):"",
-          catIds:ids, year:x.year!=null?String(x.year).trim().slice(0,20):"", star:!!x.star, createdAt:x.createdAt||today()
+          catIds:ids, year:x.year!=null?String(x.year).trim().slice(0,20):"",
+          watchDate:x.watchDate!=null?String(x.watchDate).trim().slice(0,30):"",
+          times:x.times!=null?String(x.times).trim().slice(0,10):"",
+          star:!!x.star, createdAt:x.createdAt||today()
         });
       });
     }
@@ -291,7 +305,16 @@ function normalizeState(raw){
 function load(){
   try{ state=normalizeState(JSON.parse(localStorage.getItem(KEY)||"null")); }
   catch(e){ state={cats:[],items:[]}; }
-  selectedCats=[]; activeCat="全部";
+  selectedCats=[]; activeCat="全部"; editingId=null;
+}
+var FORM_FIELDS=["fName","fDirector","fWriter","fCast","fYear","fWatchDate","fTimes"];
+function resetForm(){
+  editingId=null;
+  FORM_FIELDS.forEach(function(id){ $(id).value=""; });
+  selectedCats=[];
+  $("addBtn").textContent="加";
+  $("cancelEditBtn").hidden=true;
+  $("addCard").classList.remove("editing");
 }
 function persist(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ toast("保存失败，可能是存储已满",true); } }
 function backupLocal(){ try{ localStorage.setItem(BAK,localStorage.getItem(KEY)||"{}"); }catch(e){} }
@@ -299,7 +322,8 @@ function applyRemote(remote){
   var st=normalizeState(remote);
   backupLocal();
   state=st; persist();
-  selectedCats=[]; activeCat="全部"; editingId=null; renameId=null;
+  selectedCats=[]; activeCat="全部"; renameId=null;
+  resetForm();
   renderAll();
 }
 function applyTheme(t){
@@ -412,7 +436,7 @@ function render(){
   var list=state.items.filter(function(x){
     if(activeCat!=="全部" && (x.catIds||[]).indexOf(activeCat)<0) return false;
     if(!q) return true;
-    var hay=[x.name,x.director,x.writer,x.cast,x.year].concat(catNames(x.catIds)).join(" ").toLowerCase();
+    var hay=[x.name,x.director,x.writer,x.cast,x.year,x.watchDate,x.times].concat(catNames(x.catIds)).join(" ").toLowerCase();
     return hay.indexOf(q.toLowerCase())>=0;
   });
   $("cnt").textContent="共 "+state.items.length+" 部"+(activeCat!=="全部"?" · "+catName(activeCat)+" "+list.length:"")+(q?" · 命中 "+list.length:"");
@@ -422,22 +446,8 @@ function render(){
   }
   $("list").innerHTML=list.map(function(x){
     var idx=state.items.indexOf(x)+1;
-    if(editingId===x.id){
-      return '<div class="row" data-id="'+esc(x.id)+'">'+
-        '<span class="idx">'+idx+'</span>'+
-        '<input class="edit-in" data-f="name" value="'+esc(x.name)+'" maxlength="200">'+
-        '<input class="edit-in" data-f="director" value="'+esc(x.director)+'" maxlength="100">'+
-        '<input class="edit-in" data-f="writer" value="'+esc(x.writer)+'" maxlength="100">'+
-        '<input class="edit-in" data-f="cast" value="'+esc(x.cast)+'" maxlength="200">'+
-        '<input class="edit-in" data-f="year" value="'+esc(x.year||"")+'" maxlength="20" placeholder="年">'+
-        '<input class="edit-in" data-f="cats" value="'+esc(catNames(x.catIds).join("、"))+'" placeholder="已有分类，逗号分隔">'+
-        '<span class="star-col"><button class="star-btn'+(x.star?" on":"")+'" data-act="star" title="切换星标">'+(x.star?"★":"☆")+'</button></span>'+
-        '<span class="date">'+esc(x.createdAt)+'</span>'+
-        '<span class="ops"><button class="mini" data-act="save">保存</button><button class="mini" data-act="cancel">取消</button></span>'+
-      '</div>';
-    }
     var names=catNames(x.catIds);
-    return '<div class="row" data-id="'+esc(x.id)+'">'+
+    return '<div class="row'+(editingId===x.id?" editing-row":"")+'" data-id="'+esc(x.id)+'">'+
       '<span class="idx">'+idx+'</span>'+
       '<span class="cell">'+hl(x.name,q)+'</span>'+
       '<span class="cell">'+hl(x.director,q)+'</span>'+
@@ -445,6 +455,8 @@ function render(){
       '<span class="cell cast" title="'+esc(x.cast)+'">'+hl(x.cast,q)+'</span>'+
       '<span class="cell">'+esc(x.year||"")+'</span>'+
       '<span class="cell cats">'+(names.length?names.map(function(c){ return '<span class="cat-tag">'+hl(c,q)+'</span>'; }).join(""):'<span style="color:var(--muted)">-</span>')+'</span>'+
+      '<span class="cell" title="'+esc(x.watchDate||"")+'">'+hl(x.watchDate||"",q)+'</span>'+
+      '<span class="cell">'+esc(x.times||"")+'</span>'+
       '<span class="star-col"><button class="star-btn'+(x.star?" on":"")+'" data-act="star" title="切换星标">'+(x.star?"★":"☆")+'</button></span>'+
       '<span class="date">'+esc(x.createdAt)+'</span>'+
       '<span class="ops"><button class="mini" data-act="edit">改</button><button class="mini danger" data-act="del">删</button></span>'+
@@ -466,7 +478,7 @@ $("catList").addEventListener("click",function(e){
     }
   }
   var n=e.target.closest('[data-act="filter"]');
-  if(n){ activeCat=n.getAttribute("data-cat"); editingId=null; renderAll(); }
+  if(n){ activeCat=n.getAttribute("data-cat"); renderAll(); }
 });
 $("catList").addEventListener("dragstart",function(e){
   var h=e.target.closest(".drag-handle"); if(!h) return;
@@ -505,46 +517,57 @@ $("addChips").addEventListener("click",function(e){
 function add(){
   var s=$("fName").value.trim(), t=$("fDirector").value.trim();
   if(!s && !t){ toast("请填写名称",true); return; }
-  state.items.push({
-    id:genId(), name:s, director:t,
+  var data={
+    name:s, director:t,
     writer:$("fWriter").value.trim().slice(0,100),
     cast:$("fCast").value.trim().slice(0,200),
     year:$("fYear").value.trim().slice(0,20),
-    catIds:selectedCats.slice(), star:false, createdAt:today()
-  });
-  sortItems(); persist();
-  ["fName","fDirector","fWriter","fCast","fYear"].forEach(function(id){ $(id).value=""; });
-  selectedCats=[];
+    watchDate:$("fWatchDate").value.trim().slice(0,30),
+    times:$("fTimes").value.trim().slice(0,10),
+    catIds:selectedCats.slice()
+  };
+  if(editingId){
+    var it=state.items.filter(function(x){ return x.id===editingId; })[0];
+    if(it){
+      Object.keys(data).forEach(function(k){ it[k]=data[k]; });
+      toast("已修改");
+    }
+  } else {
+    var item={id:genId(), star:false, createdAt:today()};
+    Object.keys(data).forEach(function(k){ item[k]=data[k]; });
+    state.items.push(item);
+  }
+  sortItems(); persist(); resetForm(); renderAll(); $("fName").focus();
+}
+function loadEdit(id){
+  var it=state.items.filter(function(x){ return x.id===id; })[0];
+  if(!it) return;
+  editingId=id;
+  $("fName").value=it.name||"";
+  $("fDirector").value=it.director||"";
+  $("fWriter").value=it.writer||"";
+  $("fCast").value=it.cast||"";
+  $("fYear").value=it.year||"";
+  $("fWatchDate").value=it.watchDate||"";
+  $("fTimes").value=it.times||"";
+  selectedCats=(it.catIds||[]).slice();
+  $("addBtn").textContent="改";
+  $("cancelEditBtn").hidden=false;
+  $("addCard").classList.add("editing");
   renderAll();
-  $("fName").focus();
+  $("fName").focus(); $("fName").select();
 }
 $("addBtn").onclick=add;
-["fName","fDirector","fWriter","fCast","fYear"].forEach(function(id){
+$("cancelEditBtn").onclick=function(){ resetForm(); renderAll(); $("fName").focus(); };
+FORM_FIELDS.forEach(function(id){
   $(id).addEventListener("keydown",function(e){ if(e.key==="Enter") add(); });
+});
+$("addCard").addEventListener("keydown",function(e){
+  if(e.key==="Escape" && editingId){ resetForm(); renderAll(); }
 });
 $("q").addEventListener("input",render);
 
-/* 列表编辑删除 */
-function saveEdit(row){
-  var id=row.getAttribute("data-id");
-  var it=state.items.filter(function(x){ return x.id===id; })[0];
-  if(!it) return;
-  it.name=row.querySelector('[data-f="name"]').value.trim().slice(0,200);
-  it.director=row.querySelector('[data-f="director"]').value.trim().slice(0,100);
-  it.writer=row.querySelector('[data-f="writer"]').value.trim().slice(0,100);
-  it.cast=row.querySelector('[data-f="cast"]').value.trim().slice(0,200);
-  it.year=row.querySelector('[data-f="year"]').value.trim().slice(0,20);
-  var texts=splitCats(row.querySelector('[data-f="cats"]').value);
-  var byName={}; state.cats.forEach(function(c){ byName[c.name]=c.id; });
-  var ids=[], unknown=[];
-  texts.forEach(function(n){
-    if(byName[n]){ if(ids.indexOf(byName[n])<0) ids.push(byName[n]); }
-    else unknown.push(n);
-  });
-  it.catIds=ids;
-  editingId=null; sortItems(); persist(); renderAll();
-  if(unknown.length) toast("未识别的分类已忽略："+unknown.join("、")+"（请先在左侧新建）",true);
-}
+/* 列表星标删除、装载编辑 */
 $("list").addEventListener("click",function(e){
   var btn=e.target.closest("button[data-act]"); if(!btn) return;
   var row=btn.closest(".row"), id=row.getAttribute("data-id"), act=btn.getAttribute("data-act");
@@ -559,17 +582,10 @@ $("list").addEventListener("click",function(e){
   }
   if(act==="del"){
     state.items=state.items.filter(function(x){ return x.id!==id; });
-    if(editingId===id) editingId=null;
+    if(editingId===id) resetForm();
     persist(); renderAll(); return;
   }
-  if(act==="edit"){ editingId=id; render(); return; }
-  if(act==="cancel"){ editingId=null; render(); return; }
-  if(act==="save"){ saveEdit(row); }
-});
-$("list").addEventListener("keydown",function(e){
-  if(e.key==="Enter" && editingId && e.target.classList.contains("edit-in")){
-    saveEdit(e.target.closest(".row"));
-  }
+  if(act==="edit"){ loadEdit(id); }
 });
 
 /* 导出导入 */
