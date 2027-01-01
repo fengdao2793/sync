@@ -19,19 +19,28 @@
     {
       "id": "cmyd525g1wxmji",
       "name": "动作"
+    },
+    {
+      "id": "cmyd6lv423x9ei",
+      "name": "现代"
+    },
+    {
+      "id": "cmyd6mi3p7745z",
+      "name": "犯罪"
     }
   ],
   "items": [
     {
       "id": "smyd51cxepyv0k",
       "name": "大决战之辽沈战役",
-      "director": "",
-      "writer": "",
-      "cast": "",
+      "director": "李俊、杨光远",
+      "producer": "",
+      "writer": "王军、史超、李平分",
+      "cast": "古月、赵恒多、苏林、刘怀正、马绍信、鲁继先、张卫国",
       "catIds": [
         "cmyd50fil54iim"
       ],
-      "year": "",
+      "year": "1991",
       "watchDate": "",
       "times": "1",
       "star": false,
@@ -40,13 +49,14 @@
     {
       "id": "smyd51kvwjvq9x",
       "name": "毒舌律师",
-      "director": "",
-      "writer": "",
-      "cast": "",
+      "director": "吴炜伦",
+      "producer": "江志强",
+      "writer": "吴炜伦",
+      "cast": "黄子华、谢君豪",
       "catIds": [
         "cmyb22jg0ny03b"
       ],
-      "year": "",
+      "year": "2023",
       "watchDate": "",
       "times": "1",
       "star": false,
@@ -56,6 +66,7 @@
       "id": "smyd51pxm56c4q",
       "name": "剑雨",
       "director": "苏照彬",
+      "producer": "吴宇森",
       "writer": "苏照彬",
       "cast": "杨紫琼、郑雨盛、王学圻、徐熙媛、余文乐",
       "catIds": [
@@ -71,6 +82,7 @@
       "id": "smyb25m1o51m2m",
       "name": "僵尸先生",
       "director": "刘观伟",
+      "producer": "",
       "writer": "黄炳耀、司徒卓汉",
       "cast": "林正英、许冠英、钱小豪、李赛凤",
       "catIds": [
@@ -87,6 +99,7 @@
       "id": "smyd53cqhzh9i5",
       "name": "精武英雄",
       "director": "陈嘉上",
+      "producer": "袁和平",
       "writer": "陈嘉上、林纪陶、叶广俭",
       "cast": "李连杰、钱小豪、周比利",
       "catIds": [
@@ -102,6 +115,7 @@
       "id": "smyd545ais55rd",
       "name": "青蛇",
       "director": "徐克",
+      "producer": "",
       "writer": "徐克、李碧华",
       "cast": "张曼玉、吴兴国、赵文卓、王祖贤",
       "catIds": [
@@ -117,9 +131,12 @@
       "id": "smyd54hpele7ck",
       "name": "三大队",
       "director": "戴墨",
+      "producer": "",
       "writer": "张冀",
       "cast": "张译、魏晨、曹炳琨、王骁、张子贤",
-      "catIds": [],
+      "catIds": [
+        "cmyd6mi3p7745z"
+      ],
       "year": "2023",
       "watchDate": "",
       "times": "1",
@@ -129,13 +146,14 @@
     {
       "id": "smyd54asahbvkk",
       "name": "太极张三丰",
-      "director": "",
-      "writer": "",
-      "cast": "",
+      "director": "袁和平",
+      "producer": "",
+      "writer": "叶广俭",
+      "cast": "李连杰、杨紫琼、钱小豪、袁洁莹",
       "catIds": [
         "cmyd50p482glcs"
       ],
-      "year": "",
+      "year": "1993",
       "watchDate": "",
       "times": "1",
       "star": false,
@@ -144,11 +162,15 @@
     {
       "id": "smyd54ljawf2iy",
       "name": "天涯明月刀",
-      "director": "",
-      "writer": "",
-      "cast": "",
-      "catIds": [],
-      "year": "",
+      "director": "楚原",
+      "producer": "",
+      "writer": "倪匡、司徒安",
+      "cast": "狄龙、罗烈、井莉",
+      "catIds": [
+        "cmyb22jg0ny03b",
+        "cmyd50p482glcs"
+      ],
+      "year": "1976",
       "watchDate": "",
       "times": "1",
       "star": false,
@@ -157,11 +179,14 @@
     {
       "id": "smyd54pg820olb",
       "name": "天注定",
-      "director": "",
-      "writer": "",
-      "cast": "",
-      "catIds": [],
-      "year": "",
+      "director": "贾樟柯",
+      "producer": "",
+      "writer": "贾樟柯",
+      "cast": "姜武、王宝强、赵涛、罗蓝山",
+      "catIds": [
+        "cmyd6lv423x9ei"
+      ],
+      "year": "2013",
       "watchDate": "",
       "times": "1",
       "star": false,
@@ -170,14 +195,15 @@
     {
       "id": "smyd54v1v60apg",
       "name": "笑傲江湖",
-      "director": "",
+      "director": "胡金铨、徐克、程小东",
+      "producer": "",
       "writer": "",
-      "cast": "",
+      "cast": "许冠杰、叶童、张学友、张敏、袁洁莹、刘兆铭",
       "catIds": [
         "cmyb22jg0ny03b",
         "cmyd50p482glcs"
       ],
-      "year": "",
+      "year": "1990",
       "watchDate": "",
       "times": "1",
       "star": false,
@@ -186,14 +212,15 @@
     {
       "id": "smyd5503qgt6ou",
       "name": "笑傲江湖之东方不败",
-      "director": "",
+      "director": "程小东",
+      "producer": "",
       "writer": "",
-      "cast": "",
+      "cast": "李连杰、林青霞、关之琳、李嘉欣、李子雄、刘洵",
       "catIds": [
         "cmyb22jg0ny03b",
         "cmyd50p482glcs"
       ],
-      "year": "",
+      "year": "1992",
       "watchDate": "",
       "times": "1",
       "star": false,
@@ -202,13 +229,14 @@
     {
       "id": "smyd513j6awf8w",
       "name": "血战台儿庄",
-      "director": "",
-      "writer": "",
-      "cast": "",
+      "director": "杨光远、翟俊杰",
+      "producer": "",
+      "writer": "田军利、费林军",
+      "cast": "邵宏来、初国梁、江化霖、翟俊杰、赵恒多",
       "catIds": [
         "cmyd50fil54iim"
       ],
-      "year": "",
+      "year": "1986",
       "watchDate": "",
       "times": "1",
       "star": false,
