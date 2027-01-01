@@ -96,6 +96,11 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(90px,0.8fr) minmax(140px,1.2fr) minmax(420px,max-content) 68px 132px 108px 68px 56px 100px 84px;
   gap:8px;align-items:center;padding:6px 12px}
 .row.head{background:var(--surface);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
+.row.head .sortable{cursor:pointer;user-select:none}
+.row.head .sortable:hover{color:var(--accent)}
+.row.head .sortable.active{color:var(--accent);font-weight:600}
+.row.head .sort-ind{font-style:normal;font-size:11px;margin-left:2px;color:var(--muted)}
+.row.head .sortable.active .sort-ind{color:var(--accent)}
 .row.editing-row{background:var(--accent-soft)}
 .row:not(.head)+.row{border-top:1px solid var(--border)}
 .row .idx{color:var(--muted);font-size:12px}
@@ -196,7 +201,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
       <div class="table-wrap">
         <div class="table">
           <div class="row head">
-            <span>#</span><span>名称</span><span>导演</span><span>编剧</span><span>主演</span><span>年</span><span>分类</span><span>观看时间</span><span>次数</span><span class="star-col">星标</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
+            <span>#</span><span class="sortable" data-sort="name">名称<i class="sort-ind"></i></span><span>导演</span><span>编剧</span><span>主演</span><span class="sortable" data-sort="year">年<i class="sort-ind"></i></span><span>分类</span><span>观看时间</span><span>次数</span><span class="star-col">星标</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
           </div>
           <div id="list"></div>
         </div>
@@ -204,12 +209,13 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
     </div>
   </div>
 
-  <footer>左侧分类可增删改与拖动排序 · 默认「全部」，点分类筛选 · 自动按名称升序 · 本地自动保存，点「同步」上传 tv.json</footer>
+  <footer>左侧分类可增删改与拖动排序 · 默认「全部」，点分类筛选 · 点「名称」「年」表头排序 · 本地自动保存，点「同步」上传 tv.json</footer>
 </div>
 <input type="file" id="importInput" accept=".json,application/json" hidden>
 <div class="toast" id="toast"></div>
 <script>
-var KEY="tv_v1", KEY_SYNC="tv_sync_cfg", BAK="tv_v1_bak", THEME="tv_theme";
+var KEY="tv_v1", KEY_SYNC="tv_sync_cfg", BAK="tv_v1_bak", THEME="tv_theme", KEY_SORT="tv_sort";
+var sortKey="name", sortDir="asc";
 var state={cats:[],items:[]};
 var selectedCats=[], activeCat="全部", editingId=null, renameId=null, cancelRename=false, dragId=null, toastTimer=null;
 function $(id){ return document.getElementById(id); }
@@ -225,11 +231,38 @@ function splitCats(s){
   if(Array.isArray(s)) return s.map(function(x){ return String(x).trim(); }).filter(Boolean);
   return String(s||"").split(/[,，、;；\s]+/).map(function(x){ return x.trim(); }).filter(Boolean);
 }
-function sortItems(){
+function loadSort(){
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY_SORT)||"null");
+    if(s && (s.key==="name"||s.key==="year")){ sortKey=s.key; sortDir=s.dir==="desc"?"desc":"asc"; }
+  }catch(e){}
+}
+function saveSort(){ try{ localStorage.setItem(KEY_SORT,JSON.stringify({key:sortKey,dir:sortDir})); }catch(e){} }
+function renderSortInd(){
+  document.querySelectorAll(".row.head .sortable").forEach(function(el){
+    var on=el.getAttribute("data-sort")===sortKey;
+    el.classList.toggle("active",on);
+    el.querySelector(".sort-ind").textContent=on?(sortDir==="asc"?"↑":"↓"):"↕";
+  });
+}
+function yearNum(x){
+  var m=String(x.year||"").match(/\d{4}/);
+  return m?parseInt(m[0],10):null;
+}
+function sortItems(target){
+  var items=(target||state).items;
   var coll=new Intl.Collator("zh-CN",{numeric:true,sensitivity:"base"});
-  state.items.sort(function(a,b){
-    var c=coll.compare(a.name||"",b.name||"");
-    return c!==0 ? c : coll.compare(a.director||"",b.director||"");
+  items.sort(function(a,b){
+    var c=0;
+    if(sortKey==="year"){
+      var ya=yearNum(a), yb=yearNum(b);
+      if(ya===null||yb===null) return ya===null?(yb===null?coll.compare(a.name||"",b.name||""):1):-1;
+      c=ya-yb;
+    } else {
+      c=coll.compare(a.name||"",b.name||"");
+    }
+    if(c!==0) return sortDir==="desc"?-c:c;
+    return coll.compare(a.name||"",b.name||"")||coll.compare(a.director||"",b.director||"");
   });
 }
 function catName(id){ var c=state.cats.filter(function(x){ return x.id===id; })[0]; return c?c.name:""; }
@@ -299,10 +332,11 @@ function normalizeState(raw){
       });
     }
   }
-  sortItems();
+  sortItems(st);
   return st;
 }
 function load(){
+  loadSort();
   var raw=null;
   try{ raw=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
   try{ state=normalizeState(raw); }
@@ -466,7 +500,7 @@ function render(){
     '</div>';
   }).join("");
 }
-function renderAll(){ renderCatList(); renderAddChips(); render(); }
+function renderAll(){ renderSortInd(); renderCatList(); renderAddChips(); render(); }
 
 /* 分类列表事件 */
 $("catList").addEventListener("click",function(e){
@@ -569,6 +603,13 @@ $("addCard").addEventListener("keydown",function(e){
   if(e.key==="Escape" && editingId){ resetForm(); renderAll(); }
 });
 $("q").addEventListener("input",render);
+document.querySelector(".row.head").addEventListener("click",function(e){
+  var h=e.target.closest("[data-sort]"); if(!h) return;
+  var key=h.getAttribute("data-sort");
+  if(sortKey===key) sortDir=sortDir==="asc"?"desc":"asc";
+  else { sortKey=key; sortDir="asc"; }
+  saveSort(); sortItems(); renderSortInd(); render();
+});
 
 /* 列表星标删除、装载编辑 */
 $("list").addEventListener("click",function(e){
