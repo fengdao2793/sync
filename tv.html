@@ -92,8 +92,8 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .bar .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
-.table{min-width:1380px}
-.row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(90px,0.8fr) minmax(90px,0.8fr) minmax(360px,max-content) 68px minmax(120px,1.1fr) 108px 68px 56px 100px 84px;
+.table{min-width:1460px}
+.row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(90px,0.8fr) minmax(140px,1.2fr) minmax(420px,max-content) 68px 96px 108px 68px 56px 100px 84px;
   gap:8px;align-items:center;padding:6px 12px}
 .row.head{background:var(--surface);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
 .row.editing-row{background:var(--accent-soft)}
@@ -178,7 +178,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
           <input class="cast-in" id="fCast" type="text" placeholder="主演" maxlength="200" autocomplete="off">
           <input class="short" id="fYear" type="text" placeholder="年" maxlength="20" autocomplete="off">
           <input class="date-in" id="fWatchDate" type="text" placeholder="观看时间" maxlength="30" autocomplete="off">
-          <input class="short" id="fTimes" type="number" placeholder="次数" min="0" max="9999" autocomplete="off">
+          <input class="short" id="fTimes" type="number" placeholder="次数" value="1" min="0" max="9999" autocomplete="off">
           <button class="primary" id="addBtn">加</button>
           <button id="cancelEditBtn" hidden>取消</button>
         </div>
@@ -257,7 +257,7 @@ function normalizeState(raw){
         cast:typeof x.cast==="string"?x.cast.trim().slice(0,200):"",
         catIds:ids, year:x.year!=null?String(x.year).trim().slice(0,20):"",
         watchDate:x.watchDate!=null?String(x.watchDate).trim().slice(0,30):"",
-        times:x.times!=null?String(x.times).trim().slice(0,10):"",
+        times:x.times!=null&&String(x.times).trim()!==""?String(x.times).trim().slice(0,10):"1",
         star:!!x.star, createdAt:x.createdAt||today()
       });
     });
@@ -293,7 +293,7 @@ function normalizeState(raw){
           cast:typeof x.cast==="string"?x.cast.trim().slice(0,200):"",
           catIds:ids, year:x.year!=null?String(x.year).trim().slice(0,20):"",
           watchDate:x.watchDate!=null?String(x.watchDate).trim().slice(0,30):"",
-          times:x.times!=null?String(x.times).trim().slice(0,10):"",
+          times:x.times!=null&&String(x.times).trim()!==""?String(x.times).trim().slice(0,10):"1",
           star:!!x.star, createdAt:x.createdAt||today()
         });
       });
@@ -303,14 +303,17 @@ function normalizeState(raw){
   return st;
 }
 function load(){
-  try{ state=normalizeState(JSON.parse(localStorage.getItem(KEY)||"null")); }
+  var raw=null;
+  try{ raw=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
+  try{ state=normalizeState(raw); }
   catch(e){ state={cats:[],items:[]}; }
   selectedCats=[]; activeCat="全部"; editingId=null;
+  if(raw && JSON.stringify(raw)!==JSON.stringify(state)) persist();
 }
 var FORM_FIELDS=["fName","fDirector","fWriter","fCast","fYear","fWatchDate","fTimes"];
 function resetForm(){
   editingId=null;
-  FORM_FIELDS.forEach(function(id){ $(id).value=""; });
+  FORM_FIELDS.forEach(function(id){ $(id).value=id==="fTimes"?"1":""; });
   selectedCats=[];
   $("addBtn").textContent="加";
   $("cancelEditBtn").hidden=true;
@@ -523,7 +526,7 @@ function add(){
     cast:$("fCast").value.trim().slice(0,200),
     year:$("fYear").value.trim().slice(0,20),
     watchDate:$("fWatchDate").value.trim().slice(0,30),
-    times:$("fTimes").value.trim().slice(0,10),
+    times:$("fTimes").value.trim().slice(0,10)||"1",
     catIds:selectedCats.slice()
   };
   if(editingId){
@@ -549,7 +552,7 @@ function loadEdit(id){
   $("fCast").value=it.cast||"";
   $("fYear").value=it.year||"";
   $("fWatchDate").value=it.watchDate||"";
-  $("fTimes").value=it.times||"";
+  $("fTimes").value=it.times||"1";
   selectedCats=(it.catIds||[]).slice();
   $("addBtn").textContent="改";
   $("cancelEditBtn").hidden=false;
