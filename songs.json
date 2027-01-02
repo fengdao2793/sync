@@ -1,0 +1,92 @@
+{
+  "cats": [
+    {
+      "id": "cmy468fu6zdmhz",
+      "name": "国语"
+    },
+    {
+      "id": "cmy468i2gli4ya",
+      "name": "粤语"
+    },
+    {
+      "id": "cmy468tqx6ip1n",
+      "name": "闽南语"
+    },
+    {
+      "id": "cmy468yv5596dh",
+      "name": "英语"
+    },
+    {
+      "id": "cmy4692ufy6sj3",
+      "name": "日语"
+    },
+    {
+      "id": "cmy46953b62vie",
+      "name": "韩语"
+    },
+    {
+      "id": "cmy4698wkck3av",
+      "name": "其他语言"
+    },
+    {
+      "id": "cmy469cdv9ilhz",
+      "name": "DJ"
+    },
+    {
+      "id": "cmy469f668pl4n",
+      "name": "Live"
+    },
+    {
+      "id": "cmy469q2bz8q9c",
+      "name": "影视"
+    }
+  ],
+  "items": [
+    {
+      "id": "smye9hh6cbtpan",
+      "singer": "于千慧",
+      "title": "多情总为无情伤",
+      "lyricist": "",
+      "composer": "",
+      "catIds": [],
+      "star": false,
+      "createdAt": "2027-01-02"
+    },
+    {
+      "id": "smye9mfr9sxhnp",
+      "singer": "于台烟",
+      "title": "爱过的痕迹",
+      "lyricist": "黄舒骏",
+      "composer": "黄舒骏",
+      "catIds": [
+        "cmy468fu6zdmhz"
+      ],
+      "star": false,
+      "createdAt": "2027-01-02"
+    },
+    {
+      "id": "smy45m9cblln34",
+      "singer": "于希平",
+      "title": "不让你看到我的心",
+      "lyricist": "",
+      "composer": "",
+      "catIds": [
+        "cmy468fu6zdmhz"
+      ],
+      "star": false,
+      "createdAt": "2026-12-26"
+    },
+    {
+      "id": "smy46amj4f0dxk",
+      "singer": "于希平",
+      "title": "恋人变心",
+      "lyricist": "",
+      "composer": "",
+      "catIds": [
+        "cmy468fu6zdmhz"
+      ],
+      "star": false,
+      "createdAt": "2026-12-26"
+    }
+  ]
+}
