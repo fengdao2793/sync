@@ -3647,7 +3647,17 @@
           "id": "bmmxe46oxppsgfu",
           "name": "浏览器插件",
           "children": [],
-          "bookmarks": []
+          "bookmarks": [
+            {
+              "id": "bmmyeb0jd098qtm",
+              "title": "iTab",
+              "url": "https://itab.link/",
+              "gitUrl": "",
+              "note": "",
+              "account": "",
+              "created": 1798887236868
+            }
+          ]
         },
         {
           "id": "bmmw8sb3c6csaic",
@@ -4271,7 +4281,8 @@
               "url": "https://music.gdstudio.org/",
               "gitUrl": "",
               "note": "https://music.gdstudio.xyz/",
-              "created": 1798268565050
+              "created": 1798268565050,
+              "starred": true
             },
             {
               "id": "bmmxculj9tltpx9",
@@ -5165,16 +5176,7 @@
           ]
         }
       ],
-      "bookmarks": [
-        {
-          "id": "bmmxe47hfkis2cd",
-          "title": "iTab",
-          "url": "https://itab.link/",
-          "gitUrl": "",
-          "note": "",
-          "created": 1796699021312
-        }
-      ]
+      "bookmarks": []
     },
     {
       "id": "bmmw8pvl16650uk",
@@ -5241,6 +5243,15 @@
           "gitUrl": "",
           "note": "",
           "created": 1797573057691
+        },
+        {
+          "id": "bmmyea4rw7irfj0",
+          "title": "V2EX",
+          "url": "https://www.v2ex.com/",
+          "gitUrl": "",
+          "note": "",
+          "account": "",
+          "created": 1798885754935
         }
       ]
     },
