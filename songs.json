@@ -46,9 +46,12 @@
       "id": "smye9hh6cbtpan",
       "singer": "于千慧",
       "title": "多情总为无情伤",
+      "album": "",
       "lyricist": "",
       "composer": "",
-      "catIds": [],
+      "catIds": [
+        "cmy468fu6zdmhz"
+      ],
       "star": false,
       "createdAt": "2027-01-02"
     },
@@ -56,6 +59,7 @@
       "id": "smye9mfr9sxhnp",
       "singer": "于台烟",
       "title": "爱过的痕迹",
+      "album": "",
       "lyricist": "黄舒骏",
       "composer": "黄舒骏",
       "catIds": [
@@ -65,9 +69,36 @@
       "createdAt": "2027-01-02"
     },
     {
+      "id": "smye9xmhtivys4",
+      "star": false,
+      "createdAt": "2027-01-02",
+      "singer": "于台烟",
+      "title": "化妆舞会",
+      "album": "",
+      "lyricist": "梁弘志",
+      "composer": "梁弘志",
+      "catIds": [
+        "cmy468fu6zdmhz"
+      ]
+    },
+    {
+      "id": "smyeb7dtwdeyqz",
+      "star": false,
+      "createdAt": "2027-01-02",
+      "singer": "于台烟",
+      "title": "想你的夜",
+      "album": "",
+      "lyricist": "范俊逸",
+      "composer": "范俊逸",
+      "catIds": [
+        "cmy468fu6zdmhz"
+      ]
+    },
+    {
       "id": "smy45m9cblln34",
       "singer": "于希平",
       "title": "不让你看到我的心",
+      "album": "",
       "lyricist": "",
       "composer": "",
       "catIds": [
@@ -80,6 +111,7 @@
       "id": "smy46amj4f0dxk",
       "singer": "于希平",
       "title": "恋人变心",
+      "album": "",
       "lyricist": "",
       "composer": "",
       "catIds": [
@@ -87,6 +119,17 @@
       ],
       "star": false,
       "createdAt": "2026-12-26"
+    },
+    {
+      "id": "smyebknk7ta0am",
+      "star": false,
+      "createdAt": "2027-01-02",
+      "singer": "张雨生",
+      "title": "口是心非",
+      "album": "",
+      "lyricist": "张雨生",
+      "composer": "櫻井浩司",
+      "catIds": []
     }
   ]
 }
