@@ -20,7 +20,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
   font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 56px}
+.wrap{max-width:none;margin:0 auto;padding:20px 24px 56px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 h1{font-size:20px;margin:0;font-weight:600}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
@@ -49,10 +49,10 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .sync-msg.err{color:var(--red)}
 
 .layout{display:flex;gap:16px;align-items:flex-start}
-.side{flex:0 0 240px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;position:sticky;top:20px}
+.side{flex:0 0 168px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px;position:sticky;top:20px}
 .side h2{font-size:14px;margin:2px 6px 8px}
 .cat-list{list-style:none;margin:0;padding:0}
-.cat-row{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;border:1px solid transparent;margin-bottom:2px;font-size:13px;line-height:1.3;user-select:none}
+.cat-row{position:relative;display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:6px;border:1px solid transparent;margin-bottom:2px;font-size:13px;line-height:1.3;user-select:none}
 .cat-row:hover{background:var(--soft)}
 .cat-row.sel{background:var(--accent-soft)}
 .cat-row.sel .cname{color:var(--accent);font-weight:600}
@@ -64,6 +64,7 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .cname{flex:1;min-width:0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cnt{font-size:12px;color:var(--muted);flex:none}
 .ops{display:none;gap:1px;flex:none}
+.cat-row:hover .cnt{display:none}
 .cat-row:hover .ops{display:flex}
 .ops button{padding:0 4px;font-size:12px;line-height:1.3;border-radius:5px}
 .cat-edit{flex:1;min-width:0;padding:1px 5px;font-size:13px;border:1px solid var(--accent);border-radius:4px;box-shadow:0 0 0 2px var(--accent-soft);background:var(--card)}
@@ -87,8 +88,8 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .bar .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
-.table{min-width:940px}
-.row{display:grid;grid-template-columns:36px minmax(90px,1fr) minmax(130px,1.5fr) minmax(80px,1fr) minmax(80px,1fr) minmax(120px,1.2fr) 56px 104px 84px;
+.table{min-width:900px}
+.row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(130px,1.5fr) minmax(100px,1fr) minmax(100px,1fr) 132px 56px 84px;
   gap:8px;align-items:center;padding:6px 12px}
 .row.head{background:var(--surface);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
 .row:not(.head)+.row{border-top:1px solid var(--border)}
@@ -186,7 +187,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
       <div class="table-wrap">
         <div class="table">
           <div class="row head">
-            <span>#</span><span>歌手</span><span>歌名</span><span>作词</span><span>作曲</span><span>分类</span><span class="star-col">星标</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
+            <span>#</span><span>歌手</span><span>歌名</span><span>作词</span><span>作曲</span><span>分类</span><span class="star-col">星标</span><span style="text-align:right">操作</span>
           </div>
           <div id="list"></div>
         </div>
@@ -215,9 +216,10 @@ function splitCats(s){
   if(Array.isArray(s)) return s.map(function(x){ return String(x).trim(); }).filter(Boolean);
   return String(s||"").split(/[,，、;；\s]+/).map(function(x){ return x.trim(); }).filter(Boolean);
 }
-function sortItems(){
+function sortItems(target){
+  var arr=(target||state).items;
   var coll=new Intl.Collator("zh-CN",{numeric:true,sensitivity:"base"});
-  state.items.sort(function(a,b){
+  arr.sort(function(a,b){
     var c=coll.compare(a.singer||"",b.singer||"");
     return c!==0 ? c : coll.compare(a.title||"",b.title||"");
   });
@@ -283,7 +285,7 @@ function normalizeState(raw){
       });
     }
   }
-  sortItems();
+  sortItems(st);
   return st;
 }
 function load(){
@@ -429,7 +431,6 @@ function render(){
         '<input class="edit-in" data-f="composer" value="'+esc(x.composer)+'" maxlength="100">'+
         '<input class="edit-in" data-f="cats" value="'+esc(catNames(x.catIds).join("、"))+'" placeholder="已有分类，逗号分隔">'+
         '<span class="star-col"><button class="star-btn'+(x.star?" on":"")+'" data-act="star" title="切换星标">'+(x.star?"★":"☆")+'</button></span>'+
-        '<span class="date">'+esc(x.createdAt)+'</span>'+
         '<span class="ops"><button class="mini" data-act="save">保存</button><button class="mini" data-act="cancel">取消</button></span>'+
       '</div>';
     }
@@ -442,7 +443,6 @@ function render(){
       '<span class="cell">'+hl(x.composer,q)+'</span>'+
       '<span class="cell cats">'+(names.length?names.map(function(c){ return '<span class="cat-tag">'+hl(c,q)+'</span>'; }).join(""):'<span style="color:var(--muted)">-</span>')+'</span>'+
       '<span class="star-col"><button class="star-btn'+(x.star?" on":"")+'" data-act="star" title="切换星标">'+(x.star?"★":"☆")+'</button></span>'+
-      '<span class="date">'+esc(x.createdAt)+'</span>'+
       '<span class="ops"><button class="mini" data-act="edit">改</button><button class="mini danger" data-act="del">删</button></span>'+
     '</div>';
   }).join("");

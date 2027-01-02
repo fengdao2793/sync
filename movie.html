@@ -92,8 +92,8 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .bar .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
-.table{min-width:1586px}
-.row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(90px,0.8fr) minmax(90px,0.8fr) minmax(140px,1.2fr) minmax(420px,max-content) 68px 132px 108px 68px 56px 100px 84px;
+.table{min-width:1486px}
+.row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(90px,0.8fr) minmax(90px,0.8fr) minmax(140px,1.2fr) minmax(420px,max-content) 68px 132px 108px 68px 56px 84px;
   gap:8px;align-items:center;padding:6px 12px}
 .row.head{background:var(--surface);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
 .row.head .sortable{cursor:pointer;user-select:none}
@@ -202,7 +202,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
       <div class="table-wrap">
         <div class="table">
           <div class="row head">
-            <span>#</span><span class="sortable" data-sort="name">名称<i class="sort-ind"></i></span><span>监制</span><span>导演</span><span>编剧</span><span>主演</span><span class="sortable" data-sort="year">年<i class="sort-ind"></i></span><span>分类</span><span>观看时间</span><span>次数</span><span class="star-col">星标</span><span class="date">加入时间</span><span style="text-align:right">操作</span>
+            <span>#</span><span class="sortable" data-sort="name">名称<i class="sort-ind"></i></span><span>监制</span><span>导演</span><span>编剧</span><span>主演</span><span class="sortable" data-sort="year">年<i class="sort-ind"></i></span><span>分类</span><span>观看时间</span><span>次数</span><span class="star-col">星标</span><span style="text-align:right">操作</span>
           </div>
           <div id="list"></div>
         </div>
@@ -499,7 +499,6 @@ function render(){
       '<span class="cell" title="'+esc(x.watchDate||"")+'">'+hl(x.watchDate||"",q)+'</span>'+
       '<span class="cell">'+esc(x.times||"")+'</span>'+
       '<span class="star-col"><button class="star-btn'+(x.star?" on":"")+'" data-act="star" title="切换星标">'+(x.star?"★":"☆")+'</button></span>'+
-      '<span class="date">'+esc(x.createdAt)+'</span>'+
       '<span class="ops"><button class="mini" data-act="edit">改</button><button class="mini danger" data-act="del">删</button></span>'+
     '</div>';
   }).join("");
