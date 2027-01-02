@@ -90,8 +90,8 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .bar .cnt{font-size:12px;color:var(--muted);white-space:nowrap}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background:var(--card)}
-.table{min-width:1000px}
-.row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(130px,1.5fr) minmax(120px,1.2fr) minmax(100px,1fr) minmax(100px,1fr) 132px 56px 84px;
+.table{min-width:1100px}
+.row{display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(130px,1.5fr) minmax(120px,1.2fr) minmax(100px,1fr) minmax(100px,1fr) minmax(100px,1fr) 132px 56px 84px;
   gap:8px;align-items:center;padding:6px 12px}
 .row.head{background:var(--surface);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
 .row.editing-row{background:var(--accent-soft)}
@@ -175,6 +175,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
           <input class="album" id="fAlbum" type="text" placeholder="专辑" maxlength="100" autocomplete="off">
           <input id="fLyricist" type="text" placeholder="作词" maxlength="100" autocomplete="off">
           <input id="fComposer" type="text" placeholder="作曲" maxlength="100" autocomplete="off">
+          <input id="fArranger" type="text" placeholder="编曲" maxlength="100" autocomplete="off">
           <button class="primary" id="addBtn">添加</button>
           <button id="cancelEditBtn" hidden>取消</button>
         </div>
@@ -185,14 +186,14 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center;line-
       </div>
 
       <div class="bar">
-        <input id="q" type="text" placeholder="搜索歌手/歌名/专辑/作词/作曲/分类（只读）" autocomplete="off">
+        <input id="q" type="text" placeholder="搜索歌手/歌名/专辑/作词/作曲/编曲/分类（只读）" autocomplete="off">
         <span class="cnt" id="cnt"></span>
       </div>
 
       <div class="table-wrap">
         <div class="table">
           <div class="row head">
-            <span>#</span><span>歌手</span><span>歌名</span><span>专辑</span><span>作词</span><span>作曲</span><span>分类</span><span class="star-col">星标</span><span style="text-align:right">操作</span>
+            <span>#</span><span>歌手</span><span>歌名</span><span>专辑</span><span>作词</span><span>作曲</span><span>编曲</span><span>分类</span><span class="star-col">星标</span><span style="text-align:right">操作</span>
           </div>
           <div id="list"></div>
         </div>
@@ -253,6 +254,7 @@ function normalizeState(raw){
         album:typeof x.album==="string"?x.album.trim().slice(0,100):"",
         lyricist:typeof x.lyricist==="string"?x.lyricist.trim().slice(0,100):"",
         composer:typeof x.composer==="string"?x.composer.trim().slice(0,100):"",
+        arranger:typeof x.arranger==="string"?x.arranger.trim().slice(0,100):"",
         catIds:ids, star:!!x.star, createdAt:x.createdAt||today()
       });
     });
@@ -287,6 +289,7 @@ function normalizeState(raw){
           album:typeof x.album==="string"?x.album.trim().slice(0,100):"",
           lyricist:typeof x.lyricist==="string"?x.lyricist.trim().slice(0,100):"",
           composer:typeof x.composer==="string"?x.composer.trim().slice(0,100):"",
+          arranger:typeof x.arranger==="string"?x.arranger.trim().slice(0,100):"",
           catIds:ids, star:!!x.star, createdAt:x.createdAt||today()
         });
       });
@@ -301,7 +304,7 @@ function load(){
   selectedCats=[]; activeCat="全部";
   resetForm();
 }
-var FORM_FIELDS=["fSinger","fTitle","fAlbum","fLyricist","fComposer"];
+var FORM_FIELDS=["fSinger","fTitle","fAlbum","fLyricist","fComposer","fArranger"];
 function resetForm(){
   editingId=null;
   FORM_FIELDS.forEach(function(id){ $(id).value=""; });
@@ -430,7 +433,7 @@ function render(){
   var list=state.items.filter(function(x){
     if(activeCat!=="全部" && (x.catIds||[]).indexOf(activeCat)<0) return false;
     if(!q) return true;
-    var hay=[x.singer,x.title,x.album,x.lyricist,x.composer].concat(catNames(x.catIds)).join(" ").toLowerCase();
+    var hay=[x.singer,x.title,x.album,x.lyricist,x.composer,x.arranger].concat(catNames(x.catIds)).join(" ").toLowerCase();
     return hay.indexOf(q.toLowerCase())>=0;
   });
   $("cnt").textContent="共 "+state.items.length+" 首"+(activeCat!=="全部"?" · "+catName(activeCat)+" "+list.length:"")+(q?" · 命中 "+list.length:"");
@@ -448,6 +451,7 @@ function render(){
       '<span class="cell">'+hl(x.album||"",q)+'</span>'+
       '<span class="cell">'+hl(x.lyricist,q)+'</span>'+
       '<span class="cell">'+hl(x.composer,q)+'</span>'+
+      '<span class="cell">'+hl(x.arranger||"",q)+'</span>'+
       '<span class="cell cats">'+(names.length?names.map(function(c){ return '<span class="cat-tag">'+hl(c,q)+'</span>'; }).join(""):'<span style="color:var(--muted)">-</span>')+'</span>'+
       '<span class="star-col"><button class="star-btn'+(x.star?" on":"")+'" data-act="star" title="切换星标">'+(x.star?"★":"☆")+'</button></span>'+
       '<span class="ops"><button class="mini" data-act="edit">改</button><button class="mini danger" data-act="del">删</button></span>'+
@@ -513,6 +517,7 @@ function add(){
     album:$("fAlbum").value.trim().slice(0,100),
     lyricist:$("fLyricist").value.trim().slice(0,100),
     composer:$("fComposer").value.trim().slice(0,100),
+    arranger:$("fArranger").value.trim().slice(0,100),
     catIds:selectedCats.slice()
   };
   if(editingId){
@@ -537,6 +542,7 @@ function loadEdit(id){
   $("fAlbum").value=it.album||"";
   $("fLyricist").value=it.lyricist||"";
   $("fComposer").value=it.composer||"";
+  $("fArranger").value=it.arranger||"";
   selectedCats=(it.catIds||[]).slice();
   $("addBtn").textContent="修改";
   $("cancelEditBtn").hidden=false;
