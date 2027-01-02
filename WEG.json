@@ -362,6 +362,17 @@
       "electricityUse": "",
       "gas": 30.2,
       "gasUse": ""
+    },
+    {
+      "id": "wegmyebcb191ypq5",
+      "month": "2026-12",
+      "createdAt": "2027-01-02T11:03:05.949Z",
+      "water": "",
+      "waterUse": "",
+      "electricity": 87,
+      "electricityUse": 174,
+      "gas": "",
+      "gasUse": ""
     }
   ]
 }
